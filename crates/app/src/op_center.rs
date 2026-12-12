@@ -948,7 +948,7 @@ mod tests {
     fn the_title_keeps_the_count_apart_from_the_name() {
         let name = "ClassifiedArchive-2026-final.zip";
         for locale in [
-            "en", "zh-TW", "zh-CN", "ja", "de", "es", "pt-BR", "ru", "fr", "ko",
+            "en", "zh-TW", "zh-CN", "ja", "de", "es", "pt-BR", "ru", "fr", "ko", "hu",
         ] {
             for verb in ["op.copy", "op.move", "op.recycle"] {
                 let parts = title_parts(verb, Some((name, 1234)), locale);

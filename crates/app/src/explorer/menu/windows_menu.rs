@@ -1200,6 +1200,11 @@ pub(crate) fn pin_key(path: &[&str]) -> String {
             let mut closing: Option<char> = None;
             for c in label.chars() {
                 match closing {
+                    // `„` stands for a low-9 opener, closed by Hungarian ” or German “.
+                    Some('„') if c == '”' || c == '“' => {
+                        out.push(c);
+                        closing = None;
+                    }
                     Some(end) if c == end => {
                         out.push(c);
                         closing = None;
@@ -1210,6 +1215,9 @@ pub(crate) fn pin_key(path: &[&str]) -> String {
                         let end = match c {
                             '"' => Some('"'),
                             '“' => Some('”'),
+                            // Hungarian „…” and German „…“. Either closer ends the name, so a
+                            // pinned shell row doesn't change with the file name.
+                            '„' => Some('„'),
                             // CJK corner brackets, used in localized labels on zh/ja systems.
                             '「' => Some('」'),
                             '『' => Some('』'),
@@ -1570,6 +1578,19 @@ mod submenu_tests {
             pin_key(&["7-Zip", "添加到“report.zip”"])
         );
         assert_eq!(pin_key(&["添加到“photos.zip”"]), "添加到“…”");
+        // Hungarian „…” and German „…“ both hide the file name.
+        assert_eq!(
+            pin_key(&["Hozzáadás a(z) „photos.zip” archívumhoz"]),
+            "Hozzáadás a(z) „…” archívumhoz"
+        );
+        assert_eq!(
+            pin_key(&["Hozzáadás a(z) „photos.zip” archívumhoz"]),
+            pin_key(&["Hozzáadás a(z) „report.zip” archívumhoz"])
+        );
+        assert_eq!(
+            pin_key(&["Zu „photos.zip“ hinzufügen"]),
+            pin_key(&["Zu „report.zip“ hinzufügen"])
+        );
         assert_eq!(pin_key(&["Send to", "Desktop"]), "Send to › Desktop");
     }
 }
