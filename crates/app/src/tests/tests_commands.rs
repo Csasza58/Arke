@@ -139,7 +139,7 @@ fn every_command_is_named_in_every_language() {
     for command in COMMANDS {
         let key = format!("cmd.{}", command.id);
         for locale in [
-            "en", "zh-TW", "zh-CN", "ja", "de", "es", "pt-BR", "ru", "fr", "ko",
+            "en", "zh-TW", "zh-CN", "ja", "de", "es", "pt-BR", "ru", "fr", "ko", "hu",
         ] {
             let name = t!(&key, locale = locale).into_owned();
             assert_ne!(name, key, "{key} has no {locale} name");

@@ -10,6 +10,7 @@ remote.no_host:
   ru: "Не удается найти сервер %{host}"
   fr: "Serveur %{host} introuvable"
   ko: "서버 %{host}을(를) 찾을 수 없습니다"
+  hu: A(z) %{host} kiszolgáló nem található
 remote.unreachable:
   en: "Can't connect to %{host}; check the address and port"
   zh-TW: "無法連線到 %{host}，請檢查位址和連接埠"
@@ -21,6 +22,7 @@ remote.unreachable:
   ru: "Не удается подключиться к %{host}; проверьте адрес и порт"
   fr: "Impossible de se connecter à %{host} ; vérifiez l'adresse et le port"
   ko: "%{host}에 연결할 수 없습니다. 주소와 포트를 확인하세요"
+  hu: Nem lehet csatlakozni a(z) %{host} kiszolgálóhoz; ellenőrizze a címet és a portot
 remote.timeout:
   en: "The server isn't responding"
   zh-TW: "伺服器沒有回應"
@@ -32,6 +34,7 @@ remote.timeout:
   ru: "Сервер не отвечает"
   fr: "Le serveur ne répond pas"
   ko: "서버가 응답하지 않습니다"
+  hu: A kiszolgáló nem válaszol
 remote.lost:
   en: The connection to the server was lost
   zh-TW: 與伺服器的連線中斷了
@@ -43,6 +46,7 @@ remote.lost:
   ru: "Подключение к серверу потеряно"
   fr: "La connexion au serveur a été perdue"
   ko: "서버와의 연결이 끊어졌습니다"
+  hu: Megszakadt a kapcsolat a kiszolgálóval
 remote.needs_login:
   en: You need to sign in to this server
   zh-TW: 需要登入這台伺服器
@@ -54,6 +58,7 @@ remote.needs_login:
   ru: "Нужно войти на этот сервер"
   fr: "Vous devez vous connecter à ce serveur"
   ko: "이 서버에 로그인해야 합니다"
+  hu: Be kell jelentkeznie erre a kiszolgálóra
 remote.login_failed:
   en: The user name or password is incorrect
   zh-TW: 使用者名稱或密碼不正確
@@ -65,6 +70,7 @@ remote.login_failed:
   ru: "Неверное имя пользователя или пароль"
   fr: "Le nom d'utilisateur ou le mot de passe est incorrect"
   ko: "사용자 이름 또는 암호가 올바르지 않습니다"
+  hu: A felhasználónév vagy a jelszó helytelen
 remote.host_unknown:
   en: "First connection to this server. Check that its key fingerprint is %{fingerprint}"
   zh-TW: "第一次連線到這台伺服器，請確認它的金鑰指紋是 %{fingerprint}"
@@ -76,6 +82,7 @@ remote.host_unknown:
   ru: "Первое подключение к этому серверу. Убедитесь, что отпечаток его ключа — %{fingerprint}"
   fr: "Première connexion à ce serveur. Vérifiez que l'empreinte de sa clé est %{fingerprint}"
   ko: "이 서버에 처음 연결합니다. 키 지문이 %{fingerprint}인지 확인하세요"
+  hu: "Első csatlakozás ehhez a kiszolgálóhoz. Ellenőrizze, hogy a kulcs ujjlenyomata ez: %{fingerprint}"
 remote.host_changed:
   en: "The key of %{host} has changed. Someone may be intercepting the connection; Arke did not connect"
   zh-TW: "%{host} 的金鑰變了，可能有人在攔截連線，Arke 沒有連線"
@@ -87,6 +94,7 @@ remote.host_changed:
   ru: "Ключ %{host} изменился. Возможно, кто-то перехватывает подключение; Arke не подключился"
   fr: "La clé de %{host} a changé. Quelqu'un intercepte peut-être la connexion ; Arke ne s'est pas connecté"
   ko: "%{host}의 키가 변경되었습니다. 누군가 연결을 가로채고 있을 수 있으므로 Arke는 연결하지 않았습니다"
+  hu: A(z) %{host} kulcsa megváltozott. Valaki lehallgathatja a kapcsolatot; az Arke nem csatlakozott
 remote.insecure:
   en: "The password would go unencrypted over http; sign in to allow it"
   zh-TW: "密碼會以 http 明文傳送，登入時可選擇允許"
@@ -98,6 +106,7 @@ remote.insecure:
   ru: "Пароль будет передан в незашифрованном виде по http; войдите, чтобы разрешить это"
   fr: "Le mot de passe passerait non chiffré via http ; connectez-vous pour l'autoriser"
   ko: "암호가 http를 통해 암호화되지 않은 상태로 전송됩니다. 허용하려면 로그인하세요"
+  hu: A jelszó titkosítatlanul menne át http-n; jelentkezzen be az engedélyezéséhez
 remote.bad_key:
   en: "Can't use the key file: %{reason}"
   zh-TW: "無法使用金鑰檔：%{reason}"
@@ -109,6 +118,7 @@ remote.bad_key:
   ru: "Не удается использовать файл ключа: %{reason}"
   fr: "Impossible d'utiliser le fichier de clé : %{reason}"
   ko: "키 파일을 사용할 수 없습니다: %{reason}"
+  hu: "A kulcsfájl nem használható: %{reason}"
 remote.not_found:
   en: The item was not found on the server
   zh-TW: 伺服器上找不到這個項目
@@ -120,6 +130,7 @@ remote.not_found:
   ru: "Элемент не найден на сервере"
   fr: "Élément introuvable sur le serveur"
   ko: "서버에서 항목을 찾을 수 없습니다"
+  hu: Az elem nem található a kiszolgálón
 remote.denied:
   en: The server denied access
   zh-TW: 伺服器拒絕存取
@@ -131,6 +142,7 @@ remote.denied:
   ru: "Сервер отказал в доступе"
   fr: "Le serveur a refusé l'accès"
   ko: "서버가 액세스를 거부했습니다"
+  hu: A kiszolgáló megtagadta a hozzáférést
 remote.exists:
   en: An item with that name already exists
   zh-TW: 已有同名的項目
@@ -142,6 +154,7 @@ remote.exists:
   ru: "Элемент с таким именем уже существует"
   fr: "Un élément portant ce nom existe déjà"
   ko: "이름이 같은 항목이 이미 있습니다"
+  hu: Már van ilyen nevű elem
 remote.too_large:
   en: Too large to preview from the server
   zh-TW: 檔案太大，無法從伺服器預覽
@@ -153,6 +166,7 @@ remote.too_large:
   ru: "Слишком большой для предварительного просмотра с сервера"
   fr: "Trop volumineux pour un aperçu depuis le serveur"
   ko: "너무 커서 서버에서 미리 볼 수 없습니다"
+  hu: Túl nagy ahhoz, hogy a kiszolgálóról előnézet készüljön
 remote.cancelled:
   en: Cancelled
   zh-TW: 已取消
@@ -164,6 +178,7 @@ remote.cancelled:
   ru: "Отменено"
   fr: "Annulé"
   ko: "취소됨"
+  hu: Megszakítva
 remote.server:
   en: "The server reported an error: %{reason}"
   zh-TW: "伺服器回報錯誤：%{reason}"
@@ -175,6 +190,7 @@ remote.server:
   ru: "Сервер сообщил об ошибке: %{reason}"
   fr: "Le serveur a signalé une erreur : %{reason}"
   ko: "서버에서 오류가 보고되었습니다: %{reason}"
+  hu: "A kiszolgáló hibát jelzett: %{reason}"
 remote.cert:
   en: "The server's certificate isn't trusted"
   zh-TW: 伺服器的憑證不受信任
@@ -186,6 +202,7 @@ remote.cert:
   ru: "Сертификат сервера не является доверенным"
   fr: "Le certificat du serveur n'est pas approuvé"
   ko: "서버의 인증서를 신뢰할 수 없습니다"
+  hu: A kiszolgáló tanúsítványa nem megbízható
 remote.read_only:
   en: Arke can only read from phones for now
   zh-TW: Arke 目前只能讀取手機上的檔案
@@ -197,6 +214,7 @@ remote.read_only:
   ru: "Пока Arke может только читать данные с телефонов"
   fr: "Arke ne peut que lire depuis les téléphones pour l'instant"
   ko: "현재 Arke는 휴대폰에서 읽기만 지원합니다"
+  hu: Az Arke egyelőre csak olvasni tud a telefonokról
 remote.locked:
   en: The phone denied access. Unlock it and choose File transfer on it
   zh-TW: 手機拒絕存取。請解鎖手機，並在手機上選擇「檔案傳輸」
@@ -208,6 +226,7 @@ remote.locked:
   ru: "Телефон отказал в доступе. Разблокируйте его и выберите на нем «Передача файлов»"
   fr: "Le téléphone a refusé l'accès. Déverrouillez-le et choisissez Transfert de fichiers dessus"
   ko: "휴대폰이 액세스를 거부했습니다. 잠금을 해제하고 휴대폰에서 '파일 전송'을 선택하세요"
+  hu: A telefon megtagadta a hozzáférést. Oldja fel, és válassza rajta a Fájlátvitel lehetőséget
 remote.device_gone:
   en: The device was disconnected
   zh-TW: 裝置已中斷連線
@@ -219,3 +238,4 @@ remote.device_gone:
   ru: "Устройство было отключено"
   fr: "L'appareil a été déconnecté"
   ko: "장치 연결이 끊어졌습니다"
+  hu: Az eszköz lecsatlakozott
