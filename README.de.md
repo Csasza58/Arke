@@ -12,6 +12,11 @@ GPU-gerendert, in Rust geschrieben, eine kleine exe.</p>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-c2410c" alt="AGPL-3.0"></a>
 </p>
 
+<p align="center">
+  <a href="https://trendshift.io/repositories/358399"><img src="https://trendshift.io/api/badge/trendshift/repositories/358399/daily?language=Rust" width="250" height="55" alt="Trendshift: Platz 1 der Rust-Repositorys des Tages"></a>
+  <a href="https://upstar.dev/r/Koimsurai/Arke"><picture><source media="(prefers-color-scheme: dark)" srcset="https://upstar.dev/badge/Koimsurai/Arke/award/windows-dark.svg"><img src="https://upstar.dev/badge/Koimsurai/Arke/award/windows.svg" width="250" height="55" alt="Upstar, Windows: Aufsteiger der Woche, Platz 1"></picture></a>
+</p>
+
 <p align="center"><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <b>Deutsch</b> · <a href="README.es.md">Español</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.ru.md">Русский</a> · <a href="README.fr.md">Français</a> · <a href="README.ko.md">한국어</a></p>
 
 <picture>
@@ -258,14 +263,35 @@ Aussehen verdankt der App [Files](https://files.community/) sehr viel, und die
 Registerkarten-Seitenleiste ist eine Verbeugung vor dem Arc-Browser. Danke an die
 [LINUX DO](https://linux.do)-Community.
 
-Arke war der App-Tipp in [Windows Weekly 1013](https://twit.tv/shows/windows-weekly/episodes/1013),
-wurde in [Ruan Yifengs Tech-Wochenrückblick #420](https://www.ruanyifeng.com/blog/2026/11/weekly-issue-420.html)
-vorgestellt und ist in [awesome-rust](https://github.com/rust-unofficial/awesome-rust),
+Arke war der App-Tipp in [Windows Weekly 1013](https://twit.tv/shows/windows-weekly/episodes/1013) und wurde
+vorgestellt von [Thurrott](https://www.thurrott.com/windows/windows-11/344630/tip-get-this-free-rust-based-file-explorer-replacement),
+[WinFuture](https://winfuture.de/news,163197.html),
+[Neowin](https://www.neowin.net/news/all-new-windows-11-file-explorer-shows-insane-speed-feats-vs-official-microsoft-app/),
+[Wccftech](https://wccftech.com/this-free-rust-based-windows-11-file-explorer-alternative-sends-20000-files-to-the-recycle-bin-in-just-0-2-seconds-over-200x-faster-than-microsofts-own/),
+[Mado no Mori](https://forest.watch.impress.co.jp/docs/review/2163895.html) (Japanisch),
+[IT-Connect](https://www.it-connect.fr/arke-alternative-explorateur-fichiers-windows/) (Französisch) und
+[Ruan Yifengs Tech-Wochenrückblick #420](https://www.ruanyifeng.com/blog/2026/11/weekly-issue-420.html)
+(Chinesisch). Es ist in [awesome-rust](https://github.com/rust-unofficial/awesome-rust),
 [awesome-gpui](https://github.com/zed-industries/awesome-gpui) und bei
 [AlternativeTo](https://alternativeto.net/software/arke/about/) gelistet.
 
-Der Name stammt aus der griechischen Mythologie: Arke ist die Zwillingsschwester der Iris, beide sind
-geflügelte Götterboten.
+## Der Name
+
+Arke ist in der griechischen Mythologie die Zwillingsschwester der Iris, der Göttin des Regenbogens und
+Götterbotin. Zuerst wollte ich das Programm Iris nennen: schnell, schön und immer dabei, etwas von
+einem Ort zum anderen zu bringen. Aber Iris kennt schon jeder. Auch Arke hatte schimmernde Flügel, bis
+sie sich auf die Seite der Titanen stellte und Zeus sie ihr wegnahm. Manche sagen, sie sei der zweite,
+blassere Regenbogen neben dem ihrer Schwester; halten Sie beim nächsten doppelten Regenbogen nach ihr
+Ausschau. Der Name ist auch eine Verbeugung vor dem Browser Arc.
+
+## Sterne im Zeitverlauf
+
+<a href="https://www.star-history.com/#Koimsurai/Arke&Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Koimsurai/Arke&type=Date&theme=dark">
+    <img src="https://api.star-history.com/svg?repos=Koimsurai/Arke&type=Date" alt="Arkes GitHub-Sterne im Zeitverlauf">
+  </picture>
+</a>
 
 ## Lizenz
 

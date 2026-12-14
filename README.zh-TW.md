@@ -12,6 +12,11 @@ GPU 繪製，用 Rust 寫成，只有一個小小的執行檔。</p>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-c2410c" alt="AGPL-3.0"></a>
 </p>
 
+<p align="center">
+  <a href="https://trendshift.io/repositories/358399"><img src="https://trendshift.io/api/badge/trendshift/repositories/358399/daily?language=Rust" width="250" height="55" alt="Trendshift：Rust 專案日榜第 1"></a>
+  <a href="https://upstar.dev/r/Koimsurai/Arke"><picture><source media="(prefers-color-scheme: dark)" srcset="https://upstar.dev/badge/Koimsurai/Arke/award/windows-dark.svg"><img src="https://upstar.dev/badge/Koimsurai/Arke/award/windows.svg" width="250" height="55" alt="Upstar：Windows 類別竄升週榜第 1"></picture></a>
+</p>
+
 <p align="center"><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <b>繁體中文</b> · <a href="README.ja.md">日本語</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.ru.md">Русский</a> · <a href="README.fr.md">Français</a> · <a href="README.ko.md">한국어</a></p>
 
 <picture>
@@ -212,11 +217,30 @@ Arke 不會收集或傳送任何關於你或你的檔案的資料。它只會在
 Arke 建立在 Zed 編輯器的介面框架 [GPUI](https://github.com/zed-industries/zed/tree/main/crates/gpui) 上。搜尋語法參考
 [Everything](https://www.voidtools.com/)，外觀深受 [Files](https://files.community/) 影響，側邊欄分頁則向 Arc 瀏覽器致敬。感謝 [LINUX DO](https://linux.do) 社群。
 
-Arke 是播客 [Windows Weekly 第 1013 集](https://twit.tv/shows/windows-weekly/episodes/1013)的推薦程式，登上了[阮一峰《科技愛好者週刊》第 420 期](https://www.ruanyifeng.com/blog/2026/11/weekly-issue-420.html)，也收錄在
+Arke 是播客 [Windows Weekly 第 1013 集](https://twit.tv/shows/windows-weekly/episodes/1013)的推薦程式，登上了[阮一峰《科技愛好者週刊》第 420 期](https://www.ruanyifeng.com/blog/2026/11/weekly-issue-420.html)，
+[Thurrott](https://www.thurrott.com/windows/windows-11/344630/tip-get-this-free-rust-based-file-explorer-replacement)、
+[Neowin](https://www.neowin.net/news/all-new-windows-11-file-explorer-shows-insane-speed-feats-vs-official-microsoft-app/)、
+[Wccftech](https://wccftech.com/this-free-rust-based-windows-11-file-explorer-alternative-sends-20000-files-to-the-recycle-bin-in-just-0-2-seconds-over-200x-faster-than-microsofts-own/)、
+日本的[窗之杜](https://forest.watch.impress.co.jp/docs/review/2163895.html)、德國的
+[WinFuture](https://winfuture.de/news,163197.html) 和法國的
+[IT-Connect](https://www.it-connect.fr/arke-alternative-explorateur-fichiers-windows/) 也介紹過它。Arke 還收錄在
 [awesome-rust](https://github.com/rust-unofficial/awesome-rust)、
 [awesome-gpui](https://github.com/zed-industries/awesome-gpui) 和 [AlternativeTo](https://alternativeto.net/software/arke/about/)。
 
-名字來自希臘神話：Arke 是 Iris 的雙胞胎姊妹，兩人都是有翅膀的信使。
+## 名字的由來
+
+在希臘神話裡，Arke（唸作 AR-kee）是彩虹女神、眾神信使 Iris 的雙胞胎姊妹。我一開始想叫它 Iris：快、漂亮，總是把東西從一個地方帶到
+另一個地方。但 Iris 大家都認識了。Arke 原本也有閃著虹光的翅膀，後來她站到泰坦那一邊，翅膀被宙斯收走。也有人說，她就是姊妹身旁那道
+比較淡的第二道彩虹，下次看到雙彩虹，不妨找找她。這個名字也是在向 Arc 瀏覽器致敬。
+
+## 星星數變化
+
+<a href="https://www.star-history.com/#Koimsurai/Arke&Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Koimsurai/Arke&type=Date&theme=dark">
+    <img src="https://api.star-history.com/svg?repos=Koimsurai/Arke&type=Date" alt="Arke 的 GitHub 星星數變化">
+  </picture>
+</a>
 
 ## 授權
 

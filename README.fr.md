@@ -12,6 +12,11 @@ Rendu par GPU, écrit en Rust, un seul petit exe.</p>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-c2410c" alt="AGPL-3.0"></a>
 </p>
 
+<p align="center">
+  <a href="https://trendshift.io/repositories/358399"><img src="https://trendshift.io/api/badge/trendshift/repositories/358399/daily?language=Rust" width="250" height="55" alt="Trendshift : dépôt Rust n° 1 du jour"></a>
+  <a href="https://upstar.dev/r/Koimsurai/Arke"><picture><source media="(prefers-color-scheme: dark)" srcset="https://upstar.dev/badge/Koimsurai/Arke/award/windows-dark.svg"><img src="https://upstar.dev/badge/Koimsurai/Arke/award/windows.svg" width="250" height="55" alt="Upstar, Windows : n° 1 des progressions de la semaine"></picture></a>
+</p>
+
 <p align="center"><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.ru.md">Русский</a> · <b>Français</b> · <a href="README.ko.md">한국어</a></p>
 
 <picture>
@@ -262,13 +267,35 @@ framework d'interface de l'éditeur Zed. La syntaxe de recherche suit
 [Files](https://files.community/), et la barre latérale d'onglets est un clin d'œil au navigateur Arc.
 Merci à la communauté [LINUX DO](https://linux.do).
 
-Arke a été l'application recommandée de [Windows Weekly 1013](https://twit.tv/shows/windows-weekly/episodes/1013),
-a été présenté dans la [lettre technique hebdomadaire n° 420 de Ruan Yifeng](https://www.ruanyifeng.com/blog/2026/11/weekly-issue-420.html)
-et figure dans [awesome-rust](https://github.com/rust-unofficial/awesome-rust),
+Arke a été l'application recommandée de [Windows Weekly 1013](https://twit.tv/shows/windows-weekly/episodes/1013)
+et a été présenté par [IT-Connect](https://www.it-connect.fr/arke-alternative-explorateur-fichiers-windows/),
+[Thurrott](https://www.thurrott.com/windows/windows-11/344630/tip-get-this-free-rust-based-file-explorer-replacement)
+(en anglais), [Neowin](https://www.neowin.net/news/all-new-windows-11-file-explorer-shows-insane-speed-feats-vs-official-microsoft-app/)
+(en anglais), [Wccftech](https://wccftech.com/this-free-rust-based-windows-11-file-explorer-alternative-sends-20000-files-to-the-recycle-bin-in-just-0-2-seconds-over-200x-faster-than-microsofts-own/)
+(en anglais), [WinFuture](https://winfuture.de/news,163197.html) (en allemand),
+[Mado no Mori](https://forest.watch.impress.co.jp/docs/review/2163895.html) (en japonais) et la
+[lettre technique hebdomadaire n° 420 de Ruan Yifeng](https://www.ruanyifeng.com/blog/2026/11/weekly-issue-420.html)
+(en chinois). Il figure dans [awesome-rust](https://github.com/rust-unofficial/awesome-rust),
 [awesome-gpui](https://github.com/zed-industries/awesome-gpui) et sur
 [AlternativeTo](https://alternativeto.net/software/arke/about/).
 
-Le nom vient de la mythologie grecque : Arke est la sœur jumelle d'Iris, toutes deux messagères ailées.
+## Le nom
+
+Dans la mythologie grecque, Arke est la sœur jumelle d'Iris, déesse de l'arc-en-ciel et messagère des
+dieux. Au départ, je voulais l'appeler Iris : rapide, belle, et toujours en train de porter quelque chose
+d'un endroit à un autre. Mais Iris, tout le monde la connaît déjà. Arke avait elle aussi des ailes
+chatoyantes, jusqu'à ce qu'elle rejoigne le camp des Titans et que Zeus les lui retire. On dit parfois
+qu'elle est le second arc-en-ciel, plus pâle, à côté de celui de sa sœur : cherchez-la la prochaine fois
+que vous en verrez un double. Le nom est aussi un clin d'œil au navigateur Arc.
+
+## Évolution des étoiles
+
+<a href="https://www.star-history.com/#Koimsurai/Arke&Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Koimsurai/Arke&type=Date&theme=dark">
+    <img src="https://api.star-history.com/svg?repos=Koimsurai/Arke&type=Date" alt="Étoiles GitHub d'Arke au fil du temps">
+  </picture>
+</a>
 
 ## Licence
 

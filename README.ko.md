@@ -12,6 +12,11 @@ GPU 렌더링, Rust로 작성, 작은 exe 하나.</p>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-c2410c" alt="AGPL-3.0"></a>
 </p>
 
+<p align="center">
+  <a href="https://trendshift.io/repositories/358399"><img src="https://trendshift.io/api/badge/trendshift/repositories/358399/daily?language=Rust" width="250" height="55" alt="Trendshift: 오늘의 Rust 저장소 1위"></a>
+  <a href="https://upstar.dev/r/Koimsurai/Arke"><picture><source media="(prefers-color-scheme: dark)" srcset="https://upstar.dev/badge/Koimsurai/Arke/award/windows-dark.svg"><img src="https://upstar.dev/badge/Koimsurai/Arke/award/windows.svg" width="250" height="55" alt="Upstar, Windows: 주간 급상승 1위"></picture></a>
+</p>
+
 <p align="center"><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.ru.md">Русский</a> · <a href="README.fr.md">Français</a> · <b>한국어</b></p>
 
 <picture>
@@ -244,12 +249,33 @@ Arke는 Zed 편집기의 UI 프레임워크인 [GPUI](https://github.com/zed-ind
 오마주입니다. [LINUX DO](https://linux.do) 커뮤니티에 감사드립니다.
 
 Arke는 [Windows Weekly 1013](https://twit.tv/shows/windows-weekly/episodes/1013)의 추천 앱으로 선정되었고,
-[阮一峰의 기술 주간지 #420](https://www.ruanyifeng.com/blog/2026/11/weekly-issue-420.html)에
-소개되었고, [awesome-rust](https://github.com/rust-unofficial/awesome-rust),
+[Thurrott](https://www.thurrott.com/windows/windows-11/344630/tip-get-this-free-rust-based-file-explorer-replacement)(영어),
+[Neowin](https://www.neowin.net/news/all-new-windows-11-file-explorer-shows-insane-speed-feats-vs-official-microsoft-app/)(영어),
+[Wccftech](https://wccftech.com/this-free-rust-based-windows-11-file-explorer-alternative-sends-20000-files-to-the-recycle-bin-in-just-0-2-seconds-over-200x-faster-than-microsofts-own/)(영어),
+[窓の杜](https://forest.watch.impress.co.jp/docs/review/2163895.html)(일본어),
+[WinFuture](https://winfuture.de/news,163197.html)(독일어),
+[IT-Connect](https://www.it-connect.fr/arke-alternative-explorateur-fichiers-windows/)(프랑스어),
+[阮一峰의 기술 주간지 #420](https://www.ruanyifeng.com/blog/2026/11/weekly-issue-420.html)(중국어)에
+소개되었습니다. [awesome-rust](https://github.com/rust-unofficial/awesome-rust),
 [awesome-gpui](https://github.com/zed-industries/awesome-gpui), 그리고
 [AlternativeTo](https://alternativeto.net/software/arke/about/)에 등록되어 있습니다.
 
-이름은 그리스 신화에서 유래했습니다. 아르케는 이리스의 쌍둥이 자매이며, 둘 다 날개 달린 전령입니다.
+## 이름의 유래
+
+아르케(Arke)는 그리스 신화에서 무지개의 여신이자 신들의 전령인 이리스의 쌍둥이 자매입니다. 처음에는
+Iris라고 부르려고 했습니다. 빠르고 아름다우며, 늘 무언가를 이곳에서 저곳으로 나르니까요. 하지만
+이리스는 이미 모두가 압니다. 아르케에게도 무지갯빛 날개가 있었지만, 티탄의 편에 서면서 제우스에게
+빼앗겼습니다. 이리스의 무지개 옆에 희미하게 보이는 두 번째 무지개가 아르케라는 이야기도 있으니,
+다음에 쌍무지개를 보면 찾아보세요. 이 이름은 Arc 브라우저에 대한 오마주이기도 합니다.
+
+## 스타 수 변화
+
+<a href="https://www.star-history.com/#Koimsurai/Arke&Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Koimsurai/Arke&type=Date&theme=dark">
+    <img src="https://api.star-history.com/svg?repos=Koimsurai/Arke&type=Date" alt="Arke의 GitHub 스타 수 변화">
+  </picture>
+</a>
 
 ## 라이선스
 

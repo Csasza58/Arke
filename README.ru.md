@@ -12,6 +12,11 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-c2410c" alt="AGPL-3.0"></a>
 </p>
 
+<p align="center">
+  <a href="https://trendshift.io/repositories/358399"><img src="https://trendshift.io/api/badge/trendshift/repositories/358399/daily?language=Rust" width="250" height="55" alt="Trendshift: репозиторий дня № 1 на Rust"></a>
+  <a href="https://upstar.dev/r/Koimsurai/Arke"><picture><source media="(prefers-color-scheme: dark)" srcset="https://upstar.dev/badge/Koimsurai/Arke/award/windows-dark.svg"><img src="https://upstar.dev/badge/Koimsurai/Arke/award/windows.svg" width="250" height="55" alt="Upstar, Windows: № 1 по росту за неделю"></picture></a>
+</p>
+
 <p align="center"><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <b>Русский</b> · <a href="README.fr.md">Français</a> · <a href="README.ko.md">한국어</a></p>
 
 <picture>
@@ -255,13 +260,34 @@ Arke построен на [GPUI](https://github.com/zed-industries/zed/tree/mai
 обязан приложению [Files](https://files.community/), а боковая панель вкладок — поклон браузеру Arc.
 Спасибо сообществу [LINUX DO](https://linux.do).
 
-Arke стал приложением недели в [Windows Weekly 1013](https://twit.tv/shows/windows-weekly/episodes/1013),
-упомянут в [технической рассылке Жуаня Ифэна №420](https://www.ruanyifeng.com/blog/2026/11/weekly-issue-420.html),
-а также включен в [awesome-rust](https://github.com/rust-unofficial/awesome-rust),
+Arke стал приложением недели в [Windows Weekly 1013](https://twit.tv/shows/windows-weekly/episodes/1013).
+О нем писали [Thurrott](https://www.thurrott.com/windows/windows-11/344630/tip-get-this-free-rust-based-file-explorer-replacement),
+[Neowin](https://www.neowin.net/news/all-new-windows-11-file-explorer-shows-insane-speed-feats-vs-official-microsoft-app/),
+[Wccftech](https://wccftech.com/this-free-rust-based-windows-11-file-explorer-alternative-sends-20000-files-to-the-recycle-bin-in-just-0-2-seconds-over-200x-faster-than-microsofts-own/),
+[Mado no Mori](https://forest.watch.impress.co.jp/docs/review/2163895.html) (на японском),
+[WinFuture](https://winfuture.de/news,163197.html) (на немецком),
+[IT-Connect](https://www.it-connect.fr/arke-alternative-explorateur-fichiers-windows/) (на французском) и
+[техническая рассылка Жуаня Ифэна №420](https://www.ruanyifeng.com/blog/2026/11/weekly-issue-420.html) (на
+китайском). Arke включен в [awesome-rust](https://github.com/rust-unofficial/awesome-rust),
 [awesome-gpui](https://github.com/zed-industries/awesome-gpui) и
 [AlternativeTo](https://alternativeto.net/software/arke/about/).
 
-Имя взято из греческой мифологии: Арка — сестра-близнец Ириды, обе — крылатые вестницы.
+## Название
+
+В греческой мифологии Арка (Arke) — сестра-близнец Ириды, богини радуги и вестницы богов. Сначала я
+хотел назвать программу Iris: быстрая, красивая и всегда переносит что-то с места на место. Но Ириду и
+так все знают. У Арки тоже были сияющие крылья, пока она не встала на сторону титанов и Зевс не отнял
+их. Говорят, что она — вторая, более бледная радуга рядом с радугой сестры: поищите ее, когда в
+следующий раз увидите двойную. Название — еще и дань уважения браузеру Arc.
+
+## История звезд
+
+<a href="https://www.star-history.com/#Koimsurai/Arke&Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Koimsurai/Arke&type=Date&theme=dark">
+    <img src="https://api.star-history.com/svg?repos=Koimsurai/Arke&type=Date" alt="Число звезд Arke на GitHub с течением времени">
+  </picture>
+</a>
 
 ## Лицензия
 
