@@ -13,7 +13,7 @@ GPU 繪製，用 Rust 寫成，只有一個小小的執行檔。</p>
 </p>
 
 <p align="center">
-  <a href="https://trendshift.io/repositories/358399"><img src="https://trendshift.io/api/badge/trendshift/repositories/358399/daily?language=Rust" width="250" height="55" alt="Trendshift：Rust 專案日榜第 1"></a>
+  <a href="https://trendshift.io/repositories/358399"><picture><source media="(prefers-color-scheme: dark)" srcset="https://trendshift.io/api/badge/trendshift/repositories/358399/daily?language=Rust&theme=dark"><img src="https://trendshift.io/api/badge/trendshift/repositories/358399/daily?language=Rust" width="250" height="55" alt="Trendshift：Rust 專案日榜第 1"></picture></a>
   <a href="https://upstar.dev/r/Koimsurai/Arke"><picture><source media="(prefers-color-scheme: dark)" srcset="https://upstar.dev/badge/Koimsurai/Arke/award/windows-dark.svg"><img src="https://upstar.dev/badge/Koimsurai/Arke/award/windows.svg" width="250" height="55" alt="Upstar：Windows 類別竄升週榜第 1"></picture></a>
 </p>
 
