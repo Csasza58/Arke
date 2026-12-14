@@ -14,6 +14,10 @@
 //!   its own (Windows would otherwise ask), as does everything this delete puts there.
 //! - No Group Policy turns the bin off or caps its size (the engine applies those).
 //! - The `$I` records already in the bin are all version 2, the layout written here.
+//! - The item is no link and nothing a sync client (OneDrive, Synology Drive, any Cloud Files
+//!   provider) manages, and a folder holds no item whose content is in the cloud ([`kept_back`]):
+//!   renaming such an item out of its sync root makes Windows download it first (#1213). The
+//!   engine deletes those as File Explorer does, without downloading anything.
 //! - The rename succeeds: a file in use inside the folder makes it fail, nothing has moved, and
 //!   the item goes through the engine instead. A folder holding read-only items can be refused
 //!   by the rename (seen on a CI runner: access denied moving it into the bin, while renaming it
@@ -77,6 +81,90 @@ pub fn enabled() -> bool {
 const FILE_ATTRIBUTE_DIRECTORY: u32 = 0x10;
 const FILE_ATTRIBUTE_REPARSE_POINT: u32 = 0x400;
 
+/// What a sync client sets on the items it manages: `OFFLINE`, `RECALL_ON_OPEN`, `PINNED`
+/// ("Always keep on this device"), `UNPINNED` (online-only) and `RECALL_ON_DATA_ACCESS` (reading
+/// it downloads it). Unlike the reparse point, which Windows hides from a process it disguises
+/// placeholders for (#319), these still show in a listing and in an item's own attributes: the
+/// listing of the folder in #1213 counted the online-only file by them while every placeholder in
+/// it listed as a plain file.
+const CLOUD_ATTRIBUTES: u32 = 0x1000 | 0x4_0000 | 0x8_0000 | 0x10_0000 | 0x40_0000;
+
+/// Why [`kept_back`] leaves an item to the engine.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum Kept {
+    /// A symlink, junction, or a placeholder whose reparse point shows.
+    Link,
+    /// Its attributes say a sync client manages it.
+    Cloud,
+    /// Its folder is in a sync root, where an item can be a placeholder that shows as a plain one.
+    SyncRoot,
+}
+
+/// Whether an item with these `attributes` stays with the engine rather than being renamed into
+/// the bin, and why. `in_sync_root` says whether its folder is in a sync root; it is asked only
+/// when the attributes (already read) don't decide, so items outside the cloud cost one lookup per
+/// folder at most.
+///
+/// Renaming a placeholder out of its sync root makes the cloud filter download it first: the
+/// online-only file of #1213 went that way, and the rename then failed with "the cloud operation
+/// was aborted" (error 393) before the engine deleted it. The engine knows the item is the sync
+/// client's and deletes it as File Explorer does, without downloading.
+fn kept_back(attributes: u32, in_sync_root: impl FnOnce() -> bool) -> Option<Kept> {
+    if attributes & FILE_ATTRIBUTE_REPARSE_POINT != 0 {
+        Some(Kept::Link)
+    } else if attributes & CLOUD_ATTRIBUTES != 0 {
+        Some(Kept::Cloud)
+    } else if in_sync_root() {
+        Some(Kept::SyncRoot)
+    } else {
+        None
+    }
+}
+
+/// Whether the item at `path` (its `attributes`) stays with the engine ([`kept_back`]): logged,
+/// and counted in `cloud` when a sync client's. `sync_roots` remembers per folder whether it is
+/// in a sync root.
+fn keeps_back(
+    sync_roots: &mut std::collections::HashMap<PathBuf, bool>,
+    cloud: &mut usize,
+    path: &Path,
+    attributes: u32,
+) -> bool {
+    let in_sync_root = || {
+        path.parent().is_some_and(|dir| {
+            *sync_roots
+                .entry(dir.to_path_buf())
+                .or_insert_with(|| crate::windows::cloud::in_sync_root(dir))
+        })
+    };
+    let Some(why) = kept_back(attributes, in_sync_root) else {
+        return false;
+    };
+    declined(|| format!("{}: {why:?}", path.display()));
+    if why != Kept::Link {
+        *cloud += 1;
+    }
+    true
+}
+
+/// The bytes an item takes in the bin: a folder's whole tree. `None` (logged) for a folder that
+/// can't be listed through, or that holds a cloud item (a sync root inside it).
+fn item_size(path: &Path, meta: &fs::Metadata) -> Option<u64> {
+    if !meta.is_dir() {
+        return Some(meta.len());
+    }
+    let size = tree_size(path);
+    if size.is_none() {
+        declined(|| {
+            format!(
+                "{}: a folder inside can't be listed, or a cloud item is inside",
+                path.display()
+            )
+        });
+    }
+    size
+}
+
 /// `$I` layout version written and accepted.
 pub(crate) const VERSION: i64 = 2;
 /// `$I` records looked at to check the bin's layout.
@@ -138,6 +226,11 @@ pub(crate) struct Batch {
     moved: Vec<(PathBuf, bool)>,
     /// The progress of the delete, whose Cancel ends a wait for a bin to be counted.
     progress: Option<std::sync::Arc<crate::types::OpProgress>>,
+    /// Per folder items are deleted from, whether it is in a sync root ([`kept_back`]); looked
+    /// up once per folder per delete, when first needed.
+    sync_roots: std::collections::HashMap<PathBuf, bool>,
+    /// Items left to the engine as the sync client's, logged once at the end.
+    cloud: usize,
 }
 
 struct Drive {
@@ -158,6 +251,9 @@ struct Drive {
     mine_bytes: u64,
     /// Older items to delete for good when the bin is full; made when first needed.
     evictor: Option<Evictor>,
+    /// Whether `used` was checked against the bin's folder ([`Self::check_used`]): `None` not
+    /// yet, `Some(false)` it couldn't be, and no room is made.
+    used_checked: Option<bool>,
     /// What that deleted, logged once at the end.
     evicted: Evicted,
 }
@@ -206,22 +302,18 @@ impl Batch {
             declined(|| format!("{}: metadata unreadable", path.display()));
             return Outcome::UNMEASURED;
         };
-        // Links, junctions and cloud placeholders (OneDrive and the like keep a reparse point on
-        // every item they sync) stay with the engine, which knows what each of them needs.
-        if meta.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT != 0 {
-            declined(|| format!("{}: reparse point", path.display()));
+        if keeps_back(
+            &mut self.sync_roots,
+            &mut self.cloud,
+            path,
+            meta.file_attributes(),
+        ) {
             return Outcome::UNMEASURED;
         }
-        let size = if meta.is_dir() {
-            let Some(size) = tree_size(path) else {
-                declined(|| format!("{}: a folder inside can't be listed", path.display()));
-                return Outcome::MEASURED;
-            };
-            size
-        } else {
-            meta.len()
+        let Some(size) = item_size(path, &meta) else {
+            return Outcome::MEASURED;
         };
-        match room(drive.used, drive.mine_bytes, size, drive.max_mb) {
+        match drive.room_for(size) {
             Room::Fits => {}
             Room::Full { need } if drive.can_free(need) => {}
             // Deleting every older item wouldn't make room (some aren't version 2 records, or
@@ -294,6 +386,13 @@ impl Batch {
 
     /// Tells Explorer windows and the desktop icon what changed. Call once, after the last item.
     pub(crate) fn finish(self) {
+        if self.cloud > 0 {
+            log::info!(
+                "fast recycle: {} items of a sync client left to Windows, which deletes them \
+                 without downloading",
+                self.cloud
+            );
+        }
         let now = now_filetime();
         for drive in self.drives.values().flatten() {
             drive.evicted.log(&drive.bin, now);
@@ -355,12 +454,46 @@ impl Drive {
             mine: HashSet::new(),
             mine_bytes: 0,
             evictor: None,
+            used_checked: None,
             evicted: Evicted::default(),
         })
     }
 
-    /// Whether deleting older items (none of this batch's) could free `need` bytes.
+    /// Where an item of `size` bytes stands with the bin ([`room`]), from a total checked against
+    /// the bin's folder once it seems full ([`Self::check_used`]).
+    fn room_for(&mut self, size: u64) -> Room {
+        let fits = room(self.used, self.mine_bytes, size, self.max_mb);
+        if !matches!(fits, Room::Full { .. }) || self.used_checked.is_some() {
+            return fits;
+        }
+        self.check_used();
+        room(self.used, self.mine_bytes, size, self.max_mb)
+    }
+
+    /// The first time this batch finds the bin full, its total is checked against the bin's
+    /// folder before anything is deleted to make room ([`Tracker::reconcile`]): only room that is
+    /// really needed is made (#1163). Lists the folder once per batch, and only then.
+    ///
+    /// [`Tracker::reconcile`]: crate::windows::bin_usage::Tracker::reconcile
+    fn check_used(&mut self) {
+        if self.used_checked.is_some() {
+            return;
+        }
+        let checked = tracker().reconcile(&self.bin);
+        if let Some(total) = checked {
+            self.used = total;
+        }
+        // Made from what the tracker knew before; made again from what is there.
+        self.evictor = None;
+        self.used_checked = Some(checked.is_some());
+    }
+
+    /// Whether deleting older items (none of this batch's) could free `need` bytes. Never when
+    /// the bin's total couldn't be checked.
     fn can_free(&mut self, need: u64) -> bool {
+        if self.used_checked != Some(true) {
+            return false;
+        }
         let bin = &self.bin;
         self.evictor
             .get_or_insert_with(|| Evictor::new(tracker().candidates(bin)))
@@ -384,7 +517,8 @@ impl Drive {
         self.mine_bytes = self.mine_bytes.saturating_add(size);
         self.mine.insert(name);
         let need = self.used.saturating_sub(max_bytes(self.max_mb));
-        if need == 0 {
+        // Room is made only from a total checked against the bin's folder (#1163).
+        if need == 0 || self.used_checked != Some(true) {
             return;
         }
         let bin = &self.bin;
@@ -802,13 +936,14 @@ fn probe_bin(bin: &Path, read: impl Fn(&Path) -> Option<Vec<u8>>) -> Layout {
 }
 
 /// Total size of the files below `dir`, from directory listings (no file is opened). Links are
-/// not followed. `None` if part of the tree can't be listed.
+/// not followed. `None` if part of the tree can't be listed, or holds an item a sync client
+/// manages (the engine's then, see [`kept_back`]).
 fn tree_size(dir: &Path) -> Option<u64> {
     tree_size_upto(dir, u64::MAX)
 }
 
 /// Whether the files below `dir` add up to more than `limit` bytes; stops listing as soon as they
-/// do. `None` if part of the tree (listed before that) can't be listed.
+/// do. `None` if part of the tree (listed before that) can't be listed or holds a cloud item.
 fn tree_size_over(dir: &Path, limit: u64) -> Option<bool> {
     tree_size_upto(dir, limit).map(|total| total > limit)
 }
@@ -821,6 +956,10 @@ fn tree_size_upto(dir: &Path, limit: u64) -> Option<u64> {
         for entry in fs::read_dir(&dir).ok()? {
             let entry = entry.ok()?;
             let meta = entry.metadata().ok()?;
+            // From the listing, like the size: a sync root inside the folder (#1213).
+            if meta.file_attributes() & CLOUD_ATTRIBUTES != 0 {
+                return None;
+            }
             if meta.file_type().is_symlink() {
                 continue;
             }
@@ -867,8 +1006,10 @@ impl Limits {
         let Ok(meta) = fs::symlink_metadata(path) else {
             return false;
         };
-        // Links and cloud placeholders: what the engine does with them doesn't depend on this.
-        if meta.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT != 0 {
+        // Links and cloud items (by the attributes that show when the reparse point is hidden,
+        // #1213): what the engine does with them doesn't depend on this, and an online-only
+        // file's size isn't on this drive.
+        if kept_back(meta.file_attributes(), || false).is_some() {
             return false;
         }
         if meta.is_dir() {
@@ -2087,6 +2228,138 @@ mod tests {
             "an unknown limit leaves it to the engine"
         );
         assert!(!limits_1000.exceeds_bin(&sb.0.join("missing")), "gone");
+    }
+
+    /// #1213: whatever a sync client manages stays with the engine, also when the reparse point is
+    /// hidden; the sync root is looked up only when the attributes don't tell, and plain items
+    /// outside it still take the fast path.
+    #[test]
+    fn cloud_items_are_left_to_the_engine_without_a_reparse_point() {
+        const ARCHIVE: u32 = 0x20;
+        const UNPINNED: u32 = 0x10_0000;
+        const RECALL_ON_DATA_ACCESS: u32 = 0x40_0000;
+        const RECALL_ON_OPEN: u32 = 0x4_0000;
+        const PINNED: u32 = 0x8_0000;
+        const OFFLINE: u32 = 0x1000;
+        let asked = std::cell::Cell::new(0);
+        let ask = |attributes: u32, in_root: bool| {
+            kept_back(attributes, || {
+                asked.set(asked.get() + 1);
+                in_root
+            })
+        };
+        let cloud = [
+            ("online-only", ARCHIVE | RECALL_ON_DATA_ACCESS | UNPINNED),
+            ("online-only, no pin state", ARCHIVE | RECALL_ON_DATA_ACCESS),
+            ("always kept", ARCHIVE | PINNED),
+            ("freed up", ARCHIVE | UNPINNED),
+            ("offline", ARCHIVE | OFFLINE),
+            (
+                "folder not filled in",
+                FILE_ATTRIBUTE_DIRECTORY | RECALL_ON_OPEN,
+            ),
+        ];
+        for (what, attributes) in cloud {
+            assert_eq!(ask(attributes, false), Some(Kept::Cloud), "{what}");
+        }
+        assert_eq!(
+            ask(
+                ARCHIVE | FILE_ATTRIBUTE_REPARSE_POINT | RECALL_ON_DATA_ACCESS,
+                false
+            ),
+            Some(Kept::Link),
+            "an online-only file whose reparse point shows"
+        );
+        assert_eq!(ask(FILE_ATTRIBUTE_REPARSE_POINT, false), Some(Kept::Link));
+        assert_eq!(asked.get(), 0, "the attributes decided");
+
+        assert_eq!(
+            ask(ARCHIVE, true),
+            Some(Kept::SyncRoot),
+            "a local placeholder"
+        );
+        assert_eq!(ask(FILE_ATTRIBUTE_DIRECTORY, true), Some(Kept::SyncRoot));
+        // Read-only, hidden, system, archive, compressed, not indexed: nothing of the cloud.
+        let plain = 0x1 | 0x2 | 0x4 | ARCHIVE | 0x800 | 0x2000;
+        assert_eq!(ask(plain, false), None);
+        assert_eq!(ask(FILE_ATTRIBUTE_DIRECTORY, false), None);
+        assert_eq!(asked.get(), 4);
+    }
+
+    /// Sets the attributes of `path` to `attributes`.
+    fn set_attributes(path: &Path, attributes: u32) {
+        use windows::Win32::Storage::FileSystem::{FILE_FLAGS_AND_ATTRIBUTES, SetFileAttributesW};
+        let wide = windows::core::HSTRING::from(path.as_os_str());
+        // SAFETY: `wide` is NUL-terminated and outlives the call.
+        unsafe { SetFileAttributesW(&wide, FILE_FLAGS_AND_ATTRIBUTES(attributes)) }.unwrap();
+    }
+
+    /// #1213: a folder with a cloud item somewhere inside (here a file marked offline, as a sync
+    /// root inside it would hold) isn't measured for the fast path or the bin's limit: the engine
+    /// takes it. The same item on its own isn't held against the limit either.
+    #[test]
+    fn a_folder_holding_a_cloud_item_is_left_to_the_engine() {
+        const OFFLINE: u32 = 0x1000;
+        let sb = Scratch::new("cloud");
+        sized_tree(&sb.0);
+        let offline = sb.0.join(r"sub\deep.bin");
+        set_attributes(&offline, 0x20 | OFFLINE);
+        assert_eq!(tree_size(&sb.0), None);
+        assert_eq!(tree_size(&sb.0.join("sub")), None);
+        // The top folder's files make 1000 bytes, not past the limit yet, so `sub` is listed.
+        assert_eq!(tree_size_over(&sb.0, 1000), None);
+
+        let root = drive_root(&sb.0).expect("%TEMP% is on a drive letter");
+        let limits = |limit: u64| Limits {
+            policy: std::cell::OnceCell::from(None),
+            drives: std::iter::once((root.clone(), Some(limit))).collect(),
+        };
+        assert!(!limits(99).exceeds_bin(&offline), "the engine decides");
+        assert!(limits(99).exceeds_bin(&sb.0.join("f0.bin")), "a plain file");
+        assert!(!limits(1000).exceeds_bin(&sb.0), "the engine decides");
+
+        // Without the mark it is measured as before.
+        set_attributes(&offline, 0x20);
+        assert_eq!(tree_size(&sb.0), Some(1500));
+        assert!(limits(1000).exceeds_bin(&sb.0));
+    }
+
+    /// #1213: a file marked as a sync client's (offline here, with no reparse point, as an
+    /// online-only file looks to a process placeholders are disguised for) is never renamed into
+    /// the bin: it stays where it is, for the engine.
+    #[test]
+    #[ignore = "uses the real Recycle Bin (only this test's own temp items, purged at the end)"]
+    fn an_offline_file_is_left_to_the_engine() {
+        let sb = Sandbox::new("offline");
+        let file = sb.file("cloud.bin", "1234");
+        set_attributes(&file, 0x20 | 0x1000);
+        assert_eq!(recycle(&file), None);
+        assert!(file.exists());
+        assert!(recycled_from(&sb.0).is_empty());
+        let declines = test_support::declines();
+        assert!(
+            declines.iter().any(|d| d.contains("cloud.bin")),
+            "{declines:?}"
+        );
+    }
+
+    /// Against this PC's own OneDrive (`ARKE_LIVE_ONEDRIVE_FILE`, an online-only file in it):
+    /// fast recycle leaves it where it is, still online-only, for the engine (#1213).
+    #[test]
+    #[ignore = "needs a signed-in OneDrive and ARKE_LIVE_ONEDRIVE_FILE"]
+    fn a_real_online_only_file_is_left_to_the_engine() {
+        use std::os::windows::fs::MetadataExt as _;
+        const RECALL_ON_DATA_ACCESS: u32 = 0x0040_0000;
+        // CI runs this module's ignored tests too, with no OneDrive.
+        let Some(file) = std::env::var_os("ARKE_LIVE_ONEDRIVE_FILE").map(PathBuf::from) else {
+            return;
+        };
+        let online_only =
+            || std::fs::metadata(&file).unwrap().file_attributes() & RECALL_ON_DATA_ACCESS != 0;
+        assert!(online_only(), "not online-only to begin with");
+        assert_eq!(recycle(&file), None);
+        assert!(file.exists());
+        assert!(online_only(), "downloaded");
     }
 
     #[test]

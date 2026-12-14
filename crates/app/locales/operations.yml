@@ -16,6 +16,7 @@ drive.local:
   ru: "Локальный диск"
   fr: "Disque local"
   ko: "로컬 디스크"
+  th: "ดิสก์ในเครื่อง"
   hu: Helyi lemez
 drive.root:
   en: File System
@@ -28,6 +29,7 @@ drive.root:
   ru: "Файловая система"
   fr: "Système de fichiers"
   ko: "파일 시스템"
+  th: "ระบบไฟล์"
   hu: Fájlrendszer
 drive.network:
   en: Network Drive
@@ -40,6 +42,7 @@ drive.network:
   ru: "Сетевой диск"
   fr: "Lecteur réseau"
   ko: "네트워크 드라이브"
+  th: "ไดรฟ์เครือข่าย"
   hu: Hálózati meghajtó
 drive.removable:
   en: Removable Disk
@@ -52,6 +55,7 @@ drive.removable:
   ru: "Съемный диск"
   fr: "Disque amovible"
   ko: "이동식 디스크"
+  th: "ดิสก์ที่ถอดได้"
   hu: Cserélhető lemez
 drive.floppy:
   en: Floppy Disk Drive
@@ -64,6 +68,7 @@ drive.floppy:
   ru: "Дисковод гибких дисков"
   fr: "Lecteur de disquette"
   ko: "플로피 디스크 드라이브"
+  th: "ไดรฟ์ฟลอปปีดิสก์"
   hu: Hajlékonylemez-meghajtó
 drive.cdrom:
   en: CD Drive
@@ -76,6 +81,7 @@ drive.cdrom:
   ru: "CD-дисковод"
   fr: "Lecteur de CD"
   ko: "CD 드라이브"
+  th: "ไดรฟ์ซีดี"
   hu: CD-meghajtó
 drive.other:
   en: Drive
@@ -88,6 +94,7 @@ drive.other:
   ru: "Диск"
   fr: "Lecteur"
   ko: "드라이브"
+  th: "ไดรฟ์"
   hu: Meghajtó
 error.format_failed:
   en: The drive could not be formatted.
@@ -100,6 +107,7 @@ error.format_failed:
   ru: "Не удалось отформатировать диск."
   fr: "Le lecteur n'a pas pu être formaté."
   ko: "드라이브를 포맷할 수 없습니다."
+  th: "ฟอร์แมตไดรฟ์ไม่สำเร็จ"
   hu: A meghajtót nem sikerült formázni.
 error.format_unsupported:
   en: This drive can't be formatted.
@@ -112,6 +120,7 @@ error.format_unsupported:
   ru: "Этот диск нельзя отформатировать."
   fr: "Ce lecteur ne peut pas être formaté."
   ko: "이 드라이브는 포맷할 수 없습니다."
+  th: "ไม่สามารถฟอร์แมตไดรฟ์นี้ได้"
   hu: Ez a meghajtó nem formázható.
 confirm.cancel:
   en: "Cancel"
@@ -124,6 +133,7 @@ confirm.cancel:
   ru: "Отмена"
   fr: "Annuler"
   ko: "취소"
+  th: "ยกเลิก"
   hu: Mégse
 confirm.recycle_title:
   en: "Move to the Recycle Bin?"
@@ -136,6 +146,7 @@ confirm.recycle_title:
   ru: "Переместить в корзину?"
   fr: "Déplacer vers la Corbeille ?"
   ko: "휴지통으로 이동하시겠습니까?"
+  th: "ย้ายไปยังถังรีไซเคิลหรือไม่?"
   hu: Áthelyezés a Lomtárba?
 confirm.recycle_one:
   en: "“%{name}” will be moved to the Recycle Bin."
@@ -148,6 +159,7 @@ confirm.recycle_one:
   ru: "«%{name}» будет перемещен в корзину."
   fr: "« %{name} » sera déplacé vers la Corbeille."
   ko: "“%{name}”을(를) 휴지통으로 이동합니다."
+  th: "“%{name}” จะถูกย้ายไปยังถังรีไซเคิล"
   hu: "„%{name}” a Lomtárba kerül."
 confirm.recycle_many:
   en: "%{count} items will be moved to the Recycle Bin."
@@ -160,6 +172,7 @@ confirm.recycle_many:
   ru: "Элементов, которые будут перемещены в корзину: %{count}."
   fr: "%{count} éléments seront déplacés vers la Corbeille."
   ko: "항목 %{count}개를 휴지통으로 이동합니다."
+  th: "%{count} รายการจะถูกย้ายไปยังถังรีไซเคิล"
   hu: "%{count} elem a Lomtárba kerül."
 confirm.recycle_ok:
   en: "Move to Recycle Bin"
@@ -172,6 +185,7 @@ confirm.recycle_ok:
   ru: "Переместить в корзину"
   fr: "Déplacer vers la Corbeille"
   ko: "휴지통으로 이동"
+  th: "ย้ายไปยังถังรีไซเคิล"
   hu: Áthelyezés a Lomtárba
 confirm.ext_title:
   en: "Change the file name extension?"
@@ -184,6 +198,7 @@ confirm.ext_title:
   ru: "Изменить расширение имени файла?"
   fr: "Modifier l'extension du nom de fichier ?"
   ko: "파일 확장명을 바꾸시겠습니까?"
+  th: "เปลี่ยนนามสกุลไฟล์หรือไม่?"
   hu: Módosítja a fájlnévkiterjesztést?
 confirm.ext_body:
   en: "After renaming to “%{name}”, the file might not open in its usual app."
@@ -196,6 +211,7 @@ confirm.ext_body:
   ru: "После переименования в «%{name}» файл может не открываться в привычном приложении."
   fr: "Après le renommage en « %{name} », le fichier risque de ne plus s'ouvrir avec son application habituelle."
   ko: "“%{name}”(으)로 이름을 바꾸면 파일이 평소 사용하는 앱에서 열리지 않을 수 있습니다."
+  th: "หลังจากเปลี่ยนชื่อเป็น “%{name}” ไฟล์อาจเปิดด้วยแอปที่ใช้ตามปกติไม่ได้"
   hu: Ha „%{name}” névre nevezi át, a fájl lehet, hogy nem nyílik meg a szokásos alkalmazásban.
 confirm.ext_ok:
   en: "Rename"
@@ -208,6 +224,7 @@ confirm.ext_ok:
   ru: "Переименовать"
   fr: "Renommer"
   ko: "이름 바꾸기"
+  th: "เปลี่ยนชื่อ"
   hu: Átnevezés
 error.terminal_failed:
   en: "Couldn't open a terminal: %{error}"
@@ -220,6 +237,7 @@ error.terminal_failed:
   ru: "Не удалось открыть терминал: %{error}"
   fr: "Impossible d'ouvrir un terminal : %{error}"
   ko: "터미널을 열 수 없습니다: %{error}"
+  th: "เปิดเทอร์มินัลไม่สำเร็จ: %{error}"
   hu: "Nem sikerült terminált nyitni: %{error}"
 # ─── Toasts
 toast.extracting:
@@ -233,6 +251,7 @@ toast.extracting:
   ru: "Извлечение «%{name}»"
   fr: "Extraction de « %{name} »"
   ko: "“%{name}” 압축 푸는 중"
+  th: "กำลังแตกไฟล์ “%{name}”"
   hu: "„%{name}” kibontása"
 toast.cancel:
   en: Cancel
@@ -245,6 +264,7 @@ toast.cancel:
   ru: "Отмена"
   fr: "Annuler"
   ko: "취소"
+  th: "ยกเลิก"
   hu: Mégse
 toast.op_detail:
   en: "%{op}: %{detail}"
@@ -257,6 +277,7 @@ toast.op_detail:
   ru: "%{op}: %{detail}"
   fr: "%{op} : %{detail}"
   ko: "%{op}: %{detail}"
+  th: "%{op}: %{detail}"
   hu: "%{op}: %{detail}"
 toast.op_preparing:
   en: "%{op}: getting ready…"
@@ -269,6 +290,7 @@ toast.op_preparing:
   ru: "%{op}: подготовка…"
   fr: "%{op} : préparation…"
   ko: "%{op}: 준비하는 중…"
+  th: "%{op}: กำลังเตรียมการ…"
   hu: "%{op}: előkészítés…"
 toast.op_progress:
   en: "%{op}: %{done} done"
@@ -281,6 +303,7 @@ toast.op_progress:
   ru: "%{op}: готово %{done}"
   fr: "%{op} : %{done} effectués"
   ko: "%{op}: %{done} 완료"
+  th: "%{op}: เสร็จแล้ว %{done}"
   hu: "%{op}: %{done} kész"
 toast.op_cancelling:
   en: "%{op}: stopping…"
@@ -293,6 +316,7 @@ toast.op_cancelling:
   ru: "%{op}: остановка…"
   fr: "%{op} : arrêt…"
   ko: "%{op}: 중지하는 중…"
+  th: "%{op}: กำลังหยุด…"
   hu: "%{op}: leállítás…"
 toast.ops_running:
   en: File operation in progress…
@@ -305,6 +329,7 @@ toast.ops_running:
   ru: "Выполняется файловая операция…"
   fr: "Opération sur les fichiers en cours…"
   ko: "파일 작업을 진행하는 중…"
+  th: "กำลังดำเนินการกับไฟล์…"
   hu: Fájlművelet folyamatban…
 toast.close:
   en: Close
@@ -317,6 +342,7 @@ toast.close:
   ru: "Закрыть"
   fr: "Fermer"
   ko: "닫기"
+  th: "ปิด"
   hu: Bezárás
 toast.undo:
   en: "Undo"
@@ -329,6 +355,7 @@ toast.undo:
   ru: "Отменить"
   fr: "Annuler"
   ko: "실행 취소"
+  th: "เลิกทำ"
   hu: Visszavonás
 error.link_no_target:
   en: "Couldn't read where this link points: %{error}"
@@ -341,6 +368,7 @@ error.link_no_target:
   ru: "Не удалось определить, куда указывает эта ссылка: %{error}"
   fr: "Impossible de lire la cible de ce lien : %{error}"
   ko: "이 링크가 가리키는 위치를 읽을 수 없습니다: %{error}"
+  th: "อ่านปลายทางของลิงก์นี้ไม่ได้: %{error}"
   hu: "Nem olvasható, hová mutat ez a hivatkozás: %{error}"
 error.shortcut_no_target:
   en: This shortcut doesn't point to a file or folder
@@ -353,6 +381,7 @@ error.shortcut_no_target:
   ru: "Этот ярлык не указывает на файл или папку"
   fr: "Ce raccourci ne pointe pas vers un fichier ou un dossier"
   ko: "이 바로 가기는 파일이나 폴더를 가리키지 않습니다"
+  th: "ทางลัดนี้ไม่ได้ชี้ไปยังไฟล์หรือโฟลเดอร์"
   hu: Ez a parancsikon nem fájlra vagy mappára mutat
 error.cloud_pin_failed:
   en: "Couldn't change how these files are kept: %{error}"
@@ -365,6 +394,7 @@ error.cloud_pin_failed:
   ru: "Не удалось изменить способ хранения этих файлов: %{error}"
   fr: "Impossible de modifier la façon dont ces fichiers sont conservés : %{error}"
   ko: "이 파일들의 유지 방법을 변경할 수 없습니다: %{error}"
+  th: "เปลี่ยนวิธีเก็บไฟล์เหล่านี้ไม่สำเร็จ: %{error}"
   hu: "Nem sikerült módosítani, hogyan legyenek megőrizve ezek a fájlok: %{error}"
 archive_password.title:
   en: Enter password
@@ -377,6 +407,7 @@ archive_password.title:
   ru: "Введите пароль"
   fr: "Saisir le mot de passe"
   ko: "암호 입력"
+  th: "ป้อนรหัสผ่าน"
   hu: Jelszó megadása
 archive_password.intro:
   en: "“%{name}” is password-protected."
@@ -389,6 +420,7 @@ archive_password.intro:
   ru: "«%{name}» защищен паролем."
   fr: "« %{name} » est protégé par mot de passe."
   ko: "“%{name}”은(는) 암호로 보호되어 있습니다."
+  th: "“%{name}” ได้รับการป้องกันด้วยรหัสผ่าน"
   hu: "„%{name}” jelszóval védett."
 archive_password.ok:
   en: Extract
@@ -401,6 +433,7 @@ archive_password.ok:
   ru: "Извлечь"
   fr: "Extraire"
   ko: "압축 풀기"
+  th: "แตกไฟล์"
   hu: Kibontás
 archive_password.wrong:
   en: The password is incorrect. Try again.
@@ -413,6 +446,7 @@ archive_password.wrong:
   ru: "Неверный пароль. Попробуйте еще раз."
   fr: "Le mot de passe est incorrect. Réessayez."
   ko: "암호가 올바르지 않습니다. 다시 시도하세요."
+  th: "รหัสผ่านไม่ถูกต้อง ลองอีกครั้ง"
   hu: A jelszó helytelen. Próbálja újra.
 error.not_on_remote:
   en: Not available for items on a server
@@ -425,6 +459,7 @@ error.not_on_remote:
   ru: "Недоступно для элементов на сервере"
   fr: "Indisponible pour les éléments d'un serveur"
   ko: "서버의 항목에는 사용할 수 없습니다"
+  th: "ใช้ไม่ได้กับรายการบนเซิร์ฟเวอร์"
   hu: Kiszolgálón lévő elemeknél nem érhető el
 # ─── Notices and errors
 ops.list_separator:
@@ -438,6 +473,7 @@ ops.list_separator:
   ru: ", "
   fr: ", "
   ko: ", "
+  th: ","
   hu: ", "
 fail.in_use_by:
   en: "“%{name}” is in use by %{apps}"
@@ -450,6 +486,7 @@ fail.in_use_by:
   ru: "«%{name}» используется: %{apps}"
   fr: "« %{name} » est utilisé par %{apps}"
   ko: "“%{name}”은(는) %{apps}에서 사용 중입니다"
+  th: "“%{name}” กำลังถูกใช้งานโดย %{apps}"
   hu: "„%{name}” használatban van itt: %{apps}"
 fail.app_pid:
   en: "%{app} (PID %{pid})"
@@ -462,6 +499,7 @@ fail.app_pid:
   ru: "%{app} (PID %{pid})"
   fr: "%{app} (PID %{pid})"
   ko: "%{app}(PID %{pid})"
+  th: "%{app} (PID %{pid})"
   hu: "%{app} (PID %{pid})"
 fail.more_apps:
   en: " and %{count} more"
@@ -474,6 +512,7 @@ fail.more_apps:
   ru: " и еще %{count}"
   fr: " et %{count} autre(s)"
   ko: " 외 %{count}개"
+  th: " และอีก %{count}"
   hu: " és még %{count}"
 fail.in_use:
   en: "“%{name}” is open in another program"
@@ -486,6 +525,7 @@ fail.in_use:
   ru: "«%{name}» открыт в другой программе"
   fr: "« %{name} » est ouvert dans un autre programme"
   ko: "“%{name}”은(는) 다른 프로그램에서 열려 있습니다"
+  th: "“%{name}” เปิดอยู่ในโปรแกรมอื่น"
   hu: "„%{name}” meg van nyitva egy másik programban"
 fail.access_denied:
   en: "No permission for “%{name}” (access denied)"
@@ -498,6 +538,7 @@ fail.access_denied:
   ru: "Нет разрешения для «%{name}» (отказано в доступе)"
   fr: "Aucune autorisation pour « %{name} » (accès refusé)"
   ko: "“%{name}”에 대한 권한이 없습니다(액세스가 거부되었습니다)"
+  th: "ไม่มีสิทธิ์เข้าถึง “%{name}” (ถูกปฏิเสธการเข้าถึง)"
   hu: "Nincs jogosultság ehhez: „%{name}” (a hozzáférés megtagadva)"
 fail.still_busy:
   en: "“%{name}” is still in use; try again in a moment"
@@ -510,6 +551,7 @@ fail.still_busy:
   ru: "«%{name}» ещё используется; повторите попытку чуть позже"
   fr: "« %{name} » est encore utilisé ; réessayez dans un instant"
   ko: "“%{name}”이(가) 아직 사용 중입니다. 잠시 후 다시 시도하세요"
+  th: "“%{name}” ยังถูกใช้งานอยู่ ลองอีกครั้งในอีกสักครู่"
   hu: "„%{name}” még használatban van; próbálja újra egy pillanat múlva"
 fail.read_only:
   en: "“%{name}” is read-only"
@@ -522,6 +564,7 @@ fail.read_only:
   ru: "«%{name}» доступен только для чтения"
   fr: "« %{name} » est en lecture seule"
   ko: "“%{name}”은(는) 읽기 전용입니다"
+  th: "“%{name}” เป็นแบบอ่านอย่างเดียว"
   hu: "„%{name}” írásvédett"
 fail.too_long:
   en: "The path of “%{name}” is too long"
@@ -534,6 +577,7 @@ fail.too_long:
   ru: "Слишком длинный путь у «%{name}»"
   fr: "Le chemin de « %{name} » est trop long"
   ko: "“%{name}”의 경로가 너무 깁니다"
+  th: "พาธของ “%{name}” ยาวเกินไป"
   hu: "„%{name}” elérési útja túl hosszú"
 fail.no_recycle_bin:
   en: "“%{name}” can't go to the Recycle Bin"
@@ -546,6 +590,7 @@ fail.no_recycle_bin:
   ru: "«%{name}» нельзя поместить в корзину"
   fr: "« %{name} » ne peut pas aller dans la Corbeille"
   ko: "“%{name}”은(는) 휴지통으로 이동할 수 없습니다"
+  th: "“%{name}” ไม่สามารถย้ายไปยังถังรีไซเคิลได้"
   hu: "„%{name}” nem helyezhető a Lomtárba"
 fail.too_big_for_bin:
   en: "“%{name}” is too big for the Recycle Bin"
@@ -558,6 +603,7 @@ fail.too_big_for_bin:
   ru: "Элемент «%{name}» слишком велик для корзины"
   fr: "« %{name} » est trop volumineux pour la Corbeille"
   ko: "“%{name}”은(는) 휴지통에 넣기에는 너무 큽니다"
+  th: "“%{name}” ใหญ่เกินกว่าจะใส่ในถังรีไซเคิล"
   hu: "„%{name}” túl nagy a Lomtárhoz"
 fail.bad_name:
   en: "The Recycle Bin can't take the name “%{name}”"
@@ -570,6 +616,7 @@ fail.bad_name:
   ru: "Корзина не принимает имя «%{name}»"
   fr: "La Corbeille n'accepte pas le nom « %{name} »"
   ko: "휴지통에서 “%{name}”(이)라는 이름을 사용할 수 없습니다"
+  th: "ถังรีไซเคิลรับชื่อ “%{name}” ไม่ได้"
   hu: A Lomtár nem fogadja el a(z) „%{name}” nevet
 fail.bad_name_inside:
   en: "“%{name}” contains names the Recycle Bin can't take (ending in a period or space, or like “con”)"
@@ -582,6 +629,7 @@ fail.bad_name_inside:
   ru: "В «%{name}» есть имена, которые корзина не принимает (оканчиваются точкой или пробелом либо вроде «con»)"
   fr: "« %{name} » contient des noms que la Corbeille n'accepte pas (se terminant par un point ou un espace, ou comme « con »)"
   ko: "“%{name}”에 휴지통에서 사용할 수 없는 이름이 들어 있습니다(마침표나 공백으로 끝나거나 “con” 같은 이름)"
+  th: "“%{name}” มีชื่อที่ถังรีไซเคิลรับไม่ได้ (ลงท้ายด้วยจุดหรือช่องว่าง หรือเป็นชื่ออย่าง “con”)"
   hu: "„%{name}” olyan neveket tartalmaz, amelyeket a Lomtár nem fogad el (pontra vagy szóközre végződnek, vagy olyanok, mint a „con”)"
 fail.disk_full:
   en: "Not enough space for “%{name}”"
@@ -594,6 +642,7 @@ fail.disk_full:
   ru: "Недостаточно места для «%{name}»"
   fr: "Espace insuffisant pour « %{name} »"
   ko: "“%{name}”을(를) 위한 공간이 부족합니다"
+  th: "พื้นที่ไม่พอสำหรับ “%{name}”"
   hu: "Nincs elég hely ehhez: „%{name}”"
 fail.too_big_for_drive:
   en: "“%{name}” is too large for this drive: FAT32 can't hold files over 4 GB"
@@ -606,6 +655,7 @@ fail.too_big_for_drive:
   ru: "«%{name}» слишком велик для этого диска: FAT32 не поддерживает файлы больше 4 ГБ"
   fr: "« %{name} » est trop volumineux pour ce lecteur : FAT32 n'accepte pas les fichiers de plus de 4 Go"
   ko: "“%{name}”이(가) 너무 커서 이 드라이브에 저장할 수 없습니다. FAT32에는 4GB를 초과하는 파일을 저장할 수 없습니다"
+  th: "“%{name}” ใหญ่เกินไปสำหรับไดรฟ์นี้: FAT32 เก็บไฟล์ที่ใหญ่กว่า 4 GB ไม่ได้"
   hu: "„%{name}” túl nagy ehhez a meghajtóhoz: a FAT32 nem tárol 4 GB-nál nagyobb fájlt"
 fail.offline:
   en: "Can't reach the network location of “%{name}”"
@@ -618,6 +668,7 @@ fail.offline:
   ru: "Не удается подключиться к сетевому расположению «%{name}»"
   fr: "Impossible d'atteindre l'emplacement réseau de « %{name} »"
   ko: "“%{name}”의 네트워크 위치에 연결할 수 없습니다"
+  th: "เข้าถึงตำแหน่งเครือข่ายของ “%{name}” ไม่ได้"
   hu: A(z) „%{name}” hálózati helye nem érhető el
 fail.name_taken:
   en: "An item named “%{name}” appeared there meanwhile and was left as it is"
@@ -630,6 +681,7 @@ fail.name_taken:
   ru: "Элемент с именем «%{name}» тем временем появился там и оставлен как есть"
   fr: "Un élément nommé « %{name} » est apparu entre-temps à cet endroit et a été laissé tel quel"
   ko: "그 사이에 “%{name}”(이)라는 항목이 생겨서 그대로 두었습니다"
+  th: "มีรายการชื่อ “%{name}” โผล่ขึ้นมาที่นั่นระหว่างนี้ และคงไว้ตามเดิม"
   hu: Időközben megjelent egy „%{name}” nevű elem, és úgy maradt, ahogy volt
 fail.properties_lost:
   en: "“%{name}” has properties the destination can't keep"
@@ -642,6 +694,7 @@ fail.properties_lost:
   ru: "У «%{name}» есть свойства, которые назначение не может сохранить"
   fr: "« %{name} » a des propriétés que la destination ne peut pas conserver"
   ko: "“%{name}”에는 대상에서 유지할 수 없는 속성이 있습니다"
+  th: "“%{name}” มีคุณสมบัติที่ปลายทางเก็บไว้ไม่ได้"
   hu: "„%{name}” olyan tulajdonságokkal rendelkezik, amelyeket a cél nem tud megőrizni"
 fail.drive_gone:
   en: "Its drive is no longer connected"
@@ -654,6 +707,7 @@ fail.drive_gone:
   ru: "Его диск больше не подключен"
   fr: "Son lecteur n'est plus connecté"
   ko: "해당 드라이브가 더 이상 연결되어 있지 않습니다"
+  th: "ไดรฟ์ของรายการนี้ไม่ได้เชื่อมต่ออยู่แล้ว"
   hu: A meghajtója már nincs csatlakoztatva
 fail.into_itself:
   en: "The destination is inside it"
@@ -666,6 +720,7 @@ fail.into_itself:
   ru: "Место назначения находится внутри него"
   fr: "La destination se trouve à l'intérieur"
   ko: "대상이 그 안에 있습니다"
+  th: "ปลายทางอยู่ภายในรายการนี้"
   hu: A cél benne van
 fail.stopped:
   en: "Stopped before the end"
@@ -678,6 +733,7 @@ fail.stopped:
   ru: "Остановлено до завершения"
   fr: "Arrêté avant la fin"
   ko: "끝나기 전에 중지되었습니다"
+  th: "หยุดก่อนเสร็จสิ้น"
   hu: A vége előtt leállt
 fail.partly_deleted:
   en: "“%{name}” was only partly deleted; what's left of it is still in the Recycle Bin"
@@ -690,6 +746,7 @@ fail.partly_deleted:
   ru: "Элемент «%{name}» удален лишь частично; то, что от него осталось, по-прежнему в корзине"
   fr: "« %{name} » n'a été que partiellement supprimé ; ce qu'il en reste est toujours dans la Corbeille"
   ko: "“%{name}”은(는) 일부만 삭제되었습니다. 남은 항목은 휴지통에 있습니다"
+  th: "“%{name}” ถูกลบไปเพียงบางส่วน ส่วนที่เหลือยังอยู่ในถังรีไซเคิล"
   hu: "„%{name}” csak részben törlődött; ami megmaradt belőle, még a Lomtárban van"
 fail.many_one:
   en: "%{count} item failed: %{list}"
@@ -702,6 +759,7 @@ fail.many_one:
   ru: "Не удалось обработать %{count} элемент: %{list}"
   fr: "%{count} élément a échoué : %{list}"
   ko: "항목 %{count}개 실패: %{list}"
+  th: "%{count} รายการไม่สำเร็จ: %{list}"
   hu: "%{count} elem sikertelen: %{list}"
 fail.many_other:
   en: "%{count} items failed: %{list}"
@@ -714,6 +772,7 @@ fail.many_other:
   ru: "Не удалось обработать элементы (%{count}): %{list}"
   fr: "%{count} éléments ont échoué : %{list}"
   ko: "항목 %{count}개 실패: %{list}"
+  th: "%{count} รายการไม่สำเร็จ: %{list}"
   hu: "%{count} elem sikertelen: %{list}"
 fail.why_names:
   en: "%{why} (%{names})"
@@ -726,6 +785,7 @@ fail.why_names:
   ru: "%{why} (%{names})"
   fr: "%{why} (%{names})"
   ko: "%{why}(%{names})"
+  th: "%{why} (%{names})"
   hu: "%{why} (%{names})"
 fail.more_items:
   en: " and %{count} more"
@@ -738,6 +798,7 @@ fail.more_items:
   ru: " и еще %{count}"
   fr: " et %{count} autre(s)"
   ko: " 외 %{count}개"
+  th: " และอีก %{count}"
   hu: " és még %{count}"
 fail.why_in_use:
   en: in use by another program
@@ -750,6 +811,7 @@ fail.why_in_use:
   ru: "используется другой программой"
   fr: "utilisé par un autre programme"
   ko: "다른 프로그램에서 사용 중"
+  th: "กำลังถูกใช้งานโดยโปรแกรมอื่น"
   hu: másik program használja
 fail.why_denied:
   en: no permission
@@ -762,6 +824,7 @@ fail.why_denied:
   ru: "нет разрешения"
   fr: "aucune autorisation"
   ko: "권한 없음"
+  th: "ไม่มีสิทธิ์"
   hu: nincs jogosultság
 fail.why_still_busy:
   en: still in use, try again in a moment
@@ -774,6 +837,7 @@ fail.why_still_busy:
   ru: "ещё используется, повторите чуть позже"
   fr: "encore utilisé, réessayez dans un instant"
   ko: "아직 사용 중, 잠시 후 다시 시도"
+  th: "ยังถูกใช้งานอยู่ ลองอีกครั้งในอีกสักครู่"
   hu: még használatban van, próbálja újra egy pillanat múlva
 fail.why_read_only:
   en: read-only
@@ -786,6 +850,7 @@ fail.why_read_only:
   ru: "только для чтения"
   fr: "lecture seule"
   ko: "읽기 전용"
+  th: "อ่านอย่างเดียว"
   hu: írásvédett
 fail.why_too_long:
   en: path too long
@@ -798,6 +863,7 @@ fail.why_too_long:
   ru: "слишком длинный путь"
   fr: "chemin trop long"
   ko: "경로가 너무 김"
+  th: "พาธยาวเกินไป"
   hu: az elérési út túl hosszú
 fail.why_no_bin:
   en: can't go to the Recycle Bin
@@ -810,6 +876,7 @@ fail.why_no_bin:
   ru: "нельзя поместить в корзину"
   fr: "ne peut pas aller dans la Corbeille"
   ko: "휴지통으로 이동할 수 없음"
+  th: "ย้ายไปยังถังรีไซเคิลไม่ได้"
   hu: nem helyezhető a Lomtárba
 fail.why_bad_name:
   en: names the Recycle Bin can't take
@@ -822,6 +889,7 @@ fail.why_bad_name:
   ru: "имена, которые корзина не принимает"
   fr: "noms que la Corbeille n'accepte pas"
   ko: "휴지통에서 사용할 수 없는 이름"
+  th: "ชื่อที่ถังรีไซเคิลรับไม่ได้"
   hu: olyan nevek, amelyeket a Lomtár nem fogad el
 fail.why_disk_full:
   en: not enough space
@@ -834,6 +902,7 @@ fail.why_disk_full:
   ru: "недостаточно места"
   fr: "espace insuffisant"
   ko: "공간 부족"
+  th: "พื้นที่ไม่พอ"
   hu: nincs elég hely
 fail.why_too_big_for_drive:
   en: FAT32 can't hold files over 4 GB
@@ -846,6 +915,7 @@ fail.why_too_big_for_drive:
   ru: "FAT32 не поддерживает файлы больше 4 ГБ"
   fr: "FAT32 n'accepte pas les fichiers de plus de 4 Go"
   ko: "FAT32에는 4GB를 초과하는 파일을 저장할 수 없음"
+  th: "FAT32 เก็บไฟล์ที่ใหญ่กว่า 4 GB ไม่ได้"
   hu: a FAT32 nem tárol 4 GB-nál nagyobb fájlt
 fail.why_name_taken:
   en: an item with the same name appeared there meanwhile
@@ -858,6 +928,7 @@ fail.why_name_taken:
   ru: "элемент с таким же именем тем временем появился там"
   fr: "un élément du même nom est apparu entre-temps à cet endroit"
   ko: "그 사이에 같은 이름의 항목이 생김"
+  th: "มีรายการชื่อเดียวกันโผล่ขึ้นมาที่นั่นระหว่างนี้"
   hu: időközben megjelent egy ugyanilyen nevű elem
 fail.why_properties_lost:
   en: "properties the destination can't keep"
@@ -870,6 +941,7 @@ fail.why_properties_lost:
   ru: "свойства, которые назначение не может сохранить"
   fr: "propriétés que la destination ne peut pas conserver"
   ko: "대상에서 유지할 수 없는 속성"
+  th: "คุณสมบัติที่ปลายทางเก็บไว้ไม่ได้"
   hu: olyan tulajdonságok, amelyeket a cél nem tud megőrizni
 fail.why_offline:
   en: network location unreachable
@@ -882,6 +954,7 @@ fail.why_offline:
   ru: "сетевое расположение недоступно"
   fr: "emplacement réseau inaccessible"
   ko: "네트워크 위치에 연결할 수 없음"
+  th: "เข้าถึงตำแหน่งเครือข่ายไม่ได้"
   hu: a hálózati hely nem érhető el
 fail.why_gone:
   en: not found
@@ -894,6 +967,7 @@ fail.why_gone:
   ru: "не найдено"
   fr: "introuvable"
   ko: "찾을 수 없음"
+  th: "ไม่พบ"
   hu: nem található
 fail.why_other:
   en: an unexpected error
@@ -906,6 +980,7 @@ fail.why_other:
   ru: "непредвиденная ошибка"
   fr: "une erreur inattendue"
   ko: "예기치 않은 오류"
+  th: "ข้อผิดพลาดที่ไม่คาดคิด"
   hu: váratlan hiba
 fail.sentence_gap:
   en: ". "
@@ -918,6 +993,7 @@ fail.sentence_gap:
   ru: ". "
   fr: ". "
   ko: ". "
+  th: "."
   hu: ". "
 fail.hint_close:
   en: "Close it there, then try again."
@@ -930,6 +1006,7 @@ fail.hint_close:
   ru: "Закройте его там и повторите попытку."
   fr: "Fermez-le à cet endroit, puis réessayez."
   ko: "해당 프로그램에서 닫은 다음 다시 시도하세요."
+  th: "ปิดที่นั่นก่อน แล้วลองอีกครั้ง"
   hu: Zárja be ott, majd próbálja újra.
 fail.hint_permanent:
   en: "Shift+Delete deletes it permanently."
@@ -942,6 +1019,7 @@ fail.hint_permanent:
   ru: "Shift+Delete удаляет окончательно."
   fr: "Shift+Suppr le supprime définitivement."
   ko: "Shift+Delete를 누르면 영구적으로 삭제됩니다."
+  th: "กด Shift+Delete เพื่อลบถาวร"
   hu: A Shift+Delete véglegesen törli.
 confirm.gap:
   en: " "
@@ -954,6 +1032,7 @@ confirm.gap:
   ru: " "
   fr: " "
   ko: " "
+  th: ""
   hu: " "
 confirm.no_bin_one:
   en: "“%{name}” is on a drive without a Recycle Bin, so it will be permanently deleted. This can't be undone."
@@ -966,6 +1045,7 @@ confirm.no_bin_one:
   ru: "Элемент «%{name}» находится на диске без корзины, поэтому он будет удален окончательно. Это нельзя отменить."
   fr: "« %{name} » se trouve sur un lecteur sans Corbeille ; il sera donc supprimé définitivement. Cette action est irréversible."
   ko: "“%{name}”은(는) 휴지통이 없는 드라이브에 있으므로 영구적으로 삭제됩니다. 이 작업은 되돌릴 수 없습니다."
+  th: "“%{name}” อยู่บนไดรฟ์ที่ไม่มีถังรีไซเคิล จึงจะถูกลบถาวร ไม่สามารถเลิกทำได้"
   hu: "„%{name}” olyan meghajtón van, amelyen nincs Lomtár, ezért véglegesen törlődik. Ez nem vonható vissza."
 confirm.no_bin_many:
   en: "%{count} items are on a drive without a Recycle Bin, so they will be permanently deleted. This can't be undone."
@@ -978,6 +1058,7 @@ confirm.no_bin_many:
   ru: "Элементы (%{count}) находятся на диске без корзины, поэтому они будут удалены окончательно. Это нельзя отменить."
   fr: "%{count} éléments se trouvent sur un lecteur sans Corbeille ; ils seront donc supprimés définitivement. Cette action est irréversible."
   ko: "항목 %{count}개가 휴지통이 없는 드라이브에 있으므로 영구적으로 삭제됩니다. 이 작업은 되돌릴 수 없습니다."
+  th: "%{count} รายการอยู่บนไดรฟ์ที่ไม่มีถังรีไซเคิล จึงจะถูกลบถาวร ไม่สามารถเลิกทำได้"
   hu: "%{count} elem olyan meghajtón van, amelyen nincs Lomtár, ezért véglegesen törlődik. Ez nem vonható vissza."
 confirm.too_big_one:
   en: "“%{name}” is too big for the Recycle Bin, so it can only be deleted permanently. This can't be undone."
@@ -990,6 +1071,7 @@ confirm.too_big_one:
   ru: "Элемент «%{name}» слишком велик для корзины, поэтому его можно только удалить окончательно. Это нельзя отменить."
   fr: "« %{name} » est trop volumineux pour la Corbeille ; il ne peut être supprimé que définitivement. Cette action est irréversible."
   ko: "“%{name}”은(는) 휴지통에 넣기에는 너무 커서 영구적으로만 삭제할 수 있습니다. 이 작업은 되돌릴 수 없습니다."
+  th: "“%{name}” ใหญ่เกินกว่าจะใส่ในถังรีไซเคิล จึงลบได้แบบถาวรเท่านั้น ไม่สามารถเลิกทำได้"
   hu: "„%{name}” túl nagy a Lomtárhoz, ezért csak véglegesen törölhető. Ez nem vonható vissza."
 confirm.too_big_many:
   en: "%{count} items are too big for the Recycle Bin, so they can only be deleted permanently. This can't be undone."
@@ -1002,6 +1084,7 @@ confirm.too_big_many:
   ru: "Элементы (%{count}) слишком велики для корзины, поэтому их можно только удалить окончательно. Это нельзя отменить."
   fr: "%{count} éléments sont trop volumineux pour la Corbeille ; ils ne peuvent être supprimés que définitivement. Cette action est irréversible."
   ko: "항목 %{count}개가 휴지통에 넣기에는 너무 커서 영구적으로만 삭제할 수 있습니다. 이 작업은 되돌릴 수 없습니다."
+  th: "%{count} รายการใหญ่เกินกว่าจะใส่ในถังรีไซเคิล จึงลบได้แบบถาวรเท่านั้น ไม่สามารถเลิกทำได้"
   hu: "%{count} elem túl nagy a Lomtárhoz, ezért csak véglegesen törölhető. Ez nem vonható vissza."
 confirm.lossy_title:
   en: "Some properties can't be kept"
@@ -1014,6 +1097,7 @@ confirm.lossy_title:
   ru: "Некоторые свойства не удастся сохранить"
   fr: "Certaines propriétés ne peuvent pas être conservées"
   ko: "일부 속성을 유지할 수 없습니다"
+  th: "บางคุณสมบัติเก็บไว้ไม่ได้"
   hu: Egyes tulajdonságok nem őrizhetők meg
 confirm.lossy_one:
   en: "“%{name}” has properties that can't be copied to the destination."
@@ -1026,6 +1110,7 @@ confirm.lossy_one:
   ru: "У «%{name}» есть свойства, которые нельзя скопировать в назначение."
   fr: "« %{name} » a des propriétés qui ne peuvent pas être copiées vers la destination."
   ko: "“%{name}”에는 대상으로 복사할 수 없는 속성이 있습니다."
+  th: "“%{name}” มีคุณสมบัติที่คัดลอกไปยังปลายทางไม่ได้"
   hu: "„%{name}” olyan tulajdonságokkal rendelkezik, amelyek nem másolhatók a célra."
 confirm.lossy_many:
   en: "%{count} items have properties that can't be copied to the destination (%{names})."
@@ -1038,6 +1123,7 @@ confirm.lossy_many:
   ru: "У элементов (%{count}) есть свойства, которые нельзя скопировать в назначение (%{names})."
   fr: "%{count} éléments ont des propriétés qui ne peuvent pas être copiées vers la destination (%{names})."
   ko: "항목 %{count}개에 대상으로 복사할 수 없는 속성이 있습니다(%{names})."
+  th: "%{count} รายการมีคุณสมบัติที่คัดลอกไปยังปลายทางไม่ได้ (%{names})"
   hu: "%{count} elemnek vannak olyan tulajdonságai, amelyek nem másolhatók a célra (%{names})."
 confirm.lossy_copy:
   en: "Copy without them"
@@ -1050,6 +1136,7 @@ confirm.lossy_copy:
   ru: "Копировать без них"
   fr: "Copier sans elles"
   ko: "속성 없이 복사"
+  th: "คัดลอกโดยไม่มีคุณสมบัติเหล่านั้น"
   hu: Másolás nélkülük
 confirm.lossy_move:
   en: "Move without them"
@@ -1062,6 +1149,7 @@ confirm.lossy_move:
   ru: "Переместить без них"
   fr: "Déplacer sans elles"
   ko: "속성 없이 이동"
+  th: "ย้ายโดยไม่มีคุณสมบัติเหล่านั้น"
   hu: Áthelyezés nélkülük
 confirm.no_bin_others_one:
   en: "The other item goes to the Recycle Bin."
@@ -1074,6 +1162,7 @@ confirm.no_bin_others_one:
   ru: "Другой элемент отправляется в корзину."
   fr: "L'autre élément va dans la Corbeille."
   ko: "나머지 항목은 휴지통으로 이동합니다."
+  th: "อีกรายการหนึ่งจะถูกย้ายไปยังถังรีไซเคิล"
   hu: A másik elem a Lomtárba kerül.
 confirm.no_bin_others_other:
   en: "The other %{count} items go to the Recycle Bin."
@@ -1086,6 +1175,7 @@ confirm.no_bin_others_other:
   ru: "Остальные элементы (%{count}) отправляются в корзину."
   fr: "Les %{count} autres éléments vont dans la Corbeille."
   ko: "나머지 항목 %{count}개는 휴지통으로 이동합니다."
+  th: "อีก %{count} รายการจะถูกย้ายไปยังถังรีไซเคิล"
   hu: A másik %{count} elem a Lomtárba kerül.
 ops.lossy_skipped_one:
   en: "Skipped “%{name}”: the destination can't keep its properties"
@@ -1098,6 +1188,7 @@ ops.lossy_skipped_one:
   ru: "Пропущен «%{name}»: назначение не может сохранить его свойства"
   fr: "« %{name} » ignoré : la destination ne peut pas conserver ses propriétés"
   ko: "“%{name}”을(를) 건너뛰었습니다. 대상에서 속성을 유지할 수 없습니다"
+  th: "ข้าม “%{name}”: ปลายทางเก็บคุณสมบัติของรายการนี้ไม่ได้"
   hu: "„%{name}” kihagyva: a cél nem tudja megőrizni a tulajdonságait"
 ops.lossy_skipped_many:
   en: "Skipped %{count} items: the destination can't keep their properties (%{names})"
@@ -1110,6 +1201,7 @@ ops.lossy_skipped_many:
   ru: "Пропущено элементов (%{count}): назначение не может сохранить их свойства (%{names})"
   fr: "%{count} éléments ignorés : la destination ne peut pas conserver leurs propriétés (%{names})"
   ko: "항목 %{count}개를 건너뛰었습니다. 대상에서 속성을 유지할 수 없습니다(%{names})"
+  th: "ข้าม %{count} รายการ: ปลายทางเก็บคุณสมบัติของรายการเหล่านี้ไม่ได้ (%{names})"
   hu: "%{count} elem kihagyva: a cél nem tudja megőrizni a tulajdonságaikat (%{names})"
 ops.virtual_none:
   en: "The program the files came from didn't hand them over"
@@ -1122,6 +1214,7 @@ ops.virtual_none:
   ru: "Программа, из которой взяты файлы, не передала их"
   fr: "Le programme d'où viennent les fichiers ne les a pas transmis"
   ko: "파일을 가져온 프로그램에서 파일을 넘겨주지 않았습니다"
+  th: "โปรแกรมต้นทางของไฟล์ไม่ได้ส่งไฟล์มาให้"
   hu: A program, ahonnan a fájlok jöttek, nem adta át őket
 ops.drop_refused:
   en: "This folder doesn't take what was dropped"
@@ -1134,6 +1227,7 @@ ops.drop_refused:
   ru: "Эта папка не принимает то, что было перетащено"
   fr: "Ce dossier n'accepte pas ce qui a été déposé"
   ko: "이 폴더는 놓은 항목을 받을 수 없습니다"
+  th: "โฟลเดอร์นี้ไม่รับสิ่งที่วางลงมา"
   hu: Ez a mappa nem fogadja el, amit ide ejtett
 ops.virtual_failed:
   en: "Couldn't get “%{name}” from the program it came from: %{error}"
@@ -1146,6 +1240,7 @@ ops.virtual_failed:
   ru: "Не удалось получить «%{name}» из программы, откуда он взят: %{error}"
   fr: "Impossible d'obtenir « %{name} » du programme d'où il vient : %{error}"
   ko: "원본 프로그램에서 “%{name}”을(를) 가져올 수 없습니다: %{error}"
+  th: "ดึง “%{name}” จากโปรแกรมต้นทางไม่สำเร็จ: %{error}"
   hu: "Nem sikerült megszerezni „%{name}” elemet attól a programtól, ahonnan jött: %{error}"
 ops.crashed:
   en: "Something went wrong inside Arke; nothing more was done"
@@ -1158,6 +1253,7 @@ ops.crashed:
   ru: "Внутри Arke что-то пошло не так; больше ничего не выполнено"
   fr: "Un problème est survenu dans Arke ; rien de plus n'a été fait"
   ko: "Arke 내부에서 문제가 발생했습니다. 더 이상 작업을 진행하지 않았습니다"
+  th: "เกิดข้อผิดพลาดภายใน Arke จึงไม่ได้ดำเนินการต่อ"
   hu: Hiba történt az Arkében; több nem történt
 error.command_failed:
   en: "Couldn't run “%{name}”: %{error}"
@@ -1170,6 +1266,7 @@ error.command_failed:
   ru: "Не удалось выполнить «%{name}»: %{error}"
   fr: "Impossible d'exécuter « %{name} » : %{error}"
   ko: "“%{name}”을(를) 실행할 수 없습니다: %{error}"
+  th: "เรียกใช้ “%{name}” ไม่สำเร็จ: %{error}"
   hu: "Nem sikerült futtatni: „%{name}”: %{error}"
 notice.address_copied:
   en: Copied the address
@@ -1182,6 +1279,7 @@ notice.address_copied:
   ru: "Адрес скопирован"
   fr: "Adresse copiée"
   ko: "주소를 복사했습니다"
+  th: "คัดลอกที่อยู่แล้ว"
   hu: A cím másolva
 notice.paths_copied_one:
   en: "Copied 1 path"
@@ -1194,6 +1292,7 @@ notice.paths_copied_one:
   ru: "Скопирован 1 путь"
   fr: "1 chemin copié"
   ko: "경로 1개를 복사했습니다"
+  th: "คัดลอก 1 พาธแล้ว"
   hu: 1 elérési út másolva
 notice.paths_copied_other:
   en: "Copied %{count} paths"
@@ -1206,6 +1305,7 @@ notice.paths_copied_other:
   ru: "Скопировано путей: %{count}"
   fr: "%{count} chemins copiés"
   ko: "경로 %{count}개를 복사했습니다"
+  th: "คัดลอก %{count} พาธแล้ว"
   hu: "%{count} elérési út másolva"
 notice.recycled_one:
   en: "Moved to Recycle Bin"
@@ -1218,6 +1318,7 @@ notice.recycled_one:
   ru: "Перемещено в корзину"
   fr: "Déplacé vers la Corbeille"
   ko: "휴지통으로 이동했습니다"
+  th: "ย้ายไปยังถังรีไซเคิลแล้ว"
   hu: Áthelyezve a Lomtárba
 notice.recycled_other:
   en: "Moved %{count} items to Recycle Bin"
@@ -1230,6 +1331,7 @@ notice.recycled_other:
   ru: "В корзину перемещено элементов: %{count}"
   fr: "%{count} éléments déplacés vers la Corbeille"
   ko: "항목 %{count}개를 휴지통으로 이동했습니다"
+  th: "ย้าย %{count} รายการไปยังถังรีไซเคิลแล้ว"
   hu: "%{count} elem áthelyezve a Lomtárba"
 error.open_failed:
   en: "Couldn't open %{name}: %{error}"
@@ -1242,6 +1344,7 @@ error.open_failed:
   ru: "Не удалось открыть %{name}: %{error}"
   fr: "Impossible d'ouvrir %{name} : %{error}"
   ko: "%{name}을(를) 열 수 없습니다: %{error}"
+  th: "เปิด %{name} ไม่สำเร็จ: %{error}"
   hu: "Nem sikerült megnyitni: %{name}: %{error}"
 error.links_not_copied:
   en: "Links to folders aren't copied, so the original was kept"
@@ -1254,6 +1357,7 @@ error.links_not_copied:
   ru: "Ссылки на папки не копируются, поэтому оригинал сохранен"
   fr: "Les liens vers des dossiers ne sont pas copiés ; l'original a donc été conservé"
   ko: "폴더 링크는 복사되지 않으므로 원본을 남겨 두었습니다"
+  th: "ไม่คัดลอกลิงก์ที่ชี้ไปยังโฟลเดอร์ จึงเก็บต้นฉบับไว้"
   hu: A mappákra mutató hivatkozások nem másolódnak, ezért az eredeti megmaradt
 error.share_list:
   en: "A server's shares can't be changed here"
@@ -1266,6 +1370,7 @@ error.share_list:
   ru: "Общие ресурсы сервера здесь изменить нельзя"
   fr: "Les partages d'un serveur ne peuvent pas être modifiés ici"
   ko: "서버의 공유는 여기에서 변경할 수 없습니다"
+  th: "ไม่สามารถเปลี่ยนการแชร์ของเซิร์ฟเวอร์ได้ที่นี่"
   hu: Egy kiszolgáló megosztásai itt nem módosíthatók
 error.open_blocked:
   en: "%{error} (antivirus or company policy may be blocking it)"
@@ -1278,6 +1383,7 @@ error.open_blocked:
   ru: "%{error} (возможно, блокирует антивирус или политика организации)"
   fr: "%{error} (un antivirus ou une stratégie d'entreprise le bloque peut-être)"
   ko: "%{error}(바이러스 백신 또는 회사 정책 때문에 차단되었을 수 있습니다)"
+  th: "%{error} (โปรแกรมป้องกันไวรัสหรือนโยบายขององค์กรอาจกำลังบล็อกอยู่)"
   hu: "%{error} (vírusirtó vagy vállalati házirend letilthatja)"
 # A file whose type Windows opens with Arke itself (#913): opening it would only start Arke again.
 error.opens_with_arke:
@@ -1291,6 +1397,7 @@ error.opens_with_arke:
   ru: "Windows открывает файлы этого типа в Arke. Выберите другое приложение в меню «Открыть с помощью»"
   fr: "Windows ouvre ce type de fichier avec Arke. Choisissez une autre application dans Ouvrir avec"
   ko: "Windows가 이 형식의 파일을 Arke로 열도록 설정되어 있습니다. [연결 프로그램]에서 다른 앱을 선택하세요"
+  th: "Windows เปิดไฟล์ประเภทนี้ด้วย Arke เลือกแอปอื่นได้ใน เปิดด้วย"
   hu: A Windows ezt a fájltípust az Arkével nyitja meg. A Megnyitás ezzel alatt válasszon másik alkalmazást
 error.no_app:
   en: "No app is set to open this type of file"
@@ -1303,6 +1410,7 @@ error.no_app:
   ru: "Не задано приложение для открытия файлов этого типа"
   fr: "Aucune application n'est définie pour ouvrir ce type de fichier"
   ko: "이 형식의 파일을 열 앱이 설정되어 있지 않습니다"
+  th: "ไม่มีแอปที่ตั้งค่าให้เปิดไฟล์ชนิดนี้"
   hu: Nincs alkalmazás beállítva ennek a fájltípusnak a megnyitásához
 error.no_terminal:
   en: "No terminal app was found"
@@ -1315,6 +1423,7 @@ error.no_terminal:
   ru: "Приложение терминала не найдено"
   fr: "Aucune application de terminal n'a été trouvée"
   ko: "터미널 앱을 찾을 수 없습니다"
+  th: "ไม่พบแอปเทอร์มินัล"
   hu: Nem található terminálalkalmazás
 error.reveal_failed:
   en: "Couldn't open File Explorer: %{error}"
@@ -1327,6 +1436,7 @@ error.reveal_failed:
   ru: "Не удалось открыть Проводник: %{error}"
   fr: "Impossible d'ouvrir l'Explorateur de fichiers : %{error}"
   ko: "파일 탐색기를 열 수 없습니다: %{error}"
+  th: "เปิดตัวสำรวจไฟล์ไม่สำเร็จ: %{error}"
   hu: "Nem sikerült megnyitni a Fájlkezelőt: %{error}"
 error.system_menu_failed:
   en: "Couldn't show the system menu: %{error}"
@@ -1339,6 +1449,7 @@ error.system_menu_failed:
   ru: "Не удалось показать системное меню: %{error}"
   fr: "Impossible d'afficher le menu système : %{error}"
   ko: "시스템 메뉴를 표시할 수 없습니다: %{error}"
+  th: "แสดงเมนูระบบไม่สำเร็จ: %{error}"
   hu: "Nem sikerült megjeleníteni a rendszermenüt: %{error}"
 error.path:
   en: "%{path}: %{error}"
@@ -1351,6 +1462,7 @@ error.path:
   ru: "%{path}: %{error}"
   fr: "%{path} : %{error}"
   ko: "%{path}: %{error}"
+  th: "%{path}: %{error}"
   hu: "%{path}: %{error}"
 extract.failed:
   en: "Couldn't extract %{name}: %{error}"
@@ -1363,6 +1475,7 @@ extract.failed:
   ru: "Не удалось извлечь %{name}: %{error}"
   fr: "Impossible d'extraire %{name} : %{error}"
   ko: "%{name}의 압축을 풀 수 없습니다: %{error}"
+  th: "แตกไฟล์ %{name} ไม่สำเร็จ: %{error}"
   hu: "Nem sikerült kibontani: %{name}: %{error}"
 extract.windows10_format:
   en: "Windows 10 doesn't support %{format} files"
@@ -1375,6 +1488,7 @@ extract.windows10_format:
   ru: "Windows 10 не поддерживает файлы %{format}"
   fr: "Windows 10 ne prend pas en charge les fichiers %{format}"
   ko: "Windows 10은 %{format} 파일을 지원하지 않습니다"
+  th: "Windows 10 ไม่รองรับไฟล์ %{format}"
   hu: A Windows 10 nem támogatja a(z) %{format}-fájlokat
 extract.cancelled_one:
   en: "Extraction cancelled (1 file extracted)"
@@ -1387,6 +1501,7 @@ extract.cancelled_one:
   ru: "Извлечение отменено (извлечен 1 файл)"
   fr: "Extraction annulée (1 fichier extrait)"
   ko: "압축 풀기가 취소되었습니다(파일 1개 압축 해제됨)"
+  th: "ยกเลิกการแตกไฟล์แล้ว (แตกไฟล์แล้ว 1 ไฟล์)"
   hu: Kibontás megszakítva (1 fájl kibontva)
 extract.cancelled_other:
   en: "Extraction cancelled (%{count} files extracted)"
@@ -1399,6 +1514,7 @@ extract.cancelled_other:
   ru: "Извлечение отменено (извлечено файлов: %{count})"
   fr: "Extraction annulée (%{count} fichiers extraits)"
   ko: "압축 풀기가 취소되었습니다(파일 %{count}개 압축 해제됨)"
+  th: "ยกเลิกการแตกไฟล์แล้ว (แตกไฟล์แล้ว %{count} ไฟล์)"
   hu: Kibontás megszakítva (%{count} fájl kibontva)
 extract.done_one:
   en: "Extracted 1 file"
@@ -1411,6 +1527,7 @@ extract.done_one:
   ru: "Извлечен 1 файл"
   fr: "1 fichier extrait"
   ko: "파일 1개의 압축을 풀었습니다"
+  th: "แตกไฟล์แล้ว 1 ไฟล์"
   hu: 1 fájl kibontva
 extract.done_other:
   en: "Extracted %{count} files"
@@ -1423,6 +1540,7 @@ extract.done_other:
   ru: "Извлечено файлов: %{count}"
   fr: "%{count} fichiers extraits"
   ko: "파일 %{count}개의 압축을 풀었습니다"
+  th: "แตกไฟล์แล้ว %{count} ไฟล์"
   hu: "%{count} fájl kibontva"
 extract.skipped_existing_one:
   en: ", skipped 1 existing file"
@@ -1435,6 +1553,7 @@ extract.skipped_existing_one:
   ru: ", пропущен 1 существующий файл"
   fr: ", 1 fichier existant ignoré"
   ko: ", 이미 있는 파일 1개를 건너뛰었습니다"
+  th: ", ข้าม 1 ไฟล์ที่มีอยู่แล้ว"
   hu: ", 1 meglévő fájl kihagyva"
 extract.skipped_existing_other:
   en: ", skipped %{count} existing files"
@@ -1447,6 +1566,7 @@ extract.skipped_existing_other:
   ru: ", пропущено существующих файлов: %{count}"
   fr: ", %{count} fichiers existants ignorés"
   ko: ", 이미 있는 파일 %{count}개를 건너뛰었습니다"
+  th: ", ข้าม %{count} ไฟล์ที่มีอยู่แล้ว"
   hu: ", %{count} meglévő fájl kihagyva"
 extract.skipped_unsafe_one:
   en: ", skipped 1 unsafe or unsupported item"
@@ -1459,6 +1579,7 @@ extract.skipped_unsafe_one:
   ru: ", пропущен 1 небезопасный или неподдерживаемый элемент"
   fr: ", 1 élément dangereux ou non pris en charge ignoré"
   ko: ", 안전하지 않거나 지원되지 않는 항목 1개를 건너뛰었습니다"
+  th: ", ข้าม 1 รายการที่ไม่ปลอดภัยหรือไม่รองรับ"
   hu: ", 1 nem biztonságos vagy nem támogatott elem kihagyva"
 extract.skipped_unsafe_other:
   en: ", skipped %{count} unsafe or unsupported items"
@@ -1471,6 +1592,7 @@ extract.skipped_unsafe_other:
   ru: ", пропущено небезопасных или неподдерживаемых элементов: %{count}"
   fr: ", %{count} éléments dangereux ou non pris en charge ignorés"
   ko: ", 안전하지 않거나 지원되지 않는 항목 %{count}개를 건너뛰었습니다"
+  th: ", ข้าม %{count} รายการที่ไม่ปลอดภัยหรือไม่รองรับ"
   hu: ", %{count} nem biztonságos vagy nem támogatott elem kihagyva"
 # ─── Clipboard and file operations
 clip.failed:
@@ -1484,6 +1606,7 @@ clip.failed:
   ru: "Не удалось поместить файлы в буфер обмена: %{error}"
   fr: "Impossible de placer les fichiers dans le Presse-papiers : %{error}"
   ko: "파일을 클립보드에 넣을 수 없습니다: %{error}"
+  th: "ใส่ไฟล์ลงในคลิปบอร์ดไม่สำเร็จ: %{error}"
   hu: "Nem sikerült a fájlokat a vágólapra tenni: %{error}"
 clip.empty:
   en: There are no files on the clipboard
@@ -1496,6 +1619,7 @@ clip.empty:
   ru: "В буфере обмена нет файлов"
   fr: "Il n'y a aucun fichier dans le Presse-papiers"
   ko: "클립보드에 파일이 없습니다"
+  th: "ไม่มีไฟล์ในคลิปบอร์ด"
   hu: Nincsenek fájlok a vágólapon
 clip.remote_too_large:
   en: More than 512 MB can't be downloaded for the clipboard. Drag the items into a folder in Arke instead
@@ -1508,6 +1632,7 @@ clip.remote_too_large:
   ru: "Более 512 МБ нельзя скачать в буфер обмена. Вместо этого перетащите элементы в папку в Arke"
   fr: "Plus de 512 Mo ne peuvent pas être téléchargés pour le Presse-papiers. Faites plutôt glisser les éléments dans un dossier dans Arke"
   ko: "512 MB를 넘는 항목은 클립보드용으로 다운로드할 수 없습니다. 대신 항목을 Arke의 폴더로 끌어 놓으세요"
+  th: "ดาวน์โหลดข้อมูลเกิน 512 MB ลงคลิปบอร์ดไม่ได้ ให้ลากรายการไปยังโฟลเดอร์ใน Arke แทน"
   hu: 512 MB-nál több nem tölthető le a vágólapra. Húzza az elemeket inkább egy mappába az Arkében
 clip.busy:
   en: The clipboard is being used by another program
@@ -1520,6 +1645,7 @@ clip.busy:
   ru: "Буфер обмена используется другой программой"
   fr: "Le Presse-papiers est utilisé par un autre programme"
   ko: "다른 프로그램에서 클립보드를 사용 중입니다"
+  th: "คลิปบอร์ดกำลังถูกใช้งานโดยโปรแกรมอื่น"
   hu: A vágólapot egy másik program használja
 clip.lock_failed:
   en: "The clipboard isn't available right now; try again"
@@ -1532,6 +1658,7 @@ clip.lock_failed:
   ru: "Буфер обмена сейчас недоступен; повторите попытку"
   fr: "Le Presse-papiers n'est pas disponible pour le moment ; réessayez"
   ko: "클립보드를 지금은 사용할 수 없습니다. 다시 시도하세요"
+  th: "ขณะนี้ใช้คลิปบอร์ดไม่ได้ ลองอีกครั้ง"
   hu: A vágólap most nem érhető el; próbálja újra
 ops.same_folder:
   en: Both panes show the same folder
@@ -1544,6 +1671,7 @@ ops.same_folder:
   ru: "В обеих панелях показана одна и та же папка"
   fr: "Les deux volets affichent le même dossier"
   ko: "두 창이 같은 폴더를 표시하고 있습니다"
+  th: "ทั้งสองบานหน้าต่างแสดงโฟลเดอร์เดียวกัน"
   hu: Mindkét panel ugyanazt a mappát mutatja
 ops.new_folder_name:
   en: New folder
@@ -1556,6 +1684,7 @@ ops.new_folder_name:
   ru: "Новая папка"
   fr: "Nouveau dossier"
   ko: "새 폴더"
+  th: "โฟลเดอร์ใหม่"
   hu: Új mappa
 ops.new_text_file_name:
   en: New Text Document
@@ -1568,6 +1697,7 @@ ops.new_text_file_name:
   ru: "Новый текстовый документ"
   fr: "Nouveau document texte"
   ko: "새 텍스트 문서"
+  th: "เอกสารข้อความใหม่"
   hu: Új szöveges dokumentum
 ops.pasted_name:
   en: Pasted
@@ -1580,6 +1710,7 @@ ops.pasted_name:
   ru: "Вставлено"
   fr: "Collé"
   ko: "붙여넣기"
+  th: "ที่วาง"
   hu: Beillesztve
 ops.new_shortcut_name:
   en: New Shortcut
@@ -1592,6 +1723,7 @@ ops.new_shortcut_name:
   ru: "Новый ярлык"
   fr: "Nouveau raccourci"
   ko: "새 바로 가기"
+  th: "ทางลัดใหม่"
   hu: Új parancsikon
 ops.new_file_of_type:
   en: New %{kind}
@@ -1604,6 +1736,7 @@ ops.new_file_of_type:
   ru: "Новый: %{kind}"
   fr: "Nouveau %{kind}"
   ko: "새 %{kind}"
+  th: "%{kind} ใหม่"
   hu: Új %{kind}
 ops.failed:
   en: "%{op} failed: %{error}"
@@ -1616,6 +1749,7 @@ ops.failed:
   ru: "%{op}: сбой — %{error}"
   fr: "%{op} : échec (%{error})"
   ko: "%{op} 실패: %{error}"
+  th: "%{op} ไม่สำเร็จ: %{error}"
   hu: "%{op} sikertelen: %{error}"
 ops.cancelled:
   en: "%{op} cancelled"
@@ -1628,6 +1762,7 @@ ops.cancelled:
   ru: "%{op}: отменено"
   fr: "%{op} : annulé"
   ko: "%{op} 취소됨"
+  th: "ยกเลิก%{op}แล้ว"
   hu: "%{op} megszakítva"
 undo.nothing:
   en: "Nothing to undo"
@@ -1640,6 +1775,7 @@ undo.nothing:
   ru: "Нечего отменять"
   fr: "Rien à annuler"
   ko: "실행 취소할 작업이 없습니다"
+  th: "ไม่มีสิ่งที่ต้องเลิกทำ"
   hu: Nincs mit visszavonni
 undo.missing:
   en: "Can't undo: %{name} is no longer there"
@@ -1652,6 +1788,7 @@ undo.missing:
   ru: "Не удается отменить: %{name} больше нет на месте"
   fr: "Impossible d'annuler : %{name} n'est plus là"
   ko: "실행 취소할 수 없습니다. %{name}이(가) 더 이상 없습니다"
+  th: "เลิกทำไม่ได้: ไม่พบ %{name} อีกแล้ว"
   hu: "Nem vonható vissza: %{name} már nincs ott"
 undo.unsupported:
   en: "Undo isn't available here"
@@ -1664,6 +1801,7 @@ undo.unsupported:
   ru: "Отмена здесь недоступна"
   fr: "L'annulation n'est pas disponible ici"
   ko: "여기에서는 실행 취소를 사용할 수 없습니다"
+  th: "ไม่สามารถเลิกทำได้ที่นี่"
   hu: A visszavonás itt nem érhető el
 op.undo:
   en: Undo
@@ -1676,6 +1814,7 @@ op.undo:
   ru: "Отменить"
   fr: "Annuler"
   ko: "실행 취소"
+  th: "เลิกทำ"
   hu: Visszavonás
 toast.compressing:
   en: "Compressing %{name}"
@@ -1688,6 +1827,7 @@ toast.compressing:
   ru: "Сжатие %{name}"
   fr: "Compression de %{name}"
   ko: "%{name} 압축하는 중"
+  th: "กำลังบีบอัด %{name}"
   hu: "%{name} tömörítése"
 compress.done_one:
   en: "Compressed 1 file into “%{name}”"
@@ -1700,6 +1840,7 @@ compress.done_one:
   ru: "1 файл сжат в «%{name}»"
   fr: "1 fichier compressé dans « %{name} »"
   ko: "파일 1개를 “%{name}”(으)로 압축했습니다"
+  th: "บีบอัด 1 ไฟล์เป็น “%{name}” แล้ว"
   hu: "1 fájl tömörítve ide: „%{name}”"
 compress.done_other:
   en: "Compressed %{count} files into “%{name}”"
@@ -1712,6 +1853,7 @@ compress.done_other:
   ru: "Файлов сжато в «%{name}»: %{count}"
   fr: "%{count} fichiers compressés dans « %{name} »"
   ko: "파일 %{count}개를 “%{name}”(으)로 압축했습니다"
+  th: "บีบอัด %{count} ไฟล์เป็น “%{name}” แล้ว"
   hu: "%{count} fájl tömörítve ide: „%{name}”"
 compress.cancelled:
   en: "Compression cancelled; the partial file was removed"
@@ -1724,6 +1866,7 @@ compress.cancelled:
   ru: "Сжатие отменено; неполный файл удален"
   fr: "Compression annulée ; le fichier partiel a été supprimé"
   ko: "압축이 취소되었습니다. 만들던 파일은 삭제되었습니다"
+  th: "ยกเลิกการบีบอัดแล้ว ลบไฟล์ที่ทำค้างไว้แล้ว"
   hu: Tömörítés megszakítva; a részleges fájl el lett távolítva
 compress.skipped:
   en: " (skipped %{count}: links or unreadable)"
@@ -1736,6 +1879,7 @@ compress.skipped:
   ru: " (пропущено: %{count} — ссылки или нечитаемые)"
   fr: " (%{count} ignoré(s) : liens ou illisibles)"
   ko: " (%{count}개 건너뜀: 링크이거나 읽을 수 없음)"
+  th: " (ข้าม %{count}: เป็นลิงก์หรืออ่านไม่ได้)"
   hu: " (kihagyva %{count}: hivatkozás vagy olvashatatlan)"
 compress.failed:
   en: "Couldn't compress %{name}: %{error}"
@@ -1748,6 +1892,7 @@ compress.failed:
   ru: "Не удалось сжать %{name}: %{error}"
   fr: "Impossible de compresser %{name} : %{error}"
   ko: "%{name}을(를) 압축할 수 없습니다: %{error}"
+  th: "บีบอัด %{name} ไม่สำเร็จ: %{error}"
   hu: "Nem sikerült tömöríteni: %{name}: %{error}"
 op.extract:
   en: "Extract"
@@ -1760,6 +1905,7 @@ op.extract:
   ru: "Извлечь"
   fr: "Extraire"
   ko: "압축 풀기"
+  th: "แตกไฟล์"
   hu: Kibontás
 op.compress:
   en: "Compress"
@@ -1772,6 +1918,7 @@ op.compress:
   ru: "Сжать"
   fr: "Compresser"
   ko: "압축"
+  th: "บีบอัด"
   hu: Tömörítés
 op.copy:
   en: Copy
@@ -1784,6 +1931,7 @@ op.copy:
   ru: "Копировать"
   fr: "Copier"
   ko: "복사"
+  th: "คัดลอก"
   hu: Másolás
 op.move:
   en: Move
@@ -1796,6 +1944,7 @@ op.move:
   ru: "Переместить"
   fr: "Déplacer"
   ko: "이동"
+  th: "ย้าย"
   hu: Áthelyezés
 op.recycle:
   en: "Move to Recycle Bin"
@@ -1808,6 +1957,7 @@ op.recycle:
   ru: "Переместить в корзину"
   fr: "Déplacer vers la Corbeille"
   ko: "휴지통으로 이동"
+  th: "ย้ายไปยังถังรีไซเคิล"
   hu: Áthelyezés a Lomtárba
 op.delete_permanently:
   en: Permanent delete
@@ -1820,6 +1970,7 @@ op.delete_permanently:
   ru: "Удалить окончательно"
   fr: "Suppression définitive"
   ko: "영구 삭제"
+  th: "ลบถาวร"
   hu: Végleges törlés
 op.rename:
   en: Rename
@@ -1832,6 +1983,7 @@ op.rename:
   ru: "Переименовать"
   fr: "Renommer"
   ko: "이름 바꾸기"
+  th: "เปลี่ยนชื่อ"
   hu: Átnevezés
 op.new_folder:
   en: New folder
@@ -1844,6 +1996,7 @@ op.new_folder:
   ru: "Новая папка"
   fr: "Nouveau dossier"
   ko: "새 폴더"
+  th: "โฟลเดอร์ใหม่"
   hu: Új mappa
 op.new_file:
   en: New file
@@ -1856,6 +2009,7 @@ op.new_file:
   ru: "Новый файл"
   fr: "Nouveau fichier"
   ko: "새 파일"
+  th: "ไฟล์ใหม่"
   hu: Új fájl
 op.paste:
   en: Paste
@@ -1868,6 +2022,7 @@ op.paste:
   ru: "Вставить"
   fr: "Coller"
   ko: "붙여넣기"
+  th: "วาง"
   hu: Beillesztés
 eject.done:
   en: "%{name} can be safely removed"
@@ -1880,6 +2035,7 @@ eject.done:
   ru: "%{name} можно безопасно извлечь"
   fr: "%{name} peut être retiré en toute sécurité"
   ko: "%{name}을(를) 안전하게 제거할 수 있습니다"
+  th: "ถอด %{name} ได้อย่างปลอดภัยแล้ว"
   hu: "%{name} biztonságosan eltávolítható"
 eject.failed:
   en: "Couldn't eject %{name}: %{error}"
@@ -1892,6 +2048,7 @@ eject.failed:
   ru: "Не удалось извлечь %{name}: %{error}"
   fr: "Impossible d'éjecter %{name} : %{error}"
   ko: "%{name}을(를) 꺼낼 수 없습니다: %{error}"
+  th: "ถอด %{name} ไม่สำเร็จ: %{error}"
   hu: "Nem sikerült kiadni: %{name}: %{error}"
 eject.busy:
   en: it's in use; close the programs using it and try again
@@ -1904,6 +2061,7 @@ eject.busy:
   ru: "он используется; закройте использующие его программы и повторите попытку"
   fr: "il est utilisé ; fermez les programmes qui l'utilisent et réessayez"
   ko: "사용 중입니다. 사용 중인 프로그램을 닫고 다시 시도하세요"
+  th: "กำลังถูกใช้งานอยู่ ปิดโปรแกรมที่ใช้อยู่แล้วลองอีกครั้ง"
   hu: használatban van; zárja be a programokat, amelyek használják, és próbálja újra
 eject.busy_by:
   en: "%{name} is using it"
@@ -1916,6 +2074,7 @@ eject.busy_by:
   ru: "его использует %{name}"
   fr: "%{name} l'utilise"
   ko: "%{name}에서 사용 중입니다"
+  th: "%{name} กำลังใช้งานอยู่"
   hu: "%{name} használja"
 eject.with_windows:
   en: "Eject with Windows…"
@@ -1928,6 +2087,7 @@ eject.with_windows:
   ru: "Извлечь средствами Windows…"
   fr: "Éjecter avec Windows…"
   ko: "Windows로 꺼내기…"
+  th: "นำออกด้วย Windows…"
   hu: Kiadás a Windowsban…
 eject.not_found:
   en: couldn't find the device for this drive
@@ -1940,6 +2100,7 @@ eject.not_found:
   ru: "не удалось найти устройство для этого диска"
   fr: "impossible de trouver le périphérique de ce lecteur"
   ko: "이 드라이브의 장치를 찾을 수 없습니다"
+  th: "ไม่พบอุปกรณ์ของไดรฟ์นี้"
   hu: nem található az eszköz ehhez a meghajtóhoz
 eject.not_drive:
   en: only drives can be ejected
@@ -1952,6 +2113,7 @@ eject.not_drive:
   ru: "извлекать можно только диски"
   fr: "seuls les lecteurs peuvent être éjectés"
   ko: "드라이브만 꺼낼 수 있습니다"
+  th: "นำออกได้เฉพาะไดรฟ์เท่านั้น"
   hu: csak meghajtó adható ki
 toast.retry:
   en: Retry
@@ -1964,6 +2126,7 @@ toast.retry:
   ru: "Повторить"
   fr: "Réessayer"
   ko: "다시 시도"
+  th: "ลองอีกครั้ง"
   hu: Újra
 toast.failures_show:
   en: "Show all %{count}"
@@ -1976,6 +2139,7 @@ toast.failures_show:
   ru: "Показать все (%{count})"
   fr: "Tout afficher (%{count})"
   ko: "%{count}개 모두 표시"
+  th: "แสดงทั้งหมด %{count} รายการ"
   hu: Mind a(z) %{count} megjelenítése
 toast.failures_hide:
   en: Hide list
@@ -1988,6 +2152,7 @@ toast.failures_hide:
   ru: "Скрыть список"
   fr: "Masquer la liste"
   ko: "목록 숨기기"
+  th: "ซ่อนรายการ"
   hu: Lista elrejtése
 toast.open_default:
   en: Open with default app
@@ -2000,6 +2165,7 @@ toast.open_default:
   ru: "Открыть в приложении по умолчанию"
   fr: "Ouvrir avec l'application par défaut"
   ko: "기본 앱으로 열기"
+  th: "เปิดด้วยแอปเริ่มต้น"
   hu: Megnyitás az alapértelmezett alkalmazással
 toast.login:
   en: Sign in…
@@ -2012,7 +2178,63 @@ toast.login:
   ru: "Войти…"
   fr: "Se connecter…"
   ko: "로그인…"
+  th: "ลงชื่อเข้าใช้…"
   hu: Bejelentkezés…
+toast.unlock:
+  en: Unlock…
+  zh-TW: 解除鎖定…
+  zh-CN: 解除锁定…
+  de: Entsperren…
+  es: Desbloquear…
+  pt-BR: Desbloquear…
+  ja: ロック解除…
+  ru: "Разблокировать…"
+  fr: "Déverrouiller…"
+  ko: "잠금 해제…"
+  th: "ปลดล็อก…"
+  hu: Feloldás…
+error.drive_locked:
+  en: "This drive is locked by BitLocker. Unlock it to see what is on it."
+  zh-TW: 這個磁碟機已被 BitLocker 鎖定。解除鎖定後才能看到裡面的內容。
+  zh-CN: 此驱动器已被 BitLocker 锁定。解除锁定后才能查看其中的内容。
+  de: "Dieses Laufwerk ist durch BitLocker gesperrt. Entsperren Sie es, um den Inhalt zu sehen."
+  es: "Esta unidad está bloqueada por BitLocker. Desbloquéala para ver su contenido."
+  pt-BR: "Esta unidade está bloqueada pelo BitLocker. Desbloqueie-a para ver o conteúdo."
+  ja: "このドライブは BitLocker でロックされています。ロックを解除すると中身を表示できます。"
+  ru: "Этот диск заблокирован BitLocker. Разблокируйте его, чтобы увидеть содержимое."
+  fr: "Ce lecteur est verrouillé par BitLocker. Déverrouillez-le pour voir son contenu."
+  ko: "이 드라이브는 BitLocker로 잠겨 있습니다. 잠금을 해제하면 내용을 볼 수 있습니다."
+  th: "ไดรฟ์นี้ถูกล็อกด้วย BitLocker ปลดล็อกเพื่อดูสิ่งที่อยู่ในไดรฟ์"
+  hu: Ezt a meghajtót a BitLocker zárolja. Oldja fel, hogy lássa, mi van rajta.
+# A folder Windows keeps for itself, whose permissions refuse the user (System Volume
+# Information, WindowsApps, the Windows folder...): no access is offered (#1085).
+error.folder_protected:
+  en: "Windows doesn't allow opening this folder. File Explorer can't open it either."
+  zh-TW: "Windows 不允許開啟這個資料夾，檔案總管也無法開啟。"
+  zh-CN: "Windows 不允许打开此文件夹，文件资源管理器也无法打开。"
+  de: "Windows lässt das Öffnen dieses Ordners nicht zu. Auch der Datei-Explorer kann ihn nicht öffnen."
+  es: "Windows no permite abrir esta carpeta. El Explorador de archivos tampoco puede abrirla."
+  pt-BR: "O Windows não permite abrir esta pasta. O Explorador de Arquivos também não consegue abri-la."
+  ja: "Windows はこのフォルダーを開くことを許可していません。エクスプローラーでも開けません。"
+  ru: "Windows не позволяет открыть эту папку. Проводник тоже не может её открыть."
+  fr: "Windows ne permet pas d'ouvrir ce dossier. L'Explorateur de fichiers ne peut pas l'ouvrir non plus."
+  ko: "Windows에서 이 폴더를 열 수 없게 되어 있습니다. 파일 탐색기에서도 열 수 없습니다."
+  th: "Windows ไม่อนุญาตให้เปิดโฟลเดอร์นี้ และ File Explorer ก็เปิดไม่ได้เช่นกัน"
+  hu: A Windows nem engedi megnyitni ezt a mappát. A Fájlkezelő sem tudja megnyitni.
+# "Get access permanently" failed for another reason than a "no" at the prompt (#1085).
+error.get_access_failed:
+  en: "Couldn't get access to %{name}: %{error}"
+  zh-TW: 無法取得 %{name} 的存取權：%{error}
+  zh-CN: 无法获取 %{name} 的访问权限：%{error}
+  de: "Zugriff auf %{name} konnte nicht erteilt werden: %{error}"
+  es: "No se pudo obtener acceso a %{name}: %{error}"
+  pt-BR: "Não foi possível obter acesso a %{name}: %{error}"
+  ja: "%{name} へのアクセス許可を取得できませんでした: %{error}"
+  ru: "Не удалось получить доступ к %{name}: %{error}"
+  fr: "Impossible d'obtenir l'accès à %{name} : %{error}"
+  ko: "%{name}에 대한 액세스 권한을 얻을 수 없습니다: %{error}"
+  th: "รับสิทธิ์เข้าถึง %{name} ไม่สำเร็จ: %{error}"
+  hu: "Nem sikerült hozzáférést szerezni (%{name}): %{error}"
 error.auto_retry:
   en: " · Opens automatically when the server is back"
   zh-TW: " · 伺服器恢復連線後會自動開啟"
@@ -2024,6 +2246,7 @@ error.auto_retry:
   ru: " · Откроется автоматически, когда сервер вернется"
   fr: " · S'ouvre automatiquement au retour du serveur"
   ko: " · 서버가 다시 연결되면 자동으로 열립니다"
+  th: " · จะเปิดอัตโนมัติเมื่อเซิร์ฟเวอร์กลับมาใช้งานได้"
   hu: " · Automatikusan megnyílik, ha a kiszolgáló újra elérhető"
 recycle.title:
   en: "Recycle Bin"
@@ -2036,6 +2259,7 @@ recycle.title:
   ru: "Корзина"
   fr: "Corbeille"
   ko: "휴지통"
+  th: "ถังรีไซเคิล"
   hu: Lomtár
 recycle.search_placeholder:
   en: "Search Recycle Bin (Ctrl+F)"
@@ -2048,6 +2272,7 @@ recycle.search_placeholder:
   ru: "Поиск в корзине (Ctrl+F)"
   fr: "Rechercher dans la Corbeille (Ctrl+F)"
   ko: "휴지통 검색 (Ctrl+F)"
+  th: "ค้นหาในถังรีไซเคิล (Ctrl+F)"
   hu: Keresés a Lomtárban (Ctrl+F)
 recycle.loading:
   en: "Loading…"
@@ -2060,6 +2285,7 @@ recycle.loading:
   ru: "Загрузка…"
   fr: "Chargement…"
   ko: "로드하는 중…"
+  th: "กำลังโหลด…"
   hu: Betöltés…
 recycle.empty:
   en: "The Recycle Bin is empty"
@@ -2072,6 +2298,7 @@ recycle.empty:
   ru: "Корзина пуста"
   fr: "La Corbeille est vide"
   ko: "휴지통이 비어 있습니다"
+  th: "ถังรีไซเคิลว่างเปล่า"
   hu: A Lomtár üres
 recycle.empty_hint:
   en: "Deleted files stay here until you restore them or delete them permanently"
@@ -2084,6 +2311,7 @@ recycle.empty_hint:
   ru: "Удаленные файлы остаются здесь, пока вы не восстановите их или не удалите окончательно"
   fr: "Les fichiers supprimés restent ici jusqu'à ce que vous les restauriez ou les supprimiez définitivement"
   ko: "삭제한 파일은 복원하거나 영구적으로 삭제할 때까지 여기에 남아 있습니다"
+  th: "ไฟล์ที่ลบจะอยู่ที่นี่จนกว่าคุณจะกู้คืนหรือลบถาวร"
   hu: A törölt fájlok itt maradnak, amíg vissza nem állítja vagy véglegesen nem törli őket
 recycle.summary_one:
   en: "1 item, %{size}"
@@ -2096,6 +2324,7 @@ recycle.summary_one:
   ru: "1 элемент, %{size}"
   fr: "1 élément, %{size}"
   ko: "항목 1개, %{size}"
+  th: "1 รายการ, %{size}"
   hu: 1 elem, %{size}
 recycle.summary_other:
   en: "%{count} items, %{size}"
@@ -2108,6 +2337,7 @@ recycle.summary_other:
   ru: "Элементов: %{count}, %{size}"
   fr: "%{count} éléments, %{size}"
   ko: "항목 %{count}개, %{size}"
+  th: "%{count} รายการ, %{size}"
   hu: "%{count} elem, %{size}"
 recycle.listing_one:
   en: "Loading… 1 item so far"
@@ -2120,6 +2350,7 @@ recycle.listing_one:
   ru: "Загрузка… пока 1 элемент"
   fr: "Chargement… 1 élément pour l'instant"
   ko: "로드하는 중… 지금까지 항목 1개"
+  th: "กำลังโหลด… ได้ 1 รายการแล้ว"
   hu: Betöltés… eddig 1 elem
 recycle.listing_other:
   en: "Loading… %{count} items so far"
@@ -2132,6 +2363,7 @@ recycle.listing_other:
   ru: "Загрузка… пока элементов: %{count}"
   fr: "Chargement… %{count} éléments pour l'instant"
   ko: "로드하는 중… 지금까지 항목 %{count}개"
+  th: "กำลังโหลด… ได้ %{count} รายการแล้ว"
   hu: Betöltés… eddig %{count} elem
 recycle.selected:
   en: "%{count} selected, %{size}"
@@ -2144,6 +2376,7 @@ recycle.selected:
   ru: "Выбрано: %{count}, %{size}"
   fr: "%{count} sélectionné(s), %{size}"
   ko: "%{count}개 선택됨, %{size}"
+  th: "เลือกแล้ว %{count} รายการ, %{size}"
   hu: "%{count} kijelölve, %{size}"
 recycle.restore:
   en: "Restore"
@@ -2156,6 +2389,7 @@ recycle.restore:
   ru: "Восстановить"
   fr: "Restaurer"
   ko: "복원"
+  th: "กู้คืน"
   hu: Visszaállítás
 recycle.purge:
   en: "Delete permanently"
@@ -2168,6 +2402,7 @@ recycle.purge:
   ru: "Удалить окончательно"
   fr: "Supprimer définitivement"
   ko: "영구 삭제"
+  th: "ลบถาวร"
   hu: Végleges törlés
 recycle.restore_all:
   en: "Restore all"
@@ -2180,6 +2415,7 @@ recycle.restore_all:
   ru: "Восстановить все"
   fr: "Tout restaurer"
   ko: "모두 복원"
+  th: "กู้คืนทั้งหมด"
   hu: Összes visszaállítása
 recycle.empty_bin:
   en: "Empty Recycle Bin"
@@ -2192,6 +2428,7 @@ recycle.empty_bin:
   ru: "Очистить корзину"
   fr: "Vider la Corbeille"
   ko: "휴지통 비우기"
+  th: "ล้างถังรีไซเคิล"
   hu: Lomtár ürítése
 recycle.open_from:
   en: "Open original location"
@@ -2204,6 +2441,7 @@ recycle.open_from:
   ru: "Открыть исходное расположение"
   fr: "Ouvrir l'emplacement d'origine"
   ko: "원래 위치 열기"
+  th: "เปิดตำแหน่งเดิม"
   hu: Eredeti hely megnyitása
 recycle.col_from:
   en: "Original location"
@@ -2216,6 +2454,7 @@ recycle.col_from:
   ru: "Исходное расположение"
   fr: "Emplacement d'origine"
   ko: "원래 위치"
+  th: "ตำแหน่งเดิม"
   hu: Eredeti hely
 recycle.col_deleted:
   en: "Date deleted"
@@ -2228,6 +2467,7 @@ recycle.col_deleted:
   ru: "Дата удаления"
   fr: "Date de suppression"
   ko: "삭제한 날짜"
+  th: "วันที่ลบ"
   hu: Törlés dátuma
 recycle.restoring:
   en: "Restoring…"
@@ -2240,6 +2480,7 @@ recycle.restoring:
   ru: "Восстановление…"
   fr: "Restauration…"
   ko: "복원하는 중…"
+  th: "กำลังกู้คืน…"
   hu: Visszaállítás…
 recycle.purging:
   en: "Deleting permanently…"
@@ -2252,6 +2493,7 @@ recycle.purging:
   ru: "Окончательное удаление…"
   fr: "Suppression définitive…"
   ko: "영구적으로 삭제하는 중…"
+  th: "กำลังลบถาวร…"
   hu: Végleges törlés…
 recycle.restored_one:
   en: "Restored 1 item"
@@ -2264,6 +2506,7 @@ recycle.restored_one:
   ru: "Восстановлен 1 элемент"
   fr: "1 élément restauré"
   ko: "항목 1개를 복원했습니다"
+  th: "กู้คืน 1 รายการแล้ว"
   hu: 1 elem visszaállítva
 recycle.restored_other:
   en: "Restored %{count} items"
@@ -2276,6 +2519,7 @@ recycle.restored_other:
   ru: "Восстановлено элементов: %{count}"
   fr: "%{count} éléments restaurés"
   ko: "항목 %{count}개를 복원했습니다"
+  th: "กู้คืน %{count} รายการแล้ว"
   hu: "%{count} elem visszaállítva"
 recycle.purged_one:
   en: "Permanently deleted 1 item"
@@ -2288,6 +2532,7 @@ recycle.purged_one:
   ru: "Окончательно удален 1 элемент"
   fr: "1 élément supprimé définitivement"
   ko: "항목 1개를 영구적으로 삭제했습니다"
+  th: "ลบถาวร 1 รายการแล้ว"
   hu: 1 elem véglegesen törölve
 recycle.purged_other:
   en: "Permanently deleted %{count} items"
@@ -2300,6 +2545,7 @@ recycle.purged_other:
   ru: "Окончательно удалено элементов: %{count}"
   fr: "%{count} éléments supprimés définitivement"
   ko: "항목 %{count}개를 영구적으로 삭제했습니다"
+  th: "ลบถาวร %{count} รายการแล้ว"
   hu: "%{count} elem véglegesen törölve"
 recycle.purged_partial_one:
   en: "Permanently deleted 1 item; %{failed} couldn't be deleted"
@@ -2312,6 +2558,7 @@ recycle.purged_partial_one:
   ru: "Окончательно удалён 1 элемент; не удалось удалить: %{failed}"
   fr: "1 élément supprimé définitivement ; %{failed} n'ont pas pu être supprimés"
   ko: "항목 1개를 영구적으로 삭제했습니다. %{failed}개는 삭제하지 못했습니다"
+  th: "ลบถาวร 1 รายการแล้ว; ลบ %{failed} รายการไม่สำเร็จ"
   hu: 1 elem véglegesen törölve; %{failed} nem törölhető
 recycle.purged_partial_other:
   en: "Permanently deleted %{count} items; %{failed} couldn't be deleted"
@@ -2324,6 +2571,7 @@ recycle.purged_partial_other:
   ru: "Окончательно удалено элементов: %{count}; не удалось удалить: %{failed}"
   fr: "%{count} éléments supprimés définitivement ; %{failed} n'ont pas pu être supprimés"
   ko: "항목 %{count}개를 영구적으로 삭제했습니다. %{failed}개는 삭제하지 못했습니다"
+  th: "ลบถาวร %{count} รายการแล้ว; ลบ %{failed} รายการไม่สำเร็จ"
   hu: "%{count} elem véglegesen törölve; %{failed} nem törölhető"
 recycle.confirm_purge_title:
   en: "Delete permanently?"
@@ -2336,6 +2584,7 @@ recycle.confirm_purge_title:
   ru: "Удалить окончательно?"
   fr: "Supprimer définitivement ?"
   ko: "영구적으로 삭제하시겠습니까?"
+  th: "ลบถาวรหรือไม่"
   hu: Véglegesen törli?
 recycle.confirm_purge_one:
   en: "“%{name}” will be permanently deleted. This can't be undone."
@@ -2348,6 +2597,7 @@ recycle.confirm_purge_one:
   ru: "Элемент «%{name}» будет удален окончательно. Это нельзя отменить."
   fr: "« %{name} » sera supprimé définitivement. Cette action est irréversible."
   ko: "“%{name}”을(를) 영구적으로 삭제합니다. 이 작업은 되돌릴 수 없습니다."
+  th: "“%{name}” จะถูกลบถาวร การดำเนินการนี้เลิกทำไม่ได้"
   hu: "„%{name}” véglegesen törlődik. Ez nem vonható vissza."
 recycle.confirm_purge_many:
   en: "%{count} items will be permanently deleted. This can't be undone."
@@ -2360,6 +2610,7 @@ recycle.confirm_purge_many:
   ru: "Элементы (%{count}) будут удалены окончательно. Это нельзя отменить."
   fr: "%{count} éléments seront supprimés définitivement. Cette action est irréversible."
   ko: "항목 %{count}개를 영구적으로 삭제합니다. 이 작업은 되돌릴 수 없습니다."
+  th: "%{count} รายการจะถูกลบถาวร การดำเนินการนี้เลิกทำไม่ได้"
   hu: "%{count} elem véglegesen törlődik. Ez nem vonható vissza."
 recycle.confirm_empty_title:
   en: "Empty the Recycle Bin?"
@@ -2372,6 +2623,7 @@ recycle.confirm_empty_title:
   ru: "Очистить корзину?"
   fr: "Vider la Corbeille ?"
   ko: "휴지통을 비우시겠습니까?"
+  th: "ล้างถังรีไซเคิลหรือไม่"
   hu: Kiüríti a Lomtárat?
 recycle.confirm_empty_one:
   en: "1 item will be permanently deleted. This can't be undone."
@@ -2384,6 +2636,7 @@ recycle.confirm_empty_one:
   ru: "1 элемент будет удален окончательно. Это нельзя отменить."
   fr: "1 élément sera supprimé définitivement. Cette action est irréversible."
   ko: "항목 1개를 영구적으로 삭제합니다. 이 작업은 되돌릴 수 없습니다."
+  th: "1 รายการจะถูกลบถาวร การดำเนินการนี้เลิกทำไม่ได้"
   hu: 1 elem véglegesen törlődik. Ez nem vonható vissza.
 recycle.confirm_empty_other:
   en: "All %{count} items will be permanently deleted. This can't be undone."
@@ -2396,6 +2649,7 @@ recycle.confirm_empty_other:
   ru: "Все элементы (%{count}) будут удалены окончательно. Это нельзя отменить."
   fr: "Les %{count} éléments seront supprimés définitivement. Cette action est irréversible."
   ko: "항목 %{count}개를 모두 영구적으로 삭제합니다. 이 작업은 되돌릴 수 없습니다."
+  th: "ทั้ง %{count} รายการจะถูกลบถาวร การดำเนินการนี้เลิกทำไม่ได้"
   hu: Mind a(z) %{count} elem véglegesen törlődik. Ez nem vonható vissza.
 recycle.confirm_restore_all_title:
   en: "Restore everything?"
@@ -2408,6 +2662,7 @@ recycle.confirm_restore_all_title:
   ru: "Восстановить все?"
   fr: "Tout restaurer ?"
   ko: "모두 복원하시겠습니까?"
+  th: "กู้คืนทั้งหมดหรือไม่"
   hu: Mindent visszaállít?
 recycle.confirm_restore_all_one:
   en: "1 item will go back to where it was."
@@ -2420,6 +2675,7 @@ recycle.confirm_restore_all_one:
   ru: "1 элемент вернется на прежнее место."
   fr: "1 élément retournera à son emplacement d'origine."
   ko: "항목 1개가 원래 위치로 돌아갑니다."
+  th: "1 รายการจะกลับไปยังตำแหน่งเดิม"
   hu: 1 elem visszakerül oda, ahol volt.
 recycle.confirm_restore_all_other:
   en: "%{count} items will go back to where they were."
@@ -2432,6 +2688,7 @@ recycle.confirm_restore_all_other:
   ru: "Элементы (%{count}) вернутся на прежние места."
   fr: "%{count} éléments retourneront à leur emplacement d'origine."
   ko: "항목 %{count}개가 원래 위치로 돌아갑니다."
+  th: "%{count} รายการจะกลับไปยังตำแหน่งเดิม"
   hu: "%{count} elem visszakerül oda, ahol volt."
 title.admin:
   en: "Running as administrator: folders opened by other programs each get their own window. Start Arke normally to avoid this."
@@ -2444,6 +2701,7 @@ title.admin:
   ru: "Запущено от имени администратора: каждая папка, открытая другой программой, получает отдельное окно. Чтобы этого не было, запустите Arke обычным образом."
   fr: "Exécuté en tant qu'administrateur : chaque dossier ouvert par un autre programme a sa propre fenêtre. Démarrez Arke normalement pour l'éviter."
   ko: "관리자 권한으로 실행 중: 다른 프로그램이 여는 폴더마다 창이 따로 열립니다. Arke를 일반 모드로 시작하면 이런 일이 없습니다."
+  th: "กำลังทำงานในฐานะผู้ดูแลระบบ: โฟลเดอร์ที่เปิดจากโปรแกรมอื่นจะเปิดในหน้าต่างของตัวเอง เริ่ม Arke แบบปกติเพื่อหลีกเลี่ยงปัญหานี้"
   hu: "Rendszergazdaként fut: a más programok által megnyitott mappák külön ablakot kapnak. Ennek elkerüléséhez indítsa az Arkét a szokott módon."
 ops.center_title:
   en: "File operations"
@@ -2456,6 +2714,7 @@ ops.center_title:
   ru: "Файловые операции"
   fr: "Opérations sur les fichiers"
   ko: "파일 작업"
+  th: "การดำเนินการกับไฟล์"
   hu: Fájlműveletek
 ops.center_running:
   en: "File operations (%{count} running)"
@@ -2468,6 +2727,7 @@ ops.center_running:
   ru: "Файловые операции (выполняется: %{count})"
   fr: "Opérations sur les fichiers (%{count} en cours)"
   ko: "파일 작업(%{count}개 실행 중)"
+  th: "การดำเนินการกับไฟล์ (กำลังทำงาน %{count})"
   hu: Fájlműveletek (%{count} fut)
 ops.center_clear:
   en: "Clear finished"
@@ -2480,6 +2740,7 @@ ops.center_clear:
   ru: "Очистить завершенные"
   fr: "Effacer les terminées"
   ko: "완료된 항목 지우기"
+  th: "ล้างรายการที่เสร็จแล้ว"
   hu: Befejezettek törlése
 ops.subject_one:
   en: "%{op} “%{name}”"
@@ -2492,6 +2753,7 @@ ops.subject_one:
   ru: "%{op} «%{name}»"
   fr: "%{op} « %{name} »"
   ko: "“%{name}” %{op}"
+  th: "%{op} “%{name}”"
   hu: "%{op} „%{name}”"
 ops.subject_many:
   en: "%{op} “%{name}” and others (%{count} items)"
@@ -2504,6 +2766,7 @@ ops.subject_many:
   ru: "%{op} «%{name}» и других (элементов: %{count})"
   fr: "%{op} « %{name} » et autres (%{count} éléments)"
   ko: "“%{name}” 외 %{op}(항목 %{count}개)"
+  th: "%{op} “%{name}” และอื่นๆ (%{count} รายการ)"
   hu: "%{op} „%{name}” és további elemek (%{count} elem)"
 ops.recycle_one:
   en: "Move “%{name}” to Recycle Bin"
@@ -2516,6 +2779,7 @@ ops.recycle_one:
   ru: "Переместить «%{name}» в корзину"
   fr: "Déplacer « %{name} » vers la Corbeille"
   ko: "“%{name}”을(를) 휴지통으로 이동"
+  th: "ย้าย “%{name}” ไปยังถังรีไซเคิล"
   hu: "„%{name}” áthelyezése a Lomtárba"
 ops.recycle_many:
   en: "Move “%{name}” and others to Recycle Bin (%{count} items)"
@@ -2528,6 +2792,7 @@ ops.recycle_many:
   ru: "Переместить «%{name}» и другие в корзину (элементов: %{count})"
   fr: "Déplacer « %{name} » et autres vers la Corbeille (%{count} éléments)"
   ko: "“%{name}” 외 항목을 휴지통으로 이동(항목 %{count}개)"
+  th: "ย้าย “%{name}” และอื่นๆ ไปยังถังรีไซเคิล (%{count} รายการ)"
   hu: "„%{name}” és további elemek áthelyezése a Lomtárba (%{count} elem)"
 ops.state_percent:
   en: "%{percent}% done"
@@ -2540,7 +2805,21 @@ ops.state_percent:
   ru: "Выполнено: %{percent}%"
   fr: "%{percent} % effectué"
   ko: "%{percent}% 완료"
+  th: "เสร็จแล้ว %{percent}%"
   hu: "%{percent}% kész"
+ops.state_received:
+  en: "%{size} received"
+  zh-TW: 已收到 %{size}
+  zh-CN: 已收到 %{size}
+  de: "%{size} empfangen"
+  es: "%{size} recibidos"
+  pt-BR: "%{size} recebidos"
+  ja: "%{size} 受信済み"
+  ru: "Получено: %{size}"
+  fr: "%{size} reçus"
+  ko: "%{size} 받음"
+  th: "ได้รับแล้ว %{size}"
+  hu: "%{size} érkezett"
 ops.state_preparing:
   en: "Getting ready…"
   zh-TW: "準備中…"
@@ -2552,6 +2831,7 @@ ops.state_preparing:
   ru: "Подготовка…"
   fr: "Préparation…"
   ko: "준비하는 중…"
+  th: "กำลังเตรียมการ…"
   hu: Előkészítés…
 ops.state_preparing_items_one:
   en: "Getting 1 item ready…"
@@ -2564,6 +2844,7 @@ ops.state_preparing_items_one:
   ru: "Подготовка 1 элемента…"
   fr: "Préparation de 1 élément…"
   ko: "항목 1개를 준비하는 중…"
+  th: "กำลังเตรียม 1 รายการ…"
   hu: 1 elem előkészítése…
 ops.state_preparing_items_other:
   en: "Getting %{count} items ready…"
@@ -2576,6 +2857,7 @@ ops.state_preparing_items_other:
   ru: "Подготовка элементов: %{count}…"
   fr: "Préparation de %{count} éléments…"
   ko: "항목 %{count}개를 준비하는 중…"
+  th: "กำลังเตรียม %{count} รายการ…"
   hu: "%{count} elem előkészítése…"
 ops.state_stopping:
   en: "Stopping…"
@@ -2588,6 +2870,7 @@ ops.state_stopping:
   ru: "Остановка…"
   fr: "Arrêt…"
   ko: "중지하는 중…"
+  th: "กำลังหยุด…"
   hu: Leállítás…
 ops.state_running_one:
   en: "1 item done"
@@ -2600,6 +2883,7 @@ ops.state_running_one:
   ru: "Готов 1 элемент"
   fr: "1 élément effectué"
   ko: "항목 1개 완료"
+  th: "เสร็จแล้ว 1 รายการ"
   hu: 1 elem kész
 ops.state_running_other:
   en: "%{count} items done"
@@ -2612,6 +2896,7 @@ ops.state_running_other:
   ru: "Готово элементов: %{count}"
   fr: "%{count} éléments effectués"
   ko: "항목 %{count}개 완료"
+  th: "เสร็จแล้ว %{count} รายการ"
   hu: "%{count} elem kész"
 ops.rate_bytes:
   en: "%{size}/s"
@@ -2624,6 +2909,7 @@ ops.rate_bytes:
   ru: "%{size}/с"
   fr: "%{size}/s"
   ko: "%{size}/초"
+  th: "%{size}/วินาที"
   hu: "%{size}/s"
 ops.rate_one:
   en: "1 item/s"
@@ -2636,6 +2922,7 @@ ops.rate_one:
   ru: "1 элемент/с"
   fr: "1 élément/s"
   ko: "1개/초"
+  th: "1 รายการ/วินาที"
   hu: 1 elem/s
 ops.rate_other:
   en: "%{count} items/s"
@@ -2648,6 +2935,7 @@ ops.rate_other:
   ru: "Элементов/с: %{count}"
   fr: "%{count} éléments/s"
   ko: "%{count}개/초"
+  th: "%{count} รายการ/วินาที"
   hu: "%{count} elem/s"
 ops.eta:
   en: "about %{time} left"
@@ -2655,11 +2943,12 @@ ops.eta:
   zh-CN: "剩余约 %{time}"
   de: noch etwa %{time}
   es: quedan aprox. %{time}
-  pt-BR: faltam cerca de %{time}
+  pt-BR: faltam aprox. %{time}
   ja: 残り約 %{time}
   ru: "осталось около %{time}"
-  fr: "il reste environ %{time}"
+  fr: "encore env. %{time}"
   ko: "약 %{time} 남음"
+  th: "เหลือ %{time}"
   hu: körülbelül %{time} van hátra
 ops.separator:
   en: " · "
@@ -2672,6 +2961,7 @@ ops.separator:
   ru: " · "
   fr: " · "
   ko: " · "
+  th: " ·"
   hu: " · "
 ops.state_done_one:
   en: "Done · 1 item · %{time}"
@@ -2684,6 +2974,7 @@ ops.state_done_one:
   ru: "Готово · 1 элемент · %{time}"
   fr: "Terminé · 1 élément · %{time}"
   ko: "완료 · 항목 1개 · %{time}"
+  th: "เสร็จสิ้น · 1 รายการ · %{time}"
   hu: Kész · 1 elem · %{time}
 ops.state_done_other:
   en: "Done · %{count} items · %{time}"
@@ -2696,6 +2987,7 @@ ops.state_done_other:
   ru: "Готово · элементов: %{count} · %{time}"
   fr: "Terminé · %{count} éléments · %{time}"
   ko: "완료 · 항목 %{count}개 · %{time}"
+  th: "เสร็จสิ้น · %{count} รายการ · %{time}"
   hu: Kész · %{count} elem · %{time}
 ops.state_cancelled_one:
   en: "Cancelled · 1 item done"
@@ -2708,6 +3000,7 @@ ops.state_cancelled_one:
   ru: "Отменено · готов 1 элемент"
   fr: "Annulé · 1 élément effectué"
   ko: "취소됨 · 항목 1개 완료"
+  th: "ยกเลิกแล้ว · เสร็จแล้ว 1 รายการ"
   hu: Megszakítva · 1 elem kész
 ops.state_cancelled_other:
   en: "Cancelled · %{count} items done"
@@ -2720,6 +3013,7 @@ ops.state_cancelled_other:
   ru: "Отменено · готово элементов: %{count}"
   fr: "Annulé · %{count} éléments effectués"
   ko: "취소됨 · 항목 %{count}개 완료"
+  th: "ยกเลิกแล้ว · เสร็จแล้ว %{count} รายการ"
   hu: Megszakítva · %{count} elem kész
 ops.state_failed:
   en: "Failed: %{error}"
@@ -2732,6 +3026,7 @@ ops.state_failed:
   ru: "Сбой: %{error}"
   fr: "Échec : %{error}"
   ko: "실패: %{error}"
+  th: "ไม่สำเร็จ: %{error}"
   hu: "Sikertelen: %{error}"
 ops.seconds:
   en: "%{s} s"
@@ -2744,6 +3039,7 @@ ops.seconds:
   ru: "%{s} с"
   fr: "%{s} s"
   ko: "%{s}초"
+  th: "%{s} วินาที"
   hu: "%{s} mp"
 ops.minutes:
   en: "%{m} min"
@@ -2756,6 +3052,7 @@ ops.minutes:
   ru: "%{m} мин"
   fr: "%{m} min"
   ko: "%{m}분"
+  th: "%{m} นาที"
   hu: "%{m} perc"
 ops.minutes_seconds:
   en: "%{m} min %{s} s"
@@ -2768,6 +3065,7 @@ ops.minutes_seconds:
   ru: "%{m} мин %{s} с"
   fr: "%{m} min %{s} s"
   ko: "%{m}분 %{s}초"
+  th: "%{m} นาที %{s} วินาที"
   hu: "%{m} perc %{s} mp"
 ops.hours_minutes:
   en: "%{h} h %{m} min"
@@ -2780,6 +3078,7 @@ ops.hours_minutes:
   ru: "%{h} ч %{m} мин"
   fr: "%{h} h %{m} min"
   ko: "%{h}시간 %{m}분"
+  th: "%{h} ชม. %{m} นาที"
   hu: "%{h} ó %{m} perc"
 # ─── Redo, operation queue, verify after copy, external copy program
 toast.redo:
@@ -2793,6 +3092,7 @@ toast.redo:
   ru: "Вернуть"
   fr: "Rétablir"
   ko: "다시 실행"
+  th: "ทำซ้ำ"
   hu: Mégis
 redo.nothing:
   en: "Nothing to redo"
@@ -2805,6 +3105,7 @@ redo.nothing:
   ru: "Нечего возвращать"
   fr: "Rien à rétablir"
   ko: "다시 실행할 작업이 없습니다"
+  th: "ไม่มีสิ่งที่ต้องทำซ้ำ"
   hu: Nincs mit megismételni
 ops.state_queued:
   en: "Queued"
@@ -2817,6 +3118,7 @@ ops.state_queued:
   ru: "В очереди"
   fr: "En attente"
   ko: "대기 중"
+  th: "อยู่ในคิว"
   hu: Sorban
 ops.state_queued_at:
   en: "Queued (%{place} of %{total})"
@@ -2829,6 +3131,7 @@ ops.state_queued_at:
   ru: "В очереди (%{place} из %{total})"
   fr: "En attente (%{place} sur %{total})"
   ko: "대기 중(%{total}개 중 %{place}번째)"
+  th: "อยู่ในคิว (%{place} จาก %{total})"
   hu: Sorban (%{place}. / %{total})
 ops.state_queued_paused_at:
   en: "Queued (%{place} of %{total}), queue paused"
@@ -2841,6 +3144,7 @@ ops.state_queued_paused_at:
   ru: "В очереди (%{place} из %{total}), очередь приостановлена"
   fr: "En attente (%{place} sur %{total}), file suspendue"
   ko: "대기 중(%{total}개 중 %{place}번째), 대기열 일시 중지됨"
+  th: "อยู่ในคิว (%{place} จาก %{total}) คิวหยุดชั่วคราว"
   hu: Sorban (%{place}. / %{total}), a sor szünetel
 ops.state_queued_paused:
   en: "Queued, queue paused"
@@ -2853,6 +3157,7 @@ ops.state_queued_paused:
   ru: "В очереди, очередь приостановлена"
   fr: "En attente, file suspendue"
   ko: "대기 중, 대기열 일시 중지됨"
+  th: "อยู่ในคิว คิวหยุดชั่วคราว"
   hu: Sorban, a sor szünetel
 ops.state_checking:
   en: "Checking names…"
@@ -2865,6 +3170,7 @@ ops.state_checking:
   ru: "Проверка имен…"
   fr: "Vérification des noms…"
   ko: "이름을 확인하는 중…"
+  th: "กำลังตรวจสอบชื่อ…"
   hu: Nevek ellenőrzése…
 ops.state_asking:
   en: "Waiting for your choice"
@@ -2877,6 +3183,7 @@ ops.state_asking:
   ru: "Ожидание вашего выбора"
   fr: "En attente de votre choix"
   ko: "선택을 기다리는 중"
+  th: "กำลังรอการเลือกของคุณ"
   hu: Várakozás a választásra
 ops.state_finishing:
   en: "Finishing…"
@@ -2889,6 +3196,7 @@ ops.state_finishing:
   ru: "Завершение…"
   fr: "Finalisation…"
   ko: "마무리하는 중…"
+  th: "กำลังจบการทำงาน…"
   hu: Befejezés…
 ops.state_verifying:
   en: "Verifying…"
@@ -2901,6 +3209,7 @@ ops.state_verifying:
   ru: "Проверка…"
   fr: "Vérification…"
   ko: "확인하는 중…"
+  th: "กำลังตรวจสอบ…"
   hu: Ellenőrzés…
 ops.state_verifying_percent:
   en: "Verifying, %{percent}% done"
@@ -2913,6 +3222,7 @@ ops.state_verifying_percent:
   ru: "Проверка, выполнено: %{percent}%"
   fr: "Vérification, %{percent} % effectué"
   ko: "확인하는 중, %{percent}% 완료"
+  th: "กำลังตรวจสอบ เสร็จแล้ว %{percent}%"
   hu: Ellenőrzés, %{percent}% kész
 ops.queue_pause:
   en: "Pause queue"
@@ -2925,6 +3235,7 @@ ops.queue_pause:
   ru: "Приостановить очередь"
   fr: "Suspendre la file"
   ko: "대기열 일시 중지"
+  th: "หยุดคิวชั่วคราว"
   hu: Sor szüneteltetése
 ops.queue_resume:
   en: "Resume queue"
@@ -2937,6 +3248,7 @@ ops.queue_resume:
   ru: "Продолжить очередь"
   fr: "Reprendre la file"
   ko: "대기열 다시 시작"
+  th: "ทำคิวต่อ"
   hu: Sor folytatása
 ops.queue_pause_tip:
   en: "Jobs that haven't started wait. A running job finishes first."
@@ -2949,7 +3261,47 @@ ops.queue_pause_tip:
   ru: "Задания, которые не начались, ждут. Выполняющееся задание сначала завершится."
   fr: "Les tâches qui n'ont pas démarré attendent. Une tâche en cours se termine d'abord."
   ko: "시작하지 않은 작업은 대기합니다. 실행 중인 작업은 먼저 끝납니다."
+  th: "งานที่ยังไม่เริ่มจะรอ งานที่กำลังทำงานจะเสร็จก่อน"
   hu: A még el nem indult feladatok várnak. A futó feladat előbb befejeződik.
+ops.pause:
+  en: "Pause"
+  zh-TW: "暫停"
+  zh-CN: "暂停"
+  de: Anhalten
+  es: Pausar
+  pt-BR: Pausar
+  ja: 一時停止
+  ru: "Приостановить"
+  fr: "Suspendre"
+  ko: "일시 중지"
+  th: "หยุดชั่วคราว"
+  hu: Szünet
+ops.resume:
+  en: "Resume"
+  zh-TW: "繼續"
+  zh-CN: "继续"
+  de: Fortsetzen
+  es: Reanudar
+  pt-BR: Retomar
+  ja: 再開
+  ru: "Продолжить"
+  fr: "Reprendre"
+  ko: "다시 시작"
+  th: "ทำต่อ"
+  hu: Folytatás
+ops.state_paused:
+  en: "Paused"
+  zh-TW: "已暫停"
+  zh-CN: "已暂停"
+  de: Angehalten
+  es: En pausa
+  pt-BR: Pausado
+  ja: 一時停止中
+  ru: "Приостановлено"
+  fr: "Suspendu"
+  ko: "일시 중지됨"
+  th: "หยุดชั่วคราวแล้ว"
+  hu: Szünetel
 verify.failed_one:
   en: "1 copy doesn't match its original: %{names}"
   zh-TW: "%{count} 個複本與原檔不符：%{names}"
@@ -2961,6 +3313,7 @@ verify.failed_one:
   ru: "1 копия не совпадает с оригиналом: %{names}"
   fr: "1 copie ne correspond pas à son original : %{names}"
   ko: "복사본 1개가 원본과 일치하지 않습니다: %{names}"
+  th: "สำเนา 1 รายการไม่ตรงกับต้นฉบับ: %{names}"
   hu: "1 másolat nem egyezik az eredetivel: %{names}"
 verify.failed_other:
   en: "%{count} copies don't match their originals: %{names}"
@@ -2973,6 +3326,7 @@ verify.failed_other:
   ru: "Копии не совпадают с оригиналами (%{count}): %{names}"
   fr: "%{count} copies ne correspondent pas à leurs originaux : %{names}"
   ko: "복사본 %{count}개가 원본과 일치하지 않습니다: %{names}"
+  th: "สำเนา %{count} รายการไม่ตรงกับต้นฉบับ: %{names}"
   hu: "%{count} másolat nem egyezik az eredetivel: %{names}"
 verify.more:
   en: " and %{count} more"
@@ -2985,6 +3339,7 @@ verify.more:
   ru: " и еще %{count}"
   fr: " et %{count} autre(s)"
   ko: " 외 %{count}개"
+  th: " และอีก %{count} รายการ"
   hu: " és még %{count}"
 verify.reason_missing:
   en: "%{name} (missing)"
@@ -2997,6 +3352,7 @@ verify.reason_missing:
   ru: "%{name} (отсутствует)"
   fr: "%{name} (manquant)"
   ko: "%{name}(없음)"
+  th: "%{name} (หายไป)"
   hu: "%{name} (hiányzik)"
 verify.reason_size:
   en: "%{name} (different size)"
@@ -3009,6 +3365,7 @@ verify.reason_size:
   ru: "%{name} (другой размер)"
   fr: "%{name} (taille différente)"
   ko: "%{name}(크기가 다름)"
+  th: "%{name} (ขนาดต่างกัน)"
   hu: "%{name} (más méret)"
 verify.reason_content:
   en: "%{name} (different content)"
@@ -3021,6 +3378,7 @@ verify.reason_content:
   ru: "%{name} (другое содержимое)"
   fr: "%{name} (contenu différent)"
   ko: "%{name}(내용이 다름)"
+  th: "%{name} (เนื้อหาต่างกัน)"
   hu: "%{name} (más tartalom)"
 verify.reason_unreadable:
   en: "%{name} (can't read: %{error})"
@@ -3033,6 +3391,7 @@ verify.reason_unreadable:
   ru: "%{name} (не удается прочитать: %{error})"
   fr: "%{name} (illisible : %{error})"
   ko: "%{name}(읽을 수 없음: %{error})"
+  th: "%{name} (อ่านไม่ได้: %{error})"
   hu: "%{name} (nem olvasható: %{error})"
 # ─── Cloud file states (badge tooltips)
 cloud.online_only:
@@ -3046,6 +3405,7 @@ cloud.online_only:
   ru: "Только в сети"
   fr: "En ligne uniquement"
   ko: "온라인 전용"
+  th: "ออนไลน์เท่านั้น"
   hu: Csak online
 cloud.local:
   en: "Available on this device"
@@ -3058,6 +3418,7 @@ cloud.local:
   ru: "Доступно на этом устройстве"
   fr: "Disponible sur cet appareil"
   ko: "이 장치에서 사용 가능"
+  th: "พร้อมใช้งานบนอุปกรณ์นี้"
   hu: Elérhető ezen az eszközön
 cloud.pinned:
   en: "Always available on this device"
@@ -3070,6 +3431,7 @@ cloud.pinned:
   ru: "Всегда доступно на этом устройстве"
   fr: "Toujours disponible sur cet appareil"
   ko: "항상 이 장치에서 사용 가능"
+  th: "พร้อมใช้งานบนอุปกรณ์นี้เสมอ"
   hu: Mindig elérhető ezen az eszközön
 cloud.syncing:
   en: "Syncing"
@@ -3082,6 +3444,7 @@ cloud.syncing:
   ru: "Синхронизация"
   fr: "Synchronisation"
   ko: "동기화하는 중"
+  th: "กำลังซิงค์"
   hu: Szinkronizálás
 cloud.not_synced:
   en: "Not synced yet, or the sync client reported a problem"
@@ -3094,6 +3457,7 @@ cloud.not_synced:
   ru: "Еще не синхронизировано, либо клиент синхронизации сообщил о проблеме"
   fr: "Pas encore synchronisé, ou le client de synchronisation a signalé un problème"
   ko: "아직 동기화되지 않았거나 동기화 클라이언트에서 문제가 보고되었습니다"
+  th: "ยังไม่ได้ซิงค์ หรือไคลเอนต์ซิงค์รายงานปัญหา"
   hu: Még nincs szinkronizálva, vagy a szinkronizálási program hibát jelzett
 shelf.title:
   en: Shelf
@@ -3106,6 +3470,7 @@ shelf.title:
   ru: "Полка"
   fr: "Étagère"
   ko: "임시 보관함"
+  th: "ชั้นวาง"
   hu: Polc
 shelf.tip:
   en: "Collect files from different folders here, then copy or move them together. Drop files here or press Ctrl+Shift+A."
@@ -3118,6 +3483,7 @@ shelf.tip:
   ru: "Собирайте здесь файлы из разных папок, а затем копируйте или перемещайте их вместе. Перетащите файлы сюда или нажмите Ctrl+Shift+A."
   fr: "Rassemblez ici des fichiers de différents dossiers, puis copiez-les ou déplacez-les ensemble. Déposez des fichiers ici ou appuyez sur Ctrl+Shift+A."
   ko: "서로 다른 폴더의 파일을 여기에 모아 한꺼번에 복사하거나 이동할 수 있습니다. 여기에 파일을 놓거나 Ctrl+Shift+A를 누르세요."
+  th: "รวบรวมไฟล์จากโฟลเดอร์ต่างๆ ไว้ที่นี่ แล้วคัดลอกหรือย้ายพร้อมกัน ลากไฟล์มาวางที่นี่หรือกด Ctrl+Shift+A"
   hu: Gyűjtsön ide fájlokat különböző mappákból, majd másolja vagy helyezze át őket együtt. Ejtsen ide fájlokat, vagy nyomja meg a Ctrl+Shift+A billentyűket.
 shelf.empty:
   en: "Drop files here"
@@ -3130,6 +3496,7 @@ shelf.empty:
   ru: "Перетащите файлы сюда"
   fr: "Déposez des fichiers ici"
   ko: "여기에 파일을 놓으세요"
+  th: "ลากไฟล์มาวางที่นี่"
   hu: Ejtsen ide fájlokat
 shelf.copy_here:
   en: Copy here
@@ -3142,6 +3509,7 @@ shelf.copy_here:
   ru: "Копировать сюда"
   fr: "Copier ici"
   ko: "여기에 복사"
+  th: "คัดลอกมาที่นี่"
   hu: Másolás ide
 shelf.move_here:
   en: Move here
@@ -3154,6 +3522,7 @@ shelf.move_here:
   ru: "Переместить сюда"
   fr: "Déplacer ici"
   ko: "여기로 이동"
+  th: "ย้ายมาที่นี่"
   hu: Áthelyezés ide
 shelf.copy_to:
   en: "Copy the items to %{name}"
@@ -3166,6 +3535,7 @@ shelf.copy_to:
   ru: "Копировать элементы в «%{name}»"
   fr: "Copier les éléments vers %{name}"
   ko: "항목을 %{name}(으)로 복사"
+  th: "คัดลอกรายการไปยัง %{name}"
   hu: "Az elemek másolása ide: %{name}"
 shelf.move_to:
   en: "Move the items to %{name}; they leave the shelf"
@@ -3178,6 +3548,7 @@ shelf.move_to:
   ru: "Переместить элементы в «%{name}»; они уйдут с полки"
   fr: "Déplacer les éléments vers %{name} ; ils quittent l'étagère"
   ko: "항목을 %{name}(으)로 이동합니다. 임시 보관함에서는 사라집니다"
+  th: "ย้ายรายการไปยัง %{name} รายการจะออกจากชั้นวาง"
   hu: "Az elemek áthelyezése ide: %{name}; elhagyják a polcot"
 shelf.no_folder:
   en: "Open a folder first"
@@ -3190,6 +3561,7 @@ shelf.no_folder:
   ru: "Сначала откройте папку"
   fr: "Ouvrez d'abord un dossier"
   ko: "먼저 폴더를 여세요"
+  th: "เปิดโฟลเดอร์ก่อน"
   hu: Előbb nyisson meg egy mappát
 shelf.clear:
   en: Clear shelf
@@ -3202,6 +3574,7 @@ shelf.clear:
   ru: "Очистить полку"
   fr: "Vider l'étagère"
   ko: "임시 보관함 비우기"
+  th: "ล้างชั้นวาง"
   hu: Polc ürítése
 shelf.clear_short:
   en: Clear
@@ -3214,6 +3587,7 @@ shelf.clear_short:
   ru: "Очистить"
   fr: "Vider"
   ko: "비우기"
+  th: "ล้าง"
   hu: Ürítés
 shelf.remove:
   en: Remove from shelf
@@ -3226,6 +3600,7 @@ shelf.remove:
   ru: "Убрать с полки"
   fr: "Retirer de l'étagère"
   ko: "임시 보관함에서 제거"
+  th: "นำออกจากชั้นวาง"
   hu: Eltávolítás a polcról
 shelf.show_in_folder:
   en: Show in folder
@@ -3238,6 +3613,7 @@ shelf.show_in_folder:
   ru: "Показать в папке"
   fr: "Afficher dans le dossier"
   ko: "폴더에서 표시"
+  th: "แสดงในโฟลเดอร์"
   hu: Megjelenítés a mappában
 shelf.missing:
   en: "No longer at %{path}"
@@ -3250,6 +3626,7 @@ shelf.missing:
   ru: "Больше нет в %{path}"
   fr: "Ne se trouve plus dans %{path}"
   ko: "%{path}에 더 이상 없습니다"
+  th: "ไม่อยู่ที่ %{path} แล้ว"
   hu: "Már nincs itt: %{path}"
 shelf.missing_short:
   en: Missing
@@ -3262,6 +3639,7 @@ shelf.missing_short:
   ru: "Отсутствует"
   fr: "Manquant"
   ko: "없음"
+  th: "หายไป"
   hu: Hiányzik
 shelf.added_one:
   en: "Added 1 item to the shelf"
@@ -3274,6 +3652,7 @@ shelf.added_one:
   ru: "На полку добавлен 1 элемент"
   fr: "1 élément ajouté à l'étagère"
   ko: "항목 1개를 임시 보관함에 추가했습니다"
+  th: "เพิ่ม 1 รายการลงในชั้นวางแล้ว"
   hu: 1 elem a polcra téve
 shelf.added_other:
   en: "Added %{count} items to the shelf"
@@ -3286,6 +3665,7 @@ shelf.added_other:
   ru: "На полку добавлено элементов: %{count}"
   fr: "%{count} éléments ajoutés à l'étagère"
   ko: "항목 %{count}개를 임시 보관함에 추가했습니다"
+  th: "เพิ่ม %{count} รายการลงในชั้นวางแล้ว"
   hu: "%{count} elem a polcra téve"
 shelf.already_one:
   en: "Already on the shelf"
@@ -3298,6 +3678,7 @@ shelf.already_one:
   ru: "Уже на полке"
   fr: "Déjà sur l'étagère"
   ko: "이미 임시 보관함에 있습니다"
+  th: "อยู่ในชั้นวางแล้ว"
   hu: Már a polcon van
 shelf.already_other:
   en: "All %{count} are already on the shelf"
@@ -3310,6 +3691,7 @@ shelf.already_other:
   ru: "Все (%{count}) уже на полке"
   fr: "Les %{count} sont déjà sur l'étagère"
   ko: "%{count}개 모두 이미 임시 보관함에 있습니다"
+  th: "ทั้ง %{count} รายการอยู่ในชั้นวางแล้ว"
   hu: Mind a(z) %{count} már a polcon van
 shelf.nothing_to_do:
   en: "The shelf's items are already in this folder"
@@ -3322,6 +3704,7 @@ shelf.nothing_to_do:
   ru: "Элементы полки уже в этой папке"
   fr: "Les éléments de l'étagère sont déjà dans ce dossier"
   ko: "임시 보관함의 항목이 이미 이 폴더에 있습니다"
+  th: "รายการในชั้นวางอยู่ในโฟลเดอร์นี้แล้ว"
   hu: A polc elemei már ebben a mappában vannak
 conflict.title:
   en: "Some names are already taken"
@@ -3334,6 +3717,7 @@ conflict.title:
   ru: "Некоторые имена уже заняты"
   fr: "Certains noms sont déjà pris"
   ko: "이름이 같은 항목이 있습니다"
+  th: "บางชื่อซ้ำกัน"
   hu: Egyes nevek már foglaltak
 conflict.one:
   en: "“%{dest}” already has an item named “%{name}”."
@@ -3346,6 +3730,7 @@ conflict.one:
   ru: "В «%{dest}» уже есть элемент с именем «%{name}»."
   fr: "« %{dest} » contient déjà un élément nommé « %{name} »."
   ko: "“%{dest}”에 “%{name}”(이)라는 이름의 항목이 이미 있습니다."
+  th: "“%{dest}” มีรายการชื่อ “%{name}” อยู่แล้ว"
   hu: "„%{dest}” már tartalmaz egy „%{name}” nevű elemet."
 conflict.many:
   en: "%{count} items have names already taken in “%{dest}”."
@@ -3358,6 +3743,7 @@ conflict.many:
   ru: "В «%{dest}» уже заняты имена у элементов: %{count}."
   fr: "%{count} éléments ont des noms déjà pris dans « %{dest} »."
   ko: "항목 %{count}개와 같은 이름이 “%{dest}”에 이미 있습니다."
+  th: "%{count} รายการมีชื่อซ้ำกับรายการใน “%{dest}”"
   hu: "%{count} elem neve már foglalt itt: „%{dest}”."
 conflict.merged:
   en: "Folders with the same name are merged, and same-named items inside them are listed too."
@@ -3370,6 +3756,7 @@ conflict.merged:
   ru: "Папки с одинаковыми именами объединяются, а элементы с одинаковыми именами внутри них тоже перечислены."
   fr: "Les dossiers du même nom sont fusionnés, et les éléments du même nom qu'ils contiennent sont aussi listés."
   ko: "이름이 같은 폴더는 병합되며, 그 안에서 이름이 겹치는 항목도 여기에 표시됩니다."
+  th: "โฟลเดอร์ที่ชื่อเหมือนกันจะถูกรวมเข้าด้วยกัน และรายการที่ชื่อซ้ำกันภายในโฟลเดอร์เหล่านั้นจะแสดงในรายการด้วย"
   hu: Az azonos nevű mappák összeolvadnak, és a bennük lévő azonos nevű elemek is megjelennek a listán.
 conflict.for_all:
   en: "For all:"
@@ -3382,6 +3769,7 @@ conflict.for_all:
   ru: "Для всех:"
   fr: "Pour tous :"
   ko: "모두:"
+  th: "สำหรับทั้งหมด:"
   hu: "Mindegyikre:"
 conflict.all_keep_both:
   en: "Keep both"
@@ -3394,6 +3782,7 @@ conflict.all_keep_both:
   ru: "Сохранить оба"
   fr: "Conserver les deux"
   ko: "모두 둘 다 유지"
+  th: "เก็บทั้งสอง"
   hu: Mindkettő megtartása
 conflict.all_replace:
   en: "Replace all"
@@ -3406,6 +3795,7 @@ conflict.all_replace:
   ru: "Заменить все"
   fr: "Tout remplacer"
   ko: "모두 바꾸기"
+  th: "แทนที่ทั้งหมด"
   hu: Összes cseréje
 conflict.all_skip:
   en: "Skip all"
@@ -3418,6 +3808,7 @@ conflict.all_skip:
   ru: "Пропустить все"
   fr: "Tout ignorer"
   ko: "모두 건너뛰기"
+  th: "ข้ามทั้งหมด"
   hu: Összes kihagyása
 conflict.keep_both:
   en: "Keep both"
@@ -3430,6 +3821,7 @@ conflict.keep_both:
   ru: "Сохранить оба"
   fr: "Conserver les deux"
   ko: "둘 다 유지"
+  th: "เก็บทั้งสอง"
   hu: Mindkettő megtartása
 conflict.replace:
   en: "Replace"
@@ -3442,6 +3834,7 @@ conflict.replace:
   ru: "Заменить"
   fr: "Remplacer"
   ko: "바꾸기"
+  th: "แทนที่"
   hu: Csere
 conflict.skip:
   en: "Skip"
@@ -3454,6 +3847,7 @@ conflict.skip:
   ru: "Пропустить"
   fr: "Ignorer"
   ko: "건너뛰기"
+  th: "ข้าม"
   hu: Kihagyás
 conflict.go:
   en: "Continue"
@@ -3466,6 +3860,7 @@ conflict.go:
   ru: "Продолжить"
   fr: "Continuer"
   ko: "계속"
+  th: "ดำเนินการต่อ"
   hu: Folytatás
 conflict.said_all:
   en: "Set to %{choice}: %{count}. Press %{go} to start"
@@ -3478,6 +3873,7 @@ conflict.said_all:
   ru: "Выбрано «%{choice}»: %{count}. Нажмите «%{go}», чтобы начать"
   fr: "Réglé sur « %{choice} » : %{count}. Appuyez sur « %{go} » pour commencer"
   ko: "%{count}개 항목을 '%{choice}'(으)로 설정했습니다. '%{go}'을(를) 누르면 시작합니다"
+  th: "ตั้งเป็น %{choice}: %{count} รายการ กด %{go} เพื่อเริ่ม"
   hu: "Beállítva erre: %{choice}: %{count}. A kezdéshez nyomja meg: %{go}"
 conflict.list:
   en: "Items whose names are taken"
@@ -3490,6 +3886,7 @@ conflict.list:
   ru: "Элементы с занятыми именами"
   fr: "Éléments dont les noms sont pris"
   ko: "이름이 겹치는 항목"
+  th: "รายการที่ชื่อซ้ำ"
   hu: Elemek, amelyeknek a neve foglalt
 conflict.incoming:
   en: "This item: %{details}"
@@ -3502,6 +3899,7 @@ conflict.incoming:
   ru: "Этот элемент: %{details}"
   fr: "Cet élément : %{details}"
   ko: "이 항목: %{details}"
+  th: "รายการนี้: %{details}"
   hu: "Ez az elem: %{details}"
 conflict.existing:
   en: "Already there: %{details}"
@@ -3514,6 +3912,7 @@ conflict.existing:
   ru: "Уже там: %{details}"
   fr: "Déjà présent : %{details}"
   ko: "이미 있음: %{details}"
+  th: "ที่มีอยู่แล้ว: %{details}"
   hu: "Már ott van: %{details}"
 conflict.folder:
   en: "Folder"
@@ -3526,6 +3925,7 @@ conflict.folder:
   ru: "Папка"
   fr: "Dossier"
   ko: "폴더"
+  th: "โฟลเดอร์"
   hu: Mappa
 conflict.newer:
   en: "Newer"
@@ -3538,6 +3938,7 @@ conflict.newer:
   ru: "Новее"
   fr: "Plus récent"
   ko: "더 최신"
+  th: "ใหม่กว่า"
   hu: Újabb
 elevate.title_copy:
   en: "Copying to “%{place}” needs administrator permission"
@@ -3550,6 +3951,7 @@ elevate.title_copy:
   ru: "Для копирования в «%{place}» нужны права администратора"
   fr: "La copie vers « %{place} » nécessite des autorisations d'administrateur"
   ko: "“%{place}”(으)로 복사하려면 관리자 권한이 필요합니다"
+  th: "การคัดลอกไปยัง “%{place}” ต้องใช้สิทธิ์ผู้ดูแลระบบ"
   hu: "A másoláshoz ide: „%{place}” rendszergazdai engedély kell"
 elevate.title_move:
   en: "Moving to “%{place}” needs administrator permission"
@@ -3562,6 +3964,7 @@ elevate.title_move:
   ru: "Для перемещения в «%{place}» нужны права администратора"
   fr: "Le déplacement vers « %{place} » nécessite des autorisations d'administrateur"
   ko: "“%{place}”(으)로 이동하려면 관리자 권한이 필요합니다"
+  th: "การย้ายไปยัง “%{place}” ต้องใช้สิทธิ์ผู้ดูแลระบบ"
   hu: "Az áthelyezéshez ide: „%{place}” rendszergazdai engedély kell"
 elevate.title_delete:
   en: "Deleting “%{name}” needs administrator permission"
@@ -3574,6 +3977,7 @@ elevate.title_delete:
   ru: "Для удаления «%{name}» нужны права администратора"
   fr: "La suppression de « %{name} » nécessite des autorisations d'administrateur"
   ko: "“%{name}”을(를) 삭제하려면 관리자 권한이 필요합니다"
+  th: "การลบ “%{name}” ต้องใช้สิทธิ์ผู้ดูแลระบบ"
   hu: "„%{name}” törléséhez rendszergazdai engedély kell"
 elevate.title_delete_many:
   en: "Deleting %{count} items needs administrator permission"
@@ -3586,6 +3990,7 @@ elevate.title_delete_many:
   ru: "Для удаления элементов (%{count}) нужны права администратора"
   fr: "La suppression de %{count} éléments nécessite des autorisations d'administrateur"
   ko: "항목 %{count}개를 삭제하려면 관리자 권한이 필요합니다"
+  th: "การลบ %{count} รายการต้องใช้สิทธิ์ผู้ดูแลระบบ"
   hu: "%{count} elem törléséhez rendszergazdai engedély kell"
 elevate.title_rename:
   en: "Renaming “%{name}” needs administrator permission"
@@ -3598,6 +4003,7 @@ elevate.title_rename:
   ru: "Для переименования «%{name}» нужны права администратора"
   fr: "Le renommage de « %{name} » nécessite des autorisations d'administrateur"
   ko: "“%{name}”의 이름을 바꾸려면 관리자 권한이 필요합니다"
+  th: "การเปลี่ยนชื่อ “%{name}” ต้องใช้สิทธิ์ผู้ดูแลระบบ"
   hu: "„%{name}” átnevezéséhez rendszergazdai engedély kell"
 elevate.title_rename_many:
   en: "Renaming %{count} items needs administrator permission"
@@ -3610,6 +4016,7 @@ elevate.title_rename_many:
   ru: "Для переименования элементов (%{count}) нужны права администратора"
   fr: "Le renommage de %{count} éléments nécessite des autorisations d'administrateur"
   ko: "항목 %{count}개의 이름을 바꾸려면 관리자 권한이 필요합니다"
+  th: "การเปลี่ยนชื่อ %{count} รายการต้องใช้สิทธิ์ผู้ดูแลระบบ"
   hu: "%{count} elem átnevezéséhez rendszergazdai engedély kell"
 elevate.title_new_folder:
   en: "Creating a folder in “%{place}” needs administrator permission"
@@ -3622,6 +4029,7 @@ elevate.title_new_folder:
   ru: "Для создания папки в «%{place}» нужны права администратора"
   fr: "La création d'un dossier dans « %{place} » nécessite des autorisations d'administrateur"
   ko: "“%{place}”에 폴더를 만들려면 관리자 권한이 필요합니다"
+  th: "การสร้างโฟลเดอร์ใน “%{place}” ต้องใช้สิทธิ์ผู้ดูแลระบบ"
   hu: "Mappa létrehozásához itt: „%{place}” rendszergazdai engedély kell"
 elevate.title_new_file:
   en: "Creating a file in “%{place}” needs administrator permission"
@@ -3634,6 +4042,7 @@ elevate.title_new_file:
   ru: "Для создания файла в «%{place}» нужны права администратора"
   fr: "La création d'un fichier dans « %{place} » nécessite des autorisations d'administrateur"
   ko: "“%{place}”에 파일을 만들려면 관리자 권한이 필요합니다"
+  th: "การสร้างไฟล์ใน “%{place}” ต้องใช้สิทธิ์ผู้ดูแลระบบ"
   hu: "Fájl létrehozásához itt: „%{place}” rendszergazdai engedély kell"
 elevate.waiting_one:
   en: "1 item waiting · %{done} done"
@@ -3646,6 +4055,7 @@ elevate.waiting_one:
   ru: "Ожидает 1 элемент · готово: %{done}"
   fr: "1 élément en attente · %{done} effectués"
   ko: "항목 1개 대기 중 · %{done}개 완료"
+  th: "รออยู่ 1 รายการ · เสร็จแล้ว %{done}"
   hu: 1 elem vár · %{done} kész
 elevate.waiting_other:
   en: "%{count} items waiting · %{done} done"
@@ -3658,6 +4068,7 @@ elevate.waiting_other:
   ru: "Ожидают элементы: %{count} · готово: %{done}"
   fr: "%{count} éléments en attente · %{done} effectués"
   ko: "항목 %{count}개 대기 중 · %{done}개 완료"
+  th: "รออยู่ %{count} รายการ · เสร็จแล้ว %{done}"
   hu: "%{count} elem vár · %{done} kész"
 elevate.items_waiting_one:
   en: "1 item waiting"
@@ -3670,6 +4081,7 @@ elevate.items_waiting_one:
   ru: "Ожидает 1 элемент"
   fr: "1 élément en attente"
   ko: "항목 1개 대기 중"
+  th: "รออยู่ 1 รายการ"
   hu: 1 elem vár
 elevate.items_waiting_other:
   en: "%{count} items waiting"
@@ -3682,6 +4094,7 @@ elevate.items_waiting_other:
   ru: "Ожидают элементы: %{count}"
   fr: "%{count} éléments en attente"
   ko: "항목 %{count}개 대기 중"
+  th: "รออยู่ %{count} รายการ"
   hu: "%{count} elem vár"
 elevate.not_approved:
   en: "Not approved. Nothing was changed."
@@ -3694,6 +4107,7 @@ elevate.not_approved:
   ru: "Не одобрено. Ничего не изменено."
   fr: "Non approuvé. Rien n'a été modifié."
   ko: "승인되지 않았습니다. 아무것도 변경되지 않았습니다."
+  th: "ไม่ได้รับการอนุมัติ ไม่มีการเปลี่ยนแปลงใดๆ"
   hu: Nincs jóváhagyva. Semmi nem változott.
 elevate.skip:
   en: "Skip"
@@ -3706,6 +4120,7 @@ elevate.skip:
   ru: "Пропустить"
   fr: "Ignorer"
   ko: "건너뛰기"
+  th: "ข้าม"
   hu: Kihagyás
 elevate.continue:
   en: "Continue"
@@ -3718,6 +4133,7 @@ elevate.continue:
   ru: "Продолжить"
   fr: "Continuer"
   ko: "계속"
+  th: "ดำเนินการต่อ"
   hu: Folytatás
 elevate.no_prompt:
   en: "This system can't ask for administrator permission (pkexec or a polkit authentication agent is missing)"
@@ -3730,6 +4146,7 @@ elevate.no_prompt:
   ru: "Эта система не может запросить права администратора (нет pkexec или агента аутентификации polkit)"
   fr: "Ce système ne peut pas demander l'autorisation d'administrateur (pkexec ou un agent d'authentification polkit manque)"
   ko: "이 시스템에서는 관리자 권한을 요청할 수 없습니다 (pkexec 또는 polkit 인증 에이전트가 없음)"
+  th: "ระบบนี้ขอสิทธิ์ผู้ดูแลระบบไม่ได้ (ไม่มี pkexec หรือเอเจนต์ยืนยันตัวตนของ polkit)"
   hu: Ez a rendszer nem tud rendszergazdai engedélyt kérni (hiányzik a pkexec vagy egy polkit hitelesítő ügynök)
 elevate.not_here:
   en: "Administrator permission doesn't reach here: it is on a network share or a mounted remote place, or one is mounted inside it"
@@ -3742,6 +4159,7 @@ elevate.not_here:
   ru: "Права администратора здесь не действуют: это сетевой ресурс или подключённое удалённое место, либо такое подключено внутри"
   fr: "L'autorisation d'administrateur ne s'applique pas ici : c'est sur un partage réseau ou un emplacement distant monté, ou l'un d'eux y est monté"
   ko: "관리자 권한이 여기에는 적용되지 않습니다. 네트워크 공유나 마운트된 원격 위치에 있거나, 그 안에 마운트되어 있습니다"
+  th: "สิทธิ์ผู้ดูแลระบบใช้กับที่นี่ไม่ได้: อยู่บนการแชร์เครือข่ายหรือตำแหน่งระยะไกลที่เมานต์ไว้ หรือมีตำแหน่งดังกล่าวเมานต์อยู่ภายใน"
   hu: "A rendszergazdai engedély ide nem ér el: hálózati megosztáson vagy csatlakoztatott távoli helyen van, vagy egy ilyen van benne csatlakoztatva"
 elevate.abandoned:
   en: "The operation running as administrator didn't stop when cancelled; Arke stopped waiting for it, and it may still finish"
@@ -3754,6 +4172,7 @@ elevate.abandoned:
   ru: "Операция от имени администратора не остановилась после отмены; Arke перестал её ждать, и она ещё может завершиться"
   fr: "L'opération exécutée en tant qu'administrateur ne s'est pas arrêtée à l'annulation ; Arke a cessé de l'attendre, et elle peut encore se terminer"
   ko: "관리자로 실행 중인 작업이 취소 후에도 멈추지 않았습니다. Arke는 더 이상 기다리지 않지만 작업은 아직 완료될 수 있습니다"
+  th: "การดำเนินการที่ทำงานในฐานะผู้ดูแลระบบไม่หยุดเมื่อยกเลิก Arke เลิกรอแล้ว และการดำเนินการอาจยังเสร็จสิ้นได้"
   hu: A rendszergazdaként futó művelet megszakításkor nem állt le; az Arke abbahagyta a várakozást, és a művelet még befejeződhet
 elevate.polkit_description:
   en: "Change files as administrator in Arke"
@@ -3766,6 +4185,7 @@ elevate.polkit_description:
   ru: "Изменять файлы от имени администратора в Arke"
   fr: "Modifier des fichiers en tant qu'administrateur dans Arke"
   ko: "Arke에서 관리자로 파일 변경"
+  th: "เปลี่ยนแปลงไฟล์ในฐานะผู้ดูแลระบบใน Arke"
   hu: Fájlok módosítása rendszergazdaként az Arkében
 elevate.polkit_message:
   en: "Arke needs administrator permission to change files that only an administrator may change"
@@ -3778,4 +4198,5 @@ elevate.polkit_message:
   ru: "Arke нужны права администратора, чтобы изменить файлы, которые может менять только администратор"
   fr: "Arke a besoin de l'autorisation d'administrateur pour modifier des fichiers que seul un administrateur peut modifier"
   ko: "관리자만 변경할 수 있는 파일을 변경하려면 Arke에 관리자 권한이 필요합니다"
+  th: "Arke ต้องใช้สิทธิ์ผู้ดูแลระบบเพื่อเปลี่ยนแปลงไฟล์ที่มีเพียงผู้ดูแลระบบเท่านั้นที่เปลี่ยนแปลงได้"
   hu: Az Arkénak rendszergazdai engedély kell azoknak a fájloknak a módosításához, amelyeket csak rendszergazda módosíthat

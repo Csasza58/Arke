@@ -37,6 +37,32 @@ pub fn perform_undoable(
     (result, undo.recorded())
 }
 
+/// Pastes the clipboard's own data object into `dest` through the copy engine, with progress
+/// reported to `progress` and no window of the engine's own (#678): for files the clipboard lists
+/// that aren't there, which their program (a virtual machine's tools) brings over only then
+/// ([`perform_data_object`](super::engine::perform_data_object)). OLE must be up on this thread
+/// (`ComThread::ole`).
+pub fn perform_clipboard_paste(
+    dest: &Path,
+    owner: Option<WindowRef>,
+    progress: &Arc<crate::types::OpProgress>,
+) -> (Result<OpOutcome, PlatformError>, Option<Undo>) {
+    // SAFETY: plain call; OLE is initialized on this thread by the caller.
+    let data = match unsafe { windows::Win32::System::Ole::OleGetClipboard() } {
+        Ok(data) => data,
+        Err(e) => return (Err(e.into()), None),
+    };
+    let started = std::time::Instant::now();
+    let (result, undo) =
+        super::engine::perform_data_object(&data, dest, owner, Arc::clone(progress));
+    log::info!(
+        "paste: the clipboard's data object copied by the engine in {:?}: {}",
+        started.elapsed(),
+        if result.is_ok() { "done" } else { "failed" }
+    );
+    (result, undo.recorded())
+}
+
 /// Runs a file operation with progress reported to `progress` instead of Windows'
 /// progress window. A copy or move Arke hasn't settled goes under the items' own names, and one
 /// whose name is taken is refused ([`SettledOp::unchecked`]); Windows shows no conflict dialog.
@@ -45,8 +71,67 @@ pub fn perform_tracked(
     owner: Option<WindowRef>,
     progress: &std::sync::Arc<crate::types::OpProgress>,
 ) -> (Result<OpOutcome, PlatformError>, Option<Undo>) {
+    summarized(op, progress, || tracked(op, owner, progress))
+}
+
+/// Runs `run`, an operation of Arke's with `progress`, and leaves the line that sums it up on
+/// `progress.log` for the app's log (see [`crate::op_summary`]). Only copies, moves and deletes
+/// get one: a rename or a new folder says all there is in the app's own line.
+fn summarized<T>(
+    op: &FileOp,
+    progress: &crate::types::OpProgress,
+    run: impl FnOnce() -> (Result<OpOutcome, PlatformError>, T),
+) -> (Result<OpOutcome, PlatformError>, T) {
+    let items = match op {
+        FileOp::Copy { sources: paths, .. }
+        | FileOp::Move { sources: paths, .. }
+        | FileOp::Delete { paths, .. } => paths.len(),
+        _ => return run(),
+    };
+    let started = std::time::Instant::now();
+    let done = run();
+    summarize(items, started, progress, &done.0);
+    done
+}
+
+/// Leaves the summary line of an operation of `items` items that began at `started` and ended in
+/// `result` on `progress.log`. Looks up which programs hold the first few files in use that
+/// weren't looked up already, which is why this runs on the operation's own thread, after it.
+pub(super) fn summarize(
+    items: usize,
+    started: std::time::Instant,
+    progress: &crate::types::OpProgress,
+    result: &Result<OpOutcome, PlatformError>,
+) {
+    use std::sync::atomic::Ordering;
+    let failed: &[ItemFailure] = match result {
+        Err(PlatformError::Items { failed } | PlatformError::Stopped { failed, .. }) => failed,
+        _ => &[],
+    };
+    let ran = progress.log.paths();
+    let facts = crate::op_summary::Facts {
+        items,
+        entries: progress.done.load(Ordering::Relaxed),
+        bytes: progress.bytes.load(Ordering::Relaxed),
+        took: started.elapsed(),
+        ran: &ran,
+        files: &progress.log.files,
+        failed,
+    };
+    progress.log.set_line(crate::op_summary::summary(
+        &facts,
+        crate::windows::inuse::holders,
+    ));
+}
+
+/// [`perform_tracked`], without the summary.
+fn tracked(
+    op: &FileOp,
+    owner: Option<WindowRef>,
+    progress: &std::sync::Arc<crate::types::OpProgress>,
+) -> (Result<OpOutcome, PlatformError>, Option<Undo>) {
     if matches!(op, FileOp::Copy { .. } | FileOp::Move { .. }) {
-        return perform_settled(&SettledOp::unchecked(op.clone()), owner, progress);
+        return settled(&SettledOp::unchecked(op.clone()), owner, progress);
     }
     let _watches = arke_core::watches::hold(op.leaving());
     // Permanent deletes are done by Arke (no Windows error UI, links removed without touching
@@ -76,13 +161,17 @@ pub fn perform_tracked(
             let mut cancelled = false;
             for path in paths {
                 // Like the engine: stop before the next item; what is in the bin stays there,
-                // and undo puts it back.
+                // and undo puts it back. Paused, it waits here.
+                progress.wait_if_paused();
                 if progress.cancel.load(std::sync::atomic::Ordering::Relaxed) {
                     cancelled = true;
                     break;
                 }
+                let began = std::time::Instant::now();
                 let measured = match batch.as_mut().map(|b| b.recycle(path)) {
                     Some(Outcome::Recycled(now)) => {
+                        // Counted, not logged: the summary reads the spread when it ends.
+                        progress.log.files.record(began.elapsed());
                         progress
                             .done
                             .fetch_add(1, std::sync::atomic::Ordering::Relaxed);
@@ -110,6 +199,9 @@ pub fn perform_tracked(
             }
             if let Some(batch) = batch {
                 batch.finish();
+            }
+            if !fast.is_empty() {
+                progress.log.ran("fast recycle");
             }
             if cancelled || left.is_empty() {
                 let outcome = if cancelled {
@@ -145,6 +237,15 @@ pub fn perform_settled(
     owner: Option<WindowRef>,
     progress: &std::sync::Arc<crate::types::OpProgress>,
 ) -> (Result<OpOutcome, PlatformError>, Option<Undo>) {
+    summarized(&op.op, progress, || settled(op, owner, progress))
+}
+
+/// [`perform_settled`], without the summary.
+fn settled(
+    op: &SettledOp,
+    owner: Option<WindowRef>,
+    progress: &std::sync::Arc<crate::types::OpProgress>,
+) -> (Result<OpOutcome, PlatformError>, Option<Undo>) {
     match &op.op {
         // With fast copy off too when items come from WSL, which the engine can't copy (#594).
         FileOp::Copy { sources, dest } if fast_copy::takes(sources, fast_copy::enabled()) => {
@@ -155,7 +256,7 @@ pub fn perform_settled(
             (result, undo.recorded())
         }
         FileOp::Move { .. } => move_tracked(op, owner, progress),
-        other => perform_tracked(other, owner, progress),
+        other => tracked(other, owner, progress),
     }
 }
 
@@ -511,6 +612,15 @@ pub fn perform_elevated(
     owner: Option<WindowRef>,
     progress: &Arc<crate::types::OpProgress>,
 ) -> Result<OpOutcome, PlatformError> {
+    summarized(&op.op, progress, || (elevated(op, owner, progress), ())).0
+}
+
+/// [`perform_elevated`], without the summary.
+fn elevated(
+    op: &SettledOp,
+    owner: Option<WindowRef>,
+    progress: &Arc<crate::types::OpProgress>,
+) -> Result<OpOutcome, PlatformError> {
     let _watches = hold_watches(op);
     let mut too_big = Vec::new();
     let kept;
@@ -775,6 +885,26 @@ mod tests {
         );
         assert_eq!(fs::read_to_string(at.dst(&refused)).unwrap(), "theirs");
         assert_eq!(undo, Some(Undo::Remove(vec![at.dst("a.txt")])));
+    }
+
+    /// A finished delete leaves one summary line on its progress for the app to log, naming the
+    /// path that ran it.
+    #[test]
+    fn a_finished_operation_leaves_its_summary_on_the_progress() {
+        let at = Place::new();
+        let file = at.file("a.txt");
+        let progress = Arc::new(OpProgress::default());
+        let op = FileOp::Delete {
+            paths: vec![file.clone()],
+            recycle: false,
+        };
+        let (result, _) = perform_tracked(&op, None, &progress);
+        assert!(matches!(result, Ok(OpOutcome::Done)), "{result:?}");
+        assert!(!file.exists());
+        let line = progress.log.take_line().unwrap();
+        assert!(line.starts_with("summary: 1 item"), "{line}");
+        assert!(line.contains(" via purge"), "{line}");
+        assert_eq!(progress.log.take_line(), None, "given once");
     }
 
     /// When the engine didn't take the progress sink, an operation it shared with Arke's own

@@ -11,10 +11,10 @@ use gpui::{App, Context, KeyDownEvent, MouseDownEvent, Pixels, ScrollStrategy, W
 use super::{
     AppEvent, CursorFirst, CursorLast, CursorLeft, CursorNext, CursorPrev, CursorRight, Escape,
     Explorer, ExplorerEvent, ExtendFirst, ExtendLast, ExtendLeft, ExtendNext, ExtendPageDown,
-    ExtendPageUp, ExtendPrev, ExtendRight, GoUp, MoveLeft, MoveRight, OpenInNewTab, OpenInSplit,
-    OpenLocation, OpenSelected, SelectAll, SelectFirst, SelectLast, SelectNext, SelectPageDown,
-    SelectPageUp, SelectPrev, ShowProperties, SpacePreview, Step, ToggleCursor, ViewColumns,
-    ViewDetails, ViewMode, preview, spawn_thread,
+    ExtendPageUp, ExtendPrev, ExtendRight, GoUp, InvertSelection, MoveLeft, MoveRight,
+    OpenInNewTab, OpenInSplit, OpenLocation, OpenSelected, SelectAll, SelectFirst, SelectLast,
+    SelectNext, SelectPageDown, SelectPageUp, SelectPrev, ShowProperties, SpacePreview, Step,
+    ToggleCursor, ViewColumns, ViewDetails, ViewMode, preview, spawn_thread,
 };
 use crate::press_guard::is_double_click;
 use crate::settings::Density;
@@ -140,6 +140,11 @@ impl Explorer {
             self.photo_scroll_to_index(ix, strategy);
             return;
         }
+        // The List view scrolls sideways to the item's column, once it is laid out (`flow.rs`).
+        if self.flow_active() {
+            self.flow_reveal(ix, strategy);
+            return;
+        }
         let row = if self.grid_active() {
             // Grouped grid scrolls by slot.
             self.grid_groups()
@@ -166,8 +171,15 @@ impl Explorer {
         if self.view_mode == mode {
             return;
         }
+        // The List view scrolls sideways and the others down (Details only sideways when its
+        // columns are wider than the pane): either starts from the list's corner in the other.
+        if (mode == ViewMode::List) != (self.view_mode == ViewMode::List) {
+            let handle = self.scroll.0.borrow().base_handle.clone();
+            handle.set_offset(gpui::Point::default());
+        }
         self.view_mode = mode;
         self.photos_view_changed(mode);
+        self.rename_view_changed(cx);
         // Grouped by a date, folders go into the date sections only outside column view.
         self.ensure_sorted(cx);
         self.icons.recenter |= mode == ViewMode::Icons;
@@ -181,9 +193,18 @@ impl Explorer {
         if let Some(ix) = self.cursor {
             self.scroll_to_index(ix, ScrollStrategy::Center);
         } else {
-            self.scroll.scroll_to_item(0, ScrollStrategy::Top);
+            self.scroll_to_top();
         }
         cx.notify();
+    }
+
+    /// Scrolls the folder's list back to its start (in the List view, sideways).
+    pub(super) fn scroll_to_top(&self) {
+        if self.flow_active() {
+            self.flow_reveal(0, ScrollStrategy::Top);
+        } else {
+            self.scroll.scroll_to_item(0, ScrollStrategy::Top);
+        }
     }
 
     pub(super) fn view_details(&mut self, _: &ViewDetails, _: &mut Window, cx: &mut Context<Self>) {
@@ -207,7 +228,7 @@ impl Explorer {
         if self.tree_left(cx) {
             return;
         }
-        if self.grid_active() || self.photos_active() {
+        if self.side_by_side() {
             self.select_index(self.target(Step::Left, w), cx);
         } else if self.columns_active() {
             // Column view: Left goes up.
@@ -228,7 +249,7 @@ impl Explorer {
         if self.tree_right(cx) {
             return;
         }
-        if self.grid_active() || self.photos_active() {
+        if self.side_by_side() {
             self.select_index(self.target(Step::Right, w), cx);
         } else if self.columns_active()
             && let Some(ix) = self.current_cursor()
@@ -285,6 +306,15 @@ impl Explorer {
         // a page a screen within the column (`photos/layout.rs`).
         if self.photos_active()
             && let Some(to) = self.photo_target(step)
+        {
+            return to;
+        }
+        // The List view: Left and Right to the column before or after, a page a screen of
+        // columns; Up and Down through the list's order, below. In Quick Look, which covers the
+        // columns, Left and Right are the previous and next item, as in every view.
+        if self.flow_active()
+            && !self.quick_look.open
+            && let Some(to) = self.flow_target(step)
         {
             return to;
         }
@@ -399,14 +429,20 @@ impl Explorer {
         self.extend_index(self.target(Step::Next, w), cx);
     }
     pub(super) fn extend_left(&mut self, _: &ExtendLeft, w: &mut Window, cx: &mut Context<Self>) {
-        if self.grid_active() || self.photos_active() {
+        if self.side_by_side() {
             self.extend_index(self.target(Step::Left, w), cx);
         }
     }
     pub(super) fn extend_right(&mut self, _: &ExtendRight, w: &mut Window, cx: &mut Context<Self>) {
-        if self.grid_active() || self.photos_active() {
+        if self.side_by_side() {
             self.extend_index(self.target(Step::Right, w), cx);
         }
+    }
+
+    /// Items sit side by side, so Left and Right move between them: the icons grid, the photo
+    /// wall and the List view's columns.
+    fn side_by_side(&self) -> bool {
+        self.grid_active() || self.photos_active() || self.flow_active()
     }
     pub(super) fn extend_page_up(
         &mut self,
@@ -436,8 +472,7 @@ impl Explorer {
     /// reader as the focused one, and as selected or not.
     pub(super) fn cursor_step(&mut self, step: Step, w: &Window, cx: &mut Context<Self>) {
         // Left and Right go sideways only where items sit side by side.
-        if matches!(step, Step::Left | Step::Right) && !(self.grid_active() || self.photos_active())
-        {
+        if matches!(step, Step::Left | Step::Right) && !self.side_by_side() {
             return;
         }
         if self.search_cursor_move(step, w, cx) {
@@ -500,6 +535,28 @@ impl Explorer {
         }
         if let Some(view) = self.view() {
             self.selection.select_all(&view);
+            self.drop_hidden_selection();
+            cx.notify();
+        }
+    }
+
+    /// "Invert selection" (#879): every item that isn't selected, and none of the ones that are.
+    pub(super) fn invert_selection(
+        &mut self,
+        _: &InvertSelection,
+        _: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
+        if self.search.mode {
+            if let Some(keys) = self.search_keys() {
+                self.search_pick.picked = true;
+                self.search_pick.selection.invert(&keys);
+                cx.notify();
+            }
+            return;
+        }
+        if let Some(view) = self.view() {
+            self.selection.invert(&view);
             self.drop_hidden_selection();
             cx.notify();
         }
@@ -920,7 +977,6 @@ impl Explorer {
             || m.shift
             || m.alt
             || m.platform
-            || self.search.mode
             || self.renaming.is_some()
             || self.marquee.is_some()
             || self.context_menu.open.is_some()
@@ -931,10 +987,7 @@ impl Explorer {
             self.press.hover_pick = None;
             return;
         }
-        let Some(name) = self
-            .view()
-            .and_then(|v| v.get(ix).map(|e| Arc::clone(&e.name)))
-        else {
+        let Some(name) = self.hover_key(ix) else {
             return;
         };
         if self
@@ -959,6 +1012,16 @@ impl Explorer {
         self.press.hover_pick = Some((ix, name, task));
     }
 
+    /// What names item `ix` for the hover timer: its name in a folder's list, the hit's path below
+    /// the search root (`rel`) in search results, where names repeat across folders (#1275).
+    fn hover_key(&self, ix: usize) -> Option<Arc<str>> {
+        if self.search.mode {
+            return self.search_hit(Some(ix)).map(|hit| Arc::clone(&hit.rel));
+        }
+        self.view()
+            .and_then(|v| v.get(ix).map(|e| Arc::clone(&e.name)))
+    }
+
     /// The pointer left item `ix`: its pending selection is off.
     pub(super) fn on_row_pointer_left(&mut self, ix: usize) {
         if self
@@ -981,12 +1044,28 @@ impl Explorer {
             || m.shift
             || m.alt
             || m.platform
-            || self.search.mode
             || self.renaming.is_some()
             || self.marquee.is_some()
             || self.context_menu.open.is_some()
             || cx.has_active_drag()
         {
+            return;
+        }
+        if self.search.mode {
+            // Search results: the same pick, on the hits' own selection.
+            if self.hover_key(ix).is_none_or(|key| &*key != name) {
+                return;
+            }
+            if self.search_pick.picked
+                && self.search_pick.selection.len() == 1
+                && self.search_pick.selection.contains(name)
+                && self.search.cursor == Some(ix)
+            {
+                return;
+            }
+            self.search_select_only(ix);
+            self.press.on_release = None;
+            cx.notify();
             return;
         }
         let Some(view) = self.view() else { return };

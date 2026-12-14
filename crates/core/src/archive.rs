@@ -29,6 +29,8 @@ use std::sync::atomic::{AtomicBool, Ordering};
 mod bsdtar;
 #[cfg(windows)]
 mod libarchive;
+#[cfg(windows)]
+mod rar_sums;
 mod sevenz;
 mod split;
 mod system;
@@ -548,7 +550,8 @@ pub fn extract(
             let counting = CountingReader::new(file);
             let read = counting.read_counter();
             let gz = flate2::read::GzDecoder::new(counting);
-            extract_tar_with_counter(gz, &|| read.load(Ordering::Relaxed), total, dest, opts)
+            let read = || read.load(Ordering::Relaxed);
+            extract_tar_with_counter(gz, &read, total, None, dest, opts)
         }
         ArchiveKind::SevenZip => sevenz::extract(Source::open(file, archive, kind)?, dest, opts),
         ArchiveKind::TarXz | ArchiveKind::TarBz2 | ArchiveKind::TarZst | ArchiveKind::Rar => {
@@ -1644,8 +1647,52 @@ fn extract_tar(
         reader,
         &|| counter.load(Ordering::Relaxed),
         total,
+        None,
         dest,
         opts,
+    )
+}
+
+/// Says whether a file of this size and CRC-32 is one the archive has.
+type KnownFile<'a> = &'a dyn Fn(u64, u32) -> bool;
+
+/// Reads an entry through, and fails at its end if what came isn't a file the archive has. The
+/// writer then takes the file away again, as for any other entry that can't be read.
+struct Verified<'a, R> {
+    inner: R,
+    size: u64,
+    crc: crc32fast::Hasher,
+    known: KnownFile<'a>,
+}
+
+impl<'a, R> Verified<'a, R> {
+    fn new(inner: R, known: KnownFile<'a>) -> Self {
+        Self {
+            inner,
+            size: 0,
+            crc: crc32fast::Hasher::new(),
+            known,
+        }
+    }
+}
+
+impl<R: Read> Read for Verified<'_, R> {
+    fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> {
+        let n = self.inner.read(buf)?;
+        self.size += n as u64;
+        self.crc.update(&buf[..n]);
+        if n == 0 && !buf.is_empty() && !(self.known)(self.size, self.crc.clone().finalize()) {
+            return Err(damaged());
+        }
+        Ok(n)
+    }
+}
+
+/// A file came out of an archive other than the archive says it is.
+fn damaged() -> io::Error {
+    io::Error::new(
+        io::ErrorKind::InvalidData,
+        "it doesn't match the archive's checksum",
     )
 }
 
@@ -1654,6 +1701,8 @@ fn extract_tar_with_counter(
     // Compressed position so far, the progress unit for tar streams.
     read: &dyn Fn() -> u64,
     total: u64,
+    // Every file is held against this, where the archive behind the stream states its sums.
+    known: Option<KnownFile<'_>>,
     dest: &Path,
     opts: &ExtractOptions<'_>,
 ) -> Result<ExtractSummary, ArchiveError> {
@@ -1692,9 +1741,15 @@ fn extract_tar_with_counter(
                     progress.done = read();
                     (opts.progress)(progress);
                 };
-                let size = entry.size();
-                write_new_file(&target, &mut entry, Some(size), &mut on_bytes, opts)?
-                    .count(&mut summary);
+                let size = Some(entry.size());
+                match known {
+                    Some(known) => {
+                        let entry = Verified::new(&mut entry, known);
+                        write_new_file(&target, entry, size, &mut on_bytes, opts)
+                    }
+                    None => write_new_file(&target, &mut entry, size, &mut on_bytes, opts),
+                }?
+                .count(&mut summary);
                 progress.files = summary.files;
             }
             // pax / GNU long names are handled by the tar crate; links and device files are
@@ -2895,6 +2950,55 @@ mod tests {
             matches!(err, ArchiveError::SystemUnsupported { format: "RAR", .. }),
             "{err:?}"
         );
+    }
+
+    /// The second try for a RAR whose pax stream breaks: tar.exe extracts itself into a folder
+    /// inside the destination, the result is moved into place, files already there stay and the
+    /// folder is gone again.
+    #[cfg(windows)]
+    #[test]
+    fn tar_exe_own_extraction_fills_in_what_the_stream_left() {
+        let Some(tar) = system_tar() else {
+            return;
+        };
+        let sb = Sandbox::new("bsdtar-staged");
+        let path = sb.0.join("in.tar");
+        write_pax_tar(
+            &path,
+            &[
+                Item::Dir("dir"),
+                Item::File("dir/a.txt", b"hello"),
+                Item::File("b.txt", b"from archive"),
+                Item::File("c.txt", b"third"),
+            ],
+        );
+        let dest = sb.0.join("out");
+        fs::create_dir_all(dest.join("dir")).unwrap();
+        // The user's own files, one of them as big as the archive's.
+        fs::write(dest.join("dir").join("a.txt"), "mine!").unwrap();
+        fs::write(dest.join("b.txt"), "user data").unwrap();
+        let cancel = AtomicBool::new(false);
+        let summary = bsdtar::extract_staged(
+            &tar,
+            ArchiveKind::Rar,
+            &path,
+            None,
+            &dest,
+            &opts(&cancel, &|_| {}),
+        )
+        .unwrap();
+        assert_eq!(
+            (summary.files, summary.skipped_existing),
+            (1, 2),
+            "{summary:?}"
+        );
+        assert_eq!(fs::read_to_string(dest.join("b.txt")).unwrap(), "user data");
+        assert_eq!(fs::read_to_string(dest.join("c.txt")).unwrap(), "third");
+        let left: Vec<_> = fs::read_dir(&dest)
+            .unwrap()
+            .map(|e| e.unwrap().file_name().to_string_lossy().into_owned())
+            .collect();
+        assert!(left.iter().all(|n| !n.starts_with(".arke-tar")), "{left:?}");
     }
 
     #[cfg(windows)]

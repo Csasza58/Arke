@@ -40,9 +40,10 @@ use windows::Win32::Storage::FileSystem::{
     FILE_LIST_DIRECTORY, FILE_NOTIFY_CHANGE, FILE_NOTIFY_CHANGE_ATTRIBUTES,
     FILE_NOTIFY_CHANGE_CREATION, FILE_NOTIFY_CHANGE_DIR_NAME, FILE_NOTIFY_CHANGE_FILE_NAME,
     FILE_NOTIFY_CHANGE_LAST_WRITE, FILE_NOTIFY_CHANGE_SECURITY, FILE_NOTIFY_CHANGE_SIZE,
-    FILE_SHARE_DELETE, FILE_SHARE_READ, FILE_SHARE_WRITE, FIND_FIRST_EX_LARGE_FETCH, FindClose,
-    FindExInfoBasic, FindExSearchNameMatch, FindFirstFileExW, FindNextFileW,
-    GetCompressedFileSizeW, GetDriveTypeW, OPEN_EXISTING, ReadDirectoryChangesW,
+    FILE_SHARE_DELETE, FILE_SHARE_READ, FILE_SHARE_WRITE, FILE_STANDARD_INFO,
+    FIND_FIRST_EX_LARGE_FETCH, FileStandardInfo, FindClose, FindExInfoBasic, FindExSearchNameMatch,
+    FindFirstFileExW, FindNextFileW, GetCompressedFileSizeW, GetDriveTypeW,
+    GetFileInformationByHandleEx, OPEN_EXISTING, ReadDirectoryChangesW,
     ReadDirectoryNotifyExtendedInformation, WIN32_FIND_DATAW,
 };
 use windows::Win32::System::IO::{
@@ -596,6 +597,7 @@ impl Slot {
             Err(err) => {
                 // Logged where a reporter's log shows it: changes there go unseen from now on.
                 log::info!("stopped watching {}: {err}", self.root.display());
+                self.tell_if_deleted();
                 return false;
             }
         };
@@ -612,9 +614,30 @@ impl Slot {
         self.deliver(read);
         if let Err(err) = issued {
             log::info!("stopped watching {}: {err}", self.root.display());
+            self.tell_if_deleted();
             return false;
         }
         true
+    }
+
+    /// Watching stopped: if it is because the folder itself is being deleted (its delete waits
+    /// only for handles like this one), the owner is told to list it again, which finds it gone.
+    /// Otherwise it would keep showing the list of a folder that is no more, and never hear of it.
+    fn tell_if_deleted(&self) {
+        let mut info = FILE_STANDARD_INFO::default();
+        // SAFETY: `dir` is an open handle; `info` is a FILE_STANDARD_INFO of the size passed.
+        let read = unsafe {
+            GetFileInformationByHandleEx(
+                *self.dir.0,
+                FileStandardInfo,
+                (&raw mut info).cast(),
+                size_of::<FILE_STANDARD_INFO>() as u32,
+            )
+        };
+        if read.is_ok() && info.DeletePending {
+            log::info!("{} is being deleted", self.root.display());
+            self.deliver(Read::Rescan);
+        }
     }
 
     /// Extended records turned out unusable here after a read with them was taken (`confirmed`

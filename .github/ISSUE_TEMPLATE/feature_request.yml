@@ -1,44 +1,48 @@
-name: Feature request
-description: Suggest something Arke should do.
-labels: [enhancement]
+name: Feature request / 功能建议
+description: Suggest something Arke should do. / 建议 Arke 做某件事。
+labels: [enhancement, triage]
 body:
   - type: markdown
     attributes:
       value: |
-        **One request per issue.** Got several ideas? Open an issue for each, so each one can be discussed, planned and closed on its own.
+        **Already suggested?** Give it a 👍 and add your situation there instead of opening a new one; that's how I see how many people want it. **One request per issue.**
+        **已经有人提过？** 请按 👍，并在那里补充你的情况，不要再开新的，这样我才知道有多少人需要。**一个 issue 只写一个建议。**
 
-        **Interface or design idea?** Please read [About UI and design suggestions](https://github.com/Koimsurai/Arke/discussions/620) first.
+        **Interface or design idea?** Please read [About UI and design suggestions](https://github.com/Koimsurai/Arke/discussions/620) first. / **界面或设计建议？** 请先看 [界面和设计建议](https://github.com/Koimsurai/Arke/discussions/620)。
+
+        **Open/Save dialogs in other apps?** See [#1288](https://github.com/Koimsurai/Arke/discussions/1288). / **其他程序的「打开／保存」对话框？** 请看 [#1288](https://github.com/Koimsurai/Arke/discussions/1288)。
   - type: textarea
     id: problem
     attributes:
-      label: What are you trying to do?
-      description: The problem you run into, not only the fix you have in mind. For example, "I can't paste a path into a new tab" helps more than "put the address bar on the Home page".
+      label: What are you trying to do? / 你想做什么？
+      description: The problem you run into, not only the fix you have in mind. For example, "I can't paste a path into a new tab" helps more than "put the address bar on the Home page". / 写你遇到的问题，不只是你想到的做法。例如「我没办法把路径贴到新标签」比「在主页放地址栏」更有帮助。
     validations:
       required: true
   - type: textarea
     id: idea
     attributes:
-      label: How could Arke help?
+      label: How could Arke help? / Arke 可以怎么帮你？
   - type: textarea
     id: elsewhere
     attributes:
-      label: Seen it elsewhere?
-      description: Another file manager or app that does this well, and what you like about it.
+      label: Seen it elsewhere? / 在别的软件看过吗？
+      description: Another file manager or app that does this well, and what you like about it. / 哪个文件管理器或软件做得好，你喜欢它哪一点。
   - type: dropdown
     id: platform
     attributes:
-      label: Platform
-      description: Leave it empty if it's for both.
+      label: Platform / 系统
+      description: Leave it empty if it's for both. / 两边都要就留空。
       options:
         - Windows
         - Linux
   - type: checkboxes
     id: searched
     attributes:
-      label: Before you submit
+      label: Before you submit / 提交前
       options:
-        - label: I searched the existing issues and this one isn't there yet.
+        - label: I searched the existing issues and this one isn't there yet. / 我搜索过，还没有人提过。
           required: true
-        - label: I read [What Arke won't do](https://github.com/Koimsurai/Arke#what-arke-wont-do).
+        - label: This issue has only one request. I'll open another one for anything else. / 这里只写了一个建议，其他的我会另外开 issue。
           required: true
-        - label: If it was already suggested, I added my situation there instead of opening a new issue.
+        - label: I read [What Arke won't do](https://github.com/Koimsurai/Arke#what-arke-wont-do). / 我看过 [Arke 不做的事](https://github.com/Koimsurai/Arke#what-arke-wont-do)。
+          required: true

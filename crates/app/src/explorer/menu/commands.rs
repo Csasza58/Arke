@@ -55,7 +55,7 @@ impl Explorer {
         let Some(menu) = self.context_menu.open.take() else {
             return;
         };
-        window.focus(&self.list_focus, cx);
+        self.give_back_keys(&menu, window, cx);
         let targets = menu.targets;
         let pending_drop = self.pending_drop.take();
         match command {
@@ -116,7 +116,11 @@ impl Explorer {
                 self.preview.read(cx).copy_text();
             }
             C::SelectAllText => self.preview.update(cx, PreviewPane::select_all_text),
-            C::Paste => self.paste_files(&PasteFiles, window, cx),
+            // From a folder's menu: into that folder; from the background's: into this one.
+            C::Paste => match targets.first() {
+                Some((folder, true)) => self.paste_into(folder.clone(), cx),
+                _ => self.paste_files(&PasteFiles, window, cx),
+            },
             C::Rename => self.rename_file(&RenameFile, window, cx),
             C::Delete => self.delete_files(&DeleteFiles, window, cx),
             C::DeleteForever => self.delete_permanently(&DeletePermanently, window, cx),
@@ -143,12 +147,19 @@ impl Explorer {
             C::Redo => self.redo_file_op(&crate::explorer::RedoFileOp, window, cx),
             C::Refresh => self.refresh(&Refresh, window, cx),
             C::ViewDetails => self.view_details(&ViewDetails, window, cx),
+            C::ViewList => self.view_list(&crate::explorer::ViewList, window, cx),
             C::ViewIcons => self.show_icons(cx),
             C::ViewColumns => self.view_columns(&crate::explorer::ViewColumns, window, cx),
             C::ViewPhotos => self.view_photos(&crate::explorer::ViewPhotos, window, cx),
             C::SortBy(column) => self.pick_sort_column(column, cx),
             C::SortDirection(ascending) => self.pick_sort_direction(ascending, cx),
-            C::CopyPath => self.copy_paths(&targets),
+            C::FolderOrder(order) => self.pick_folder_order(order, cx),
+            C::GroupOff => self.pick_group_off(cx),
+            C::GroupBy(by) => self.pick_group_by(by, cx),
+            C::FoldersOwnGroup => self.toggle_folders_own_group(cx),
+            C::CollapseAllGroups => self.collapse_all_groups(cx),
+            C::ExpandAllGroups => self.expand_all_groups(cx),
+            C::CopyPath => self.copy_paths(&targets, cx),
             C::CopyRelativePath => self.copy_relative_paths(&targets),
             C::CopyAddress => self.copy_address(&targets),
             C::EditAddress => self.start_edit_path(window, cx),
@@ -270,22 +281,42 @@ impl Explorer {
                     });
                 }
             }
+            // The folder's own columns while it remembers its view (#1020); otherwise the
+            // app-wide ones, the same switches as Settings.
             C::ToggleColumn(col) => {
-                SettingsStore::global(cx).update(cx, |store, cx| {
-                    store.update(
-                        |st| {
-                            if let Some(on) = col.setting(st) {
-                                *on = !*on;
-                            }
-                        },
-                        cx,
-                    );
-                });
+                if let Some(columns) = self.own_columns_mut() {
+                    columns.set_shown(col, !columns.shown(col));
+                    self.remember_columns(cx);
+                    cx.notify();
+                } else {
+                    SettingsStore::global(cx).update(cx, |store, cx| {
+                        store.update(
+                            |st| {
+                                if let Some(on) = col.setting(st) {
+                                    *on = !*on;
+                                }
+                            },
+                            cx,
+                        );
+                    });
+                }
+            }
+            C::FitColumn(col) => {
+                self.autofit_column(col, window, cx);
+            }
+            C::FitColumns => {
+                self.fit_all_columns(window, cx);
             }
             C::ResetColumnOrder => {
-                SettingsStore::global(cx).update(cx, |store, cx| {
-                    store.update(|st| st.column_order.clear(), cx);
-                });
+                if let Some(columns) = self.own_columns_mut() {
+                    columns.set_order(crate::prefs::Col::MOVABLE);
+                    self.remember_columns(cx);
+                    cx.notify();
+                } else {
+                    SettingsStore::global(cx).update(cx, |store, cx| {
+                        store.update(|st| st.column_order.clear(), cx);
+                    });
+                }
             }
             C::ImportSettings => {
                 if let Some((path, false)) = targets.first().cloned() {
@@ -303,6 +334,7 @@ impl Explorer {
                 }
             }
             // Disabled rows like "Loading..."; never executed.
+            C::Side(ix) => Self::run_side_row(ix, cx),
             C::DropCancel | C::MoreOptions | C::PinPending(_) => {}
             C::Shell(id) => {
                 if let Some(session) = menu.shell_session {
@@ -313,6 +345,19 @@ impl Explorer {
                 self.invoke_shell_menu(session, id, others, menu.position, window);
             }
             C::TogglePin => {
+                // A single file: a favorite of its own, in the list (#348).
+                if let [(file, false)] = targets.as_slice() {
+                    let file = file.clone();
+                    let mut went = None;
+                    SettingsStore::global(cx).update(cx, |s, cx| {
+                        s.update(|st| went = st.toggle_pin_file(&file), cx);
+                    });
+                    if went.is_some() {
+                        crate::workspace::flash_pin(file);
+                    }
+                    cx.notify();
+                    return;
+                }
                 let path = match targets.first() {
                     Some((path, true)) => Some(path.clone()),
                     Some(_) => None,
@@ -326,6 +371,8 @@ impl Explorer {
                     });
                     if went == Some(crate::settings::PinPlace::List) {
                         self.notice.text = Some(t!("sidebar.pinned_to_list").into_owned());
+                        crate::workspace::flash_pin(path);
+                    } else if went == Some(crate::settings::PinPlace::AsList) {
                         crate::workspace::flash_pin(path);
                     }
                 }
@@ -349,15 +396,18 @@ impl Explorer {
         self.open_files(files, cx);
     }
 
-    pub(in crate::explorer) fn copy_paths(&self, targets: &[(PathBuf, bool)]) {
-        // Same as Explorer's "Copy as path": each path quoted, one per line.
+    /// "Copy path": one path per line, written as Settings › Context menu says (#408 #391): in
+    /// quotes, as Explorer's "Copy as path" does, unless it was changed.
+    pub(crate) fn copy_paths(&self, targets: &[(PathBuf, bool)], cx: &gpui::App) {
+        let style =
+            SettingsStore::try_global(cx).map_or_default(|s| s.read(cx).settings.copy_path_style);
         let text = if targets.is_empty() {
             self.current_path()
-                .map_or_default(|p| format!("\"{}\"", p.display()))
+                .map_or_default(|p| style.format(&p.display().to_string()))
         } else {
             targets
                 .iter()
-                .map(|(p, _)| format!("\"{}\"", p.display()))
+                .map(|(p, _)| style.format(&p.display().to_string()))
                 .collect::<Vec<_>>()
                 .join("\r\n")
         };
@@ -434,7 +484,7 @@ impl Explorer {
         cx: &mut Context<Self>,
     ) {
         let targets = self.menu_targets();
-        self.copy_paths(&targets);
+        self.copy_paths(&targets, cx);
         cx.notify();
     }
 

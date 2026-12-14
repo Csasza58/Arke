@@ -101,13 +101,17 @@ impl Render for Workspace {
             .size_full()
             .flex()
             .flex_col()
-            .bg(theme::frame())
+            // Under a translucent material the frame is drawn with a grain instead, which keeps
+            // the material's gradient from showing as bands (`grain.rs`, #1164).
+            .when(!theme::mica(), |d| d.bg(theme::frame()))
             .text_color(theme::text())
             .ui_font()
             .text_size(theme::fs_14())
             // First, so it hears every mouse event before the elements do.
             .child(self.held_buttons.watch())
             .child(self.touch_hold.watch())
+            // Under everything else.
+            .children(super::grain::frame_layer())
             .when(
                 self.dividers.panes || self.dividers.sidebar,
                 gpui::Styled::cursor_col_resize,
@@ -515,10 +519,14 @@ impl Workspace {
     /// Workspaces button and the tab layout button; or (`in_title`) just the tabs, for the title
     /// row that has the rest (`title_bar.rs`), where they shrink further before the "All tabs"
     /// list takes over from the scroll buttons.
+    #[expect(
+        clippy::too_many_lines,
+        reason = "the strip's parts left to right, as on screen"
+    )]
     pub(super) fn render_tab_strip(
         &self,
         in_title: bool,
-        _window: &Window,
+        window: &Window,
         cx: &mut Context<Self>,
     ) -> AnyElement {
         // The active tab's highlight travels to the new one when it changes (#605).
@@ -632,9 +640,31 @@ impl Workspace {
             )
             .when(edges.overflow && !in_title, |d| {
                 d.child(Self::strip_scroll_button(true, edges.forward, cx))
+                    // Every tab, to pick one without scrolling to it: as in the title bar.
+                    .child(Self::all_tabs_list(tabstrip::TitleFold::KEPT, cx))
             })
             // After the tabs, so it reads their layout of this frame.
             .when(in_title, |d| d.child(self.strip_watch(edges)))
+            // Maximized, the screen's top edge is the pointer's stop: the tabs reach it, where the
+            // title row's drag area would take the click and start moving the window (#1095).
+            .when(in_title && window.is_maximized(), |d| {
+                d.child(
+                    div()
+                        .id("tab-strip-edge")
+                        .debug_selector(|| "tab-strip-edge".to_owned())
+                        .absolute()
+                        .top_0()
+                        .left_0()
+                        .right_0()
+                        .h(tabstrip::top_edge_reach())
+                        .cursor_pointer()
+                        // Under the pointer the drag area behind it isn't asked: not a caption.
+                        .occlude()
+                        .on_click(cx.listener(|this, e: &ClickEvent, window, cx| {
+                            this.click_tab_column(e.position().x, window, cx);
+                        })),
+                )
+            })
             .when(!in_title, |d| d.children(self.strip_row_end(edges, cx)))
             .into_any_element()
     }

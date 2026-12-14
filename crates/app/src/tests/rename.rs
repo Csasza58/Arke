@@ -443,17 +443,17 @@ fn click_to_rename_skips_modifiers_drags_and_other_items(cx: &mut TestAppContext
     assert_eq!(selected(cx), ["report.docx"]);
 }
 
-/// #89: works on the name in the Icons and column views too; on a tile, only the name (not the
-/// icon above it) does.
+/// #89: works on the name in the Icons, column and List views too; on a tile, only the name (not
+/// the icon above it) does. The List view renames in place in its column (#364).
 #[gpui::test]
 fn click_to_rename_in_icons_and_column_views(cx: &mut TestAppContext) {
     use gpui::{Modifiers, point, px};
     let (view, cx) = click_rename_setup(cx, Arc::default());
-    for what in ["icons", "columns"] {
-        if what == "icons" {
-            cx.dispatch_action(crate::explorer::ViewIcons);
-        } else {
-            cx.dispatch_action(crate::explorer::ViewColumns);
+    for what in ["icons", "columns", "list"] {
+        match what {
+            "icons" => cx.dispatch_action(crate::explorer::ViewIcons),
+            "columns" => cx.dispatch_action(crate::explorer::ViewColumns),
+            _ => cx.dispatch_action(crate::explorer::ViewList),
         }
         cx.run_until_parked();
         let a = name_at(cx, "name:a.txt");
@@ -696,6 +696,39 @@ fn rename_box_holds_the_whole_name_when_extensions_are_shown(cx: &mut TestAppCon
         assert_eq!(renaming.input.read(cx).text(), "report.docx");
         assert_eq!(renaming.hidden_ext, "");
     });
+}
+
+/// #889: a shortcut is shown by its name alone even with extensions shown, as in File Explorer,
+/// and its rename box holds that name; the extension is put back on commit.
+#[gpui::test]
+#[cfg_attr(not(windows), ignore = "written with Windows paths")]
+fn a_shortcut_hides_its_extension_even_when_extensions_are_shown(cx: &mut TestAppContext) {
+    let shell = Arc::new(FakeShell::default());
+    let (view, cx) = extension_setup(cx, &shell, true, vec![file("Steam.lnk", 1)]);
+    view.update(cx, |v, _| {
+        let entry = v
+            .view()
+            .and_then(|e| e.first().cloned())
+            .expect("the shortcut");
+        assert_eq!(v.shown_name_of(&entry).as_ref(), "Steam");
+    });
+    cx.simulate_keystrokes("home f2");
+    view.update(cx, |v, cx| {
+        let renaming = v.renaming.as_ref().expect("renaming");
+        assert_eq!(renaming.input.read(cx).text(), "Steam");
+        assert_eq!(renaming.hidden_ext, ".lnk");
+    });
+    cx.simulate_keystrokes("ctrl-a");
+    cx.simulate_input("Games");
+    cx.simulate_keystrokes("enter");
+    wait_shell_in(cx, "the rename ran", || !shell.ops().is_empty());
+    assert_eq!(
+        shell.ops(),
+        [FileOp::Rename {
+            path: PathBuf::from(r"C:\x\Steam.lnk"),
+            new_name: "Games.lnk".into(),
+        }]
+    );
 }
 
 /// Folders and files without an extension have nothing to hide.

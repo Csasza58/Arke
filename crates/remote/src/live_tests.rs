@@ -272,3 +272,54 @@ fn browses_and_changes_a_webdav_server_over_winhttp() {
     hub.delete(&url.join("Sub"), &NoProgress).unwrap();
     assert!(!root.join("Sub").exists());
 }
+
+/// A WebDAV server that hands its downloads to another server (#381, #1404), through the real
+/// WinHTTP transport: the download stops at the other server until it is allowed for the
+/// location, then comes from there, and the sign-in never goes along.
+#[cfg(windows)]
+#[test]
+fn a_download_sent_to_another_server_waits_to_be_allowed_over_winhttp() {
+    use crate::testing_dav::{DavOptions, serve_dav_with};
+    let (root, _root) = temp_dir("dav-front");
+    let (blobs, _blobs) = temp_dir("dav-blobs");
+    let (cache, _cache) = temp_dir("dav-hop-cache");
+    std::fs::write(root.join("a.txt"), b"front copy!!").unwrap();
+    std::fs::write(blobs.join("a.txt"), b"from the cdn").unwrap();
+    let cdn = DavOptions {
+        open: true,
+        ..DavOptions::default()
+    };
+    let cdn_saw_auth = Arc::clone(&cdn.saw_auth);
+    let cdn_port = serve_dav_with(blobs, cdn);
+    // "localhost" is another server than "127.0.0.1", as a cloud drive's download host is.
+    let other = format!("http://localhost:{cdn_port}");
+    let front_port = serve_dav_with(
+        root,
+        DavOptions {
+            redirect_gets: Some(other.clone()),
+            ..DavOptions::default()
+        },
+    );
+    let hub = Remotes::new(RemotesConfig {
+        known_hosts: None,
+        cache_dir: cache,
+        secrets: Arc::new(crate::creds::NoSecrets),
+        transport: Arc::new(crate::http::WinHttp::new().unwrap()),
+        portable: Arc::new(crate::mtp::NoDevices),
+    });
+    let url =
+        RemoteUrl::from_path(Path::new(&format!("http://{USER}@127.0.0.1:{front_port}/"))).unwrap();
+    hub.sign_in(&url, Some(PASSWORD.into()), false).unwrap();
+    let file = url.join("a.txt");
+    match hub.fetch(&file, u64::MAX) {
+        Err(RemoteError::Elsewhere(server)) => assert_eq!(server, other),
+        other => panic!("expected the other server to be asked about, got {other:?}"),
+    }
+    hub.set_redirect_allowed(&file, &other, true);
+    let local = hub.fetch(&file, u64::MAX).unwrap();
+    assert_eq!(std::fs::read(local).unwrap(), b"from the cdn");
+    assert!(
+        !cdn_saw_auth.load(std::sync::atomic::Ordering::SeqCst),
+        "the sign-in went to the other server"
+    );
+}

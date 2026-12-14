@@ -23,9 +23,11 @@
 //!   answered from the index in one pass instead of a walk (`IndexService::child_dir_sizes`);
 //!   folders the index skips are still walked, so totals are the same. Others are walked.
 //! - Can be turned off with the "Calculate folder sizes" setting.
-//! - One folder's total outside the list (the preview pane's folder, the status row's, which
-//!   ask for it themselves) goes through [`TotalWalk`], whatever the setting says: the same
-//!   cache and walk slots, one walk for the one folder, stopped when it is no longer wanted.
+//! - One folder's total outside the list (the preview pane's folder, the status row's) goes
+//!   through [`TotalWalk`]: the same cache and walk slots, one walk for the one folder, stopped
+//!   when it is no longer wanted. The status row's is asked for by a click; with the setting off
+//!   so is the preview pane's, and so are selected folders' sizes the selection's total leaves
+//!   out (#991, `asked_sizes.rs`).
 //! - Sorting by size uses these values for folders (`Explorer::ensure_sorted`); any change bumps
 //!   `rev` so the list re-sorts.
 
@@ -145,8 +147,8 @@ impl SharedSizes {
         Some(WalkSlot(self))
     }
 
-    /// The total size of the folder `path`, for a place that shows one folder's size whatever the
-    /// "Calculate folder sizes" setting says (the preview pane, the status row). A recent size in
+    /// The total size of the folder `path`, for a place that shows one folder's size (the preview
+    /// pane, the status row). A recent size in
     /// the cache is used as it is; otherwise the folder is walked (waiting for one of the
     /// [`WALKS_AT_ONCE`] slots, like the list's) and the totals found on the way are kept for the
     /// list. `None` if cancelled or the folder can't be read. Background thread.
@@ -164,6 +166,13 @@ impl SharedSizes {
         self.put(path.to_path_buf(), size.bytes, modified);
         Some(size.bytes)
     }
+
+    /// The total of the folder `path` if the cache has a recent one; nothing is walked.
+    /// Background thread (the folder's time is read).
+    fn cached_total(&self, fs: &dyn Fs, path: &Path) -> Option<u64> {
+        let modified = fs.stat(path).ok().and_then(|e| e.modified);
+        self.reusable(path, modified)
+    }
 }
 
 #[derive(Default)]
@@ -175,6 +184,14 @@ fn shared(cx: &mut App) -> Arc<SharedSizes> {
     Arc::clone(&cx.default_global::<SizeCache>().0)
 }
 
+/// F5 on folders whose sizes were asked for: the next ask walks them again.
+pub(super) fn outdate(folders: impl Iterator<Item = PathBuf>, cx: &mut App) {
+    let shared = shared(cx);
+    for folder in folders {
+        shared.outdate_with_ancestors(&folder);
+    }
+}
+
 /// What a place that shows one folder's total size knows of it.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) enum Total {
@@ -184,6 +201,9 @@ pub(crate) enum Total {
     Known(u64),
     /// The folder couldn't be read, or the place isn't one that is walked (a server).
     Unknown,
+    /// Not worked out, and not known from before: with "Calculate folder sizes" off, a click
+    /// asks for it (#991).
+    Ask,
 }
 
 impl Total {
@@ -227,6 +247,68 @@ impl TotalWalk {
             crate::platform::sys::lower_io_priority();
             let bytes = shared.total_of(&*fs, &path, &cancel);
             done(bytes);
+        });
+        walk
+    }
+
+    /// What the cache already knows of `path`'s total (a recent walk of the list's, or an earlier
+    /// ask), on a background thread: `done` gets [`Total::Known`], or [`Total::Ask`] when it knows
+    /// nothing ([`Total::Unknown`] for a folder on a server). Nothing is walked.
+    pub(super) fn cached(
+        path: PathBuf,
+        fs: Arc<dyn Fs>,
+        cx: &mut App,
+        done: impl FnOnce(Total) + Send + 'static,
+    ) -> Self {
+        let walk = Self {
+            cancel: Arc::new(AtomicBool::new(false)),
+        };
+        if arke_core::remote::is_remote(&path) {
+            done(Total::Unknown);
+            return walk;
+        }
+        let shared = shared(cx);
+        spawn_thread("folder-total", move || {
+            done(
+                shared
+                    .cached_total(&*fs, &path)
+                    .map_or(Total::Ask, Total::Known),
+            );
+        });
+        walk
+    }
+
+    /// Works out the totals of `paths` one after the other on a low-priority thread (the
+    /// selected folders the status row was asked about, #991); `each` is called from it with each
+    /// result (`None`: unreadable, or on a server). Stops at the next folder once dropped.
+    pub(super) fn start_each(
+        paths: Vec<PathBuf>,
+        fs: Arc<dyn Fs>,
+        cx: &mut App,
+        each: impl Fn(PathBuf, Option<u64>) + Send + 'static,
+    ) -> Self {
+        let cancel = Arc::new(AtomicBool::new(false));
+        let walk = Self {
+            cancel: Arc::clone(&cancel),
+        };
+        let shared = shared(cx);
+        spawn_thread("folder-totals", move || {
+            #[cfg(not(test))]
+            crate::platform::sys::lower_io_priority();
+            for path in paths {
+                if cancel.load(Ordering::Relaxed) {
+                    return;
+                }
+                let bytes = if arke_core::remote::is_remote(&path) {
+                    None
+                } else {
+                    shared.total_of(&*fs, &path, &cancel)
+                };
+                if cancel.load(Ordering::Relaxed) {
+                    return;
+                }
+                each(path, bytes);
+            }
         });
         walk
     }
@@ -406,7 +488,8 @@ pub(crate) enum FolderSize {
     Computing,
 }
 
-fn enabled(cx: &App) -> bool {
+/// The "Calculate folder sizes" setting.
+pub(super) fn enabled(cx: &App) -> bool {
     cx.try_global::<crate::settings::GlobalSettings>()
         .is_some_and(|g| g.0.read(cx).settings.folder_sizes)
 }
@@ -844,7 +927,8 @@ impl Explorer {
     /// What the Size column shows for subfolder `name`.
     pub(crate) fn folder_size(&self, name: &str) -> FolderSize {
         if self.folder_sizes.dir.is_none() {
-            return FolderSize::Unknown;
+            // Not worked out by the list here: one the status row was asked for, if any.
+            return self.asked_size(name);
         }
         let pending = self.folder_sizes.pending.contains(name)
             || self.folder_sizes.waiting.contains_key(name);

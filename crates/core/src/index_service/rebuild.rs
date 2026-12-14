@@ -8,7 +8,9 @@ use std::sync::atomic::Ordering;
 use std::time::{Duration, Instant, SystemTime};
 
 use super::cache::walked_path;
-use super::{FULL_WALK_EVERY, PROGRESS_TICK, ROOT_RETRY, Rebuild, Shared, spawn};
+use super::{
+    FULL_WALK_EVERY, OVER_BUDGET_RETRY, PROGRESS_TICK, ROOT_RETRY, Rebuild, Shared, spawn,
+};
 use crate::index::{BuildRules, Index};
 use crate::journal::Cursor;
 
@@ -131,6 +133,13 @@ impl Shared {
             .expected
             .1
             .store(expected.1, Ordering::Relaxed);
+        // What it may hold at most, from free memory now and the size of the index it replaces
+        // (#1242).
+        let replaced = self.index.read().as_ref().map_or(0, |old| old.size_bytes());
+        self.progress
+            .memory_budget
+            .store(crate::index::build_budget(replaced), Ordering::Relaxed);
+        self.progress.over_budget.store(false, Ordering::Relaxed);
         (self.on_change)();
         // Periodic progress while building (ends when done or stopped).
         let weak = Arc::downgrade(self);
@@ -223,9 +232,10 @@ impl Shared {
                 &move || init(),
                 &rules,
             ),
-            None => Index::build_listed(
+            None => Index::build_on_drives(
                 self.fs.as_ref(),
                 &self.opts.roots,
+                &self.opts.drives,
                 self.opts.threads,
                 &self.stopped,
                 &self.progress,
@@ -238,6 +248,20 @@ impl Shared {
         drop(base);
         self.progress.want_partial.store(false, Ordering::Relaxed);
         if self.stopped.load(Ordering::Relaxed) {
+            return;
+        }
+        if self.progress.over_budget.swap(false, Ordering::Relaxed) {
+            // Incomplete: the index it was to replace keeps serving (#1242).
+            drop(index);
+            log::warn!(
+                "global search: rebuilding {} needs more memory than there is to spare, keeping \
+                 the current index and trying again in {} min ({reason})",
+                crate::index::roots_label(&self.opts.roots),
+                OVER_BUDGET_RETRY.as_secs() / 60
+            );
+            self.schedule(reason, Instant::now() + OVER_BUDGET_RETRY);
+            self.building.store(false, Ordering::Release);
+            (self.on_change)();
             return;
         }
         if Index::roots_failed(&self.progress) {

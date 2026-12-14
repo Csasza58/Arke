@@ -33,6 +33,7 @@ mod drag_watch;
 mod edit_layout;
 mod events;
 mod follow_rename;
+mod grain;
 mod home_page;
 mod look;
 pub(crate) mod menuprefs;
@@ -335,6 +336,9 @@ enum Startup {
 pub(crate) struct Dividers {
     /// Dragging the sidebar edge: the live width is kept in the theme and saved on release.
     pub(crate) sidebar: bool,
+    /// The sidebar's dragged width (at 100%, 0 for the default) when the drag of its edge began:
+    /// a drag that collapses it keeps that width for when it expands again (#772).
+    sidebar_from: f32,
     /// Dragging the divider between the panes.
     panes: bool,
 }
@@ -392,6 +396,8 @@ pub(crate) struct Workspace {
     /// The window's small menu while open: a place's or heading's in the sidebar, a tab's, or the
     /// back or forward history. Drawn in a window of its own, which finds it here (`popup.rs`).
     menu: Option<sidebar::SidebarMenu>,
+    /// The submenu open beside one of its rows.
+    sub_menu: Option<sidebar::SubMenu>,
     /// Where the keyboard was when that menu took it, given back once it closes (#795), and the
     /// menu's own focus, which the keyboard may still be on then.
     menu_return: Option<(gpui::FocusHandle, gpui::FocusHandle)>,
@@ -421,6 +427,8 @@ pub(crate) struct Workspace {
     pages: pages::Pages,
     /// What this window does once settings load.
     startup: Startup,
+    /// Opened at the default place, before the settings were read: they say where it goes.
+    opened_before_settings: bool,
     /// Opened on a folder asked for (on the command line, by another program): a first run's
     /// welcome page opens in a tab beside it instead of over it.
     opened_on_folder: bool,
@@ -557,7 +565,7 @@ impl Workspace {
                     cx.stop_propagation();
                     return;
                 }
-                if own_key && this.menu_has_keys(window) {
+                if own_key && this.menu_has_keys(window, cx) {
                     return;
                 }
                 if this.menu.take().is_some() {
@@ -645,6 +653,7 @@ impl Workspace {
             active: 0,
             sidebar,
             menu: None,
+            sub_menu: None,
             menu_return: None,
             split_cue: (None, crate::motion::Cue::default()),
             dropdown_window: Rc::default(),
@@ -659,6 +668,7 @@ impl Workspace {
             } else {
                 Startup::Done
             },
+            opened_before_settings: bench.is_none() && !store.read(cx).loaded,
             opened_on_folder: false,
             dividers: Dividers::default(),
             title_layout: crate::explorer::TitleLayout::default(),

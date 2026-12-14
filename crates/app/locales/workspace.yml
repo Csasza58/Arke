@@ -17,6 +17,7 @@ sidebar.this_pc:
   ru: "Этот компьютер"
   fr: "Ce PC"
   ko: "내 PC"
+  th: "พีซีเครื่องนี้"
   hu: Ez a gép
 sidebar.collapse:
   en: Collapse sidebar
@@ -29,31 +30,34 @@ sidebar.collapse:
   ru: "Свернуть боковую панель"
   fr: "Réduire la barre latérale"
   ko: "사이드바 접기"
+  th: "ยุบแถบด้านข้าง"
   hu: Oldalsáv összecsukása
 sidebar.peek_on:
-  en: Open the sidebar when the pointer rests on it
-  zh-TW: 滑鼠停在側邊欄上時展開
-  zh-CN: 鼠标停在侧边栏上时展开
-  de: Seitenleiste öffnen, wenn der Zeiger darauf verweilt
-  es: Abrir la barra lateral al situar el puntero sobre ella
-  pt-BR: Abrir a barra lateral ao pausar o ponteiro sobre ela
-  ja: ポインターを置くとサイドバーを開く
-  ru: "Открывать боковую панель при наведении указателя"
-  fr: "Ouvrir la barre latérale quand le pointeur reste dessus"
-  ko: "포인터를 올리면 사이드바 열기"
-  hu: Oldalsáv megnyitása, ha a mutató rajta pihen
+  en: Open the sidebar when the pointer rests at the window's left edge
+  zh-TW: 滑鼠停在視窗左緣時展開側邊欄
+  zh-CN: 鼠标停在窗口左边缘时展开侧边栏
+  de: Seitenleiste öffnen, wenn der Zeiger am linken Fensterrand verweilt
+  es: Abrir la barra lateral al dejar el puntero en el borde izquierdo de la ventana
+  pt-BR: Abrir a barra lateral ao pausar o ponteiro na borda esquerda da janela
+  ja: ポインターをウィンドウの左端に置くとサイドバーを開く
+  ru: "Открывать боковую панель, когда указатель у левого края окна"
+  fr: "Ouvrir la barre latérale quand le pointeur reste au bord gauche de la fenêtre"
+  ko: "포인터를 창 왼쪽 가장자리에 두면 사이드바 열기"
+  th: "เปิดแถบด้านข้างเมื่อวางตัวชี้ไว้ที่ขอบซ้ายของหน้าต่าง"
+  hu: Az oldalsáv megnyitása, ha a mutató az ablak bal szélén pihen
 sidebar.peek_off:
-  en: Don't open the sidebar when the pointer rests on it
-  zh-TW: 滑鼠停在側邊欄上時不要展開
-  zh-CN: 鼠标停在侧边栏上时不要展开
-  de: Seitenleiste nicht öffnen, wenn der Zeiger darauf verweilt
-  es: No abrir la barra lateral al situar el puntero sobre ella
-  pt-BR: Não abrir a barra lateral ao pausar o ponteiro sobre ela
-  ja: ポインターを置いてもサイドバーを開かない
-  ru: "Не открывать боковую панель при наведении указателя"
-  fr: "Ne pas ouvrir la barre latérale quand le pointeur reste dessus"
-  ko: "포인터를 올려도 사이드바 열지 않기"
-  hu: Ne nyissa meg az oldalsávot, ha a mutató rajta pihen
+  en: Don't open the sidebar when the pointer rests at the window's left edge
+  zh-TW: 滑鼠停在視窗左緣時不要展開側邊欄
+  zh-CN: 鼠标停在窗口左边缘时不要展开侧边栏
+  de: Seitenleiste nicht öffnen, wenn der Zeiger am linken Fensterrand verweilt
+  es: No abrir la barra lateral al dejar el puntero en el borde izquierdo de la ventana
+  pt-BR: Não abrir a barra lateral ao pausar o ponteiro na borda esquerda da janela
+  ja: ポインターをウィンドウの左端に置いてもサイドバーを開かない
+  ru: "Не открывать боковую панель, когда указатель у левого края окна"
+  fr: "Ne pas ouvrir la barre latérale quand le pointeur reste au bord gauche de la fenêtre"
+  ko: "포인터를 창 왼쪽 가장자리에 두어도 사이드바 열지 않기"
+  th: "ไม่เปิดแถบด้านข้างเมื่อวางตัวชี้ไว้ที่ขอบซ้ายของหน้าต่าง"
+  hu: Ne nyissa meg az oldalsávot, ha a mutató az ablak bal szélén pihen
 sidebar.expand:
   en: Expand sidebar
   zh-TW: 展開側邊欄
@@ -65,6 +69,7 @@ sidebar.expand:
   ru: "Развернуть боковую панель"
   fr: "Développer la barre latérale"
   ko: "사이드바 펼치기"
+  th: "ขยายแถบด้านข้าง"
   hu: Oldalsáv kibontása
 sidebar.tabs:
   en: Tabs
@@ -77,6 +82,7 @@ sidebar.tabs:
   ru: "Вкладки"
   fr: "Onglets"
   ko: "탭"
+  th: "แท็บ"
   hu: Lapok
 sidebar.new_tab:
   en: New tab
@@ -89,6 +95,7 @@ sidebar.new_tab:
   ru: "Новая вкладка"
   fr: "Nouvel onglet"
   ko: "새 탭"
+  th: "แท็บใหม่"
   hu: Új lap
 sidebar.tile_tooltip:
   en: "%{path} (middle-click opens a new tab)"
@@ -101,6 +108,7 @@ sidebar.tile_tooltip:
   ru: "%{path} (щелчок средней кнопкой открывает новую вкладку)"
   fr: "%{path} (un clic central ouvre un nouvel onglet)"
   ko: "%{path} (가운데 클릭하면 새 탭에서 열기)"
+  th: "%{path} (คลิกกลางเพื่อเปิดในแท็บใหม่)"
   hu: "%{path} (középső kattintás új lapon nyitja meg)"
 sidebar.search_network:
   en: "Include in PC search"
@@ -113,6 +121,7 @@ sidebar.search_network:
   ru: "Включить в поиск по компьютеру"
   fr: "Inclure dans la recherche du PC"
   ko: "내 PC 검색에 포함"
+  th: "รวมในการค้นหาพีซี"
   hu: Belefoglalás a gépen való keresésbe
 sidebar.unsearch_network:
   en: "Exclude from PC search"
@@ -125,6 +134,7 @@ sidebar.unsearch_network:
   ru: "Исключить из поиска по компьютеру"
   fr: "Exclure de la recherche du PC"
   ko: "내 PC 검색에서 제외"
+  th: "ไม่รวมในการค้นหาพีซี"
   hu: Kihagyás a gépen való keresésből
 sidebar.add_location:
   en: Add network location…
@@ -137,6 +147,7 @@ sidebar.add_location:
   ru: "Добавить сетевое расположение…"
   fr: "Ajouter un emplacement réseau…"
   ko: "네트워크 위치 추가…"
+  th: "เพิ่มตำแหน่งเครือข่าย…"
   hu: Hálózati hely hozzáadása…
 # ─── Ctrl+T
 palette.placeholder:
@@ -150,6 +161,7 @@ palette.placeholder:
   ru: "Введите папку или путь, либо > для команд"
   fr: "Saisissez un dossier ou un chemin, ou > pour les commandes"
   ko: "폴더 또는 경로를 입력하세요. 명령은 >를 입력하세요"
+  th: "พิมพ์โฟลเดอร์หรือพาธ หรือ > เพื่อใช้คำสั่ง"
   hu: Mappa vagy elérési út, vagy > a parancsokhoz
 palette.current:
   en: New tab here
@@ -162,6 +174,7 @@ palette.current:
   ru: "Новая вкладка здесь"
   fr: "Nouvel onglet ici"
   ko: "여기서 새 탭 열기"
+  th: "แท็บใหม่ที่นี่"
   hu: Új lap itt
 palette.typed:
   en: Go to this path
@@ -174,6 +187,7 @@ palette.typed:
   ru: "Перейти по этому пути"
   fr: "Aller à ce chemin"
   ko: "이 경로로 이동"
+  th: "ไปที่พาธนี้"
   hu: Ugrás erre az elérési útra
 palette.tab:
   en: Switch to tab
@@ -186,6 +200,7 @@ palette.tab:
   ru: "Перейти на вкладку"
   fr: "Basculer vers l'onglet"
   ko: "탭으로 전환"
+  th: "สลับไปที่แท็บ"
   hu: Váltás a lapra
 palette.recent:
   en: Recent
@@ -198,6 +213,7 @@ palette.recent:
   ru: "Недавние"
   fr: "Récents"
   ko: "최근 항목"
+  th: "ล่าสุด"
   hu: Legutóbbi
 palette.place:
   en: Place
@@ -210,6 +226,7 @@ palette.place:
   ru: "Расположение"
   fr: "Emplacement"
   ko: "위치"
+  th: "ตำแหน่ง"
   hu: Hely
 palette.no_match:
   en: "No matching places; type a full path to go there"
@@ -222,6 +239,7 @@ palette.no_match:
   ru: "Подходящих расположений нет; введите полный путь, чтобы перейти по нему"
   fr: "Aucun emplacement correspondant ; saisissez un chemin complet pour y aller"
   ko: "일치하는 위치가 없습니다. 전체 경로를 입력하면 이동할 수 있습니다"
+  th: "ไม่พบตำแหน่งที่ตรงกัน พิมพ์พาธแบบเต็มเพื่อไปที่นั่น"
   hu: Nincs egyező hely; a teljes elérési út beírásával oda ugorhat
 palette.hint_open:
   en: Open in new tab
@@ -234,6 +252,7 @@ palette.hint_open:
   ru: "Открыть в новой вкладке"
   fr: "Ouvrir dans un nouvel onglet"
   ko: "새 탭에서 열기"
+  th: "เปิดในแท็บใหม่"
   hu: Megnyitás új lapon
 palette.hint_split:
   en: "Open side by side"
@@ -246,6 +265,7 @@ palette.hint_split:
   ru: "Открыть рядом"
   fr: "Ouvrir côte à côte"
   ko: "나란히 열기"
+  th: "เปิดเคียงข้างกัน"
   hu: Megnyitás egymás mellett
 palette.find_files_hint:
   en: "Find files: search box at the top right (Ctrl+F)"
@@ -258,6 +278,7 @@ palette.find_files_hint:
   ru: "Поиск файлов: поле поиска вверху справа (Ctrl+F)"
   fr: "Rechercher des fichiers : zone de recherche en haut à droite (Ctrl+F)"
   ko: "파일 찾기: 오른쪽 위의 검색 상자 (Ctrl+F)"
+  th: "ค้นหาไฟล์: ช่องค้นหาที่มุมขวาบน (Ctrl+F)"
   hu: "Fájlok keresése: a keresőmező jobb felül (Ctrl+F)"
 palette.hint_close:
   en: Close
@@ -270,6 +291,7 @@ palette.hint_close:
   ru: "Закрыть"
   fr: "Fermer"
   ko: "닫기"
+  th: "ปิด"
   hu: Bezárás
 # ─── Sidebar：釘選、最愛、右鍵選單
 sidebar.favorites:
@@ -283,6 +305,7 @@ sidebar.favorites:
   ru: "Избранное"
   fr: "Favoris"
   ko: "즐겨찾기"
+  th: "รายการโปรด"
   hu: Kedvencek
 sidebar.hide_section:
   en: Hide
@@ -295,7 +318,23 @@ sidebar.hide_section:
   ru: "Скрыть"
   fr: "Masquer"
   ko: "숨기기"
+  th: "ซ่อน"
   hu: Elrejtés
+# A drive or a folder of This PC taken off the sidebar on its own (#670); "Show hidden items"
+# brings it back. Home and the path bar still list it.
+sidebar.hide_place:
+  en: Hide from sidebar
+  zh-TW: 從側邊欄隱藏
+  zh-CN: 从侧边栏隐藏
+  de: In der Seitenleiste ausblenden
+  es: Ocultar de la barra lateral
+  pt-BR: Ocultar da barra lateral
+  ja: サイドバーから非表示
+  ru: "Скрыть с боковой панели"
+  fr: "Masquer de la barre latérale"
+  ko: "사이드바에서 숨기기"
+  th: "ซ่อนจากแถบด้านข้าง"
+  hu: Elrejtés az oldalsávról
 sidebar.pinned_hint:
   en: "Right-click a folder › Add to favorites"
   zh-TW: 在資料夾上按右鍵 →「加入最愛」
@@ -307,6 +346,7 @@ sidebar.pinned_hint:
   ru: "Щелкните папку правой кнопкой › Добавить в избранное"
   fr: "Clic droit sur un dossier › Ajouter aux favoris"
   ko: "폴더를 마우스 오른쪽 단추로 클릭 › 즐겨찾기에 추가"
+  th: "คลิกขวาที่โฟลเดอร์ › เพิ่มในรายการโปรด"
   hu: Jobb gomb egy mappán › Hozzáadás a kedvencekhez
 sidebar.open_in_new_tab:
   en: Open in new tab
@@ -319,6 +359,7 @@ sidebar.open_in_new_tab:
   ru: "Открыть в новой вкладке"
   fr: "Ouvrir dans un nouvel onglet"
   ko: "새 탭에서 열기"
+  th: "เปิดในแท็บใหม่"
   hu: Megnyitás új lapon
 sidebar.move_to_list:
   en: Move to the list below
@@ -331,6 +372,7 @@ sidebar.move_to_list:
   ru: "Переместить в список ниже"
   fr: "Déplacer vers la liste ci-dessous"
   ko: "아래 목록으로 이동"
+  th: "ย้ายไปที่รายการด้านล่าง"
   hu: Áthelyezés az alábbi listába
 sidebar.move_to_tiles:
   en: Move to the tiles
@@ -343,7 +385,21 @@ sidebar.move_to_tiles:
   ru: "Переместить в плитки"
   fr: "Déplacer vers les vignettes"
   ko: "타일로 이동"
+  th: "ย้ายไปที่ไทล์"
   hu: Áthelyezés a csempékre
+sidebar.show_all_as_list:
+  en: Show all as list
+  zh-TW: 全部用清單顯示
+  zh-CN: 全部以列表显示
+  de: Alle als Liste anzeigen
+  es: Mostrar todo como lista
+  pt-BR: Mostrar tudo como lista
+  ja: すべて一覧で表示
+  ru: "Показывать всё списком"
+  fr: "Tout afficher en liste"
+  ko: "모두 목록으로 표시"
+  th: "แสดงทั้งหมดเป็นรายการ"
+  hu: Az összes megjelenítése listaként
 sidebar.pinned_to_list:
   en: "Tiles are full; added to the list below"
   zh-TW: "方塊已滿，已加入下方清單"
@@ -355,6 +411,7 @@ sidebar.pinned_to_list:
   ru: "Плитки заполнены; добавлено в список ниже"
   fr: "Les vignettes sont pleines ; ajouté à la liste ci-dessous"
   ko: "타일이 가득 차서 아래 목록에 추가했습니다"
+  th: "ไทล์เต็มแล้ว เพิ่มในรายการด้านล่างแทน"
   hu: A csempék megteltek; hozzáadva az alábbi listához
 sidebar.favorite_removed:
   en: "Removed from favorites"
@@ -367,6 +424,7 @@ sidebar.favorite_removed:
   ru: "Удалено из избранного"
   fr: "Retiré des favoris"
   ko: "즐겨찾기에서 제거했습니다"
+  th: "ลบออกจากรายการโปรดแล้ว"
   hu: Eltávolítva a kedvencek közül
 sidebar.recycle_on_home:
   en: "The Recycle Bin is on the Home page now, next to the drives."
@@ -379,6 +437,7 @@ sidebar.recycle_on_home:
   ru: "Корзина теперь на главной странице, рядом с дисками."
   fr: "La Corbeille est maintenant sur la page Accueil, à côté des lecteurs."
   ko: "휴지통은 이제 홈 페이지의 드라이브 옆에 있습니다."
+  th: "ถังรีไซเคิลอยู่ในหน้าแรกแล้ว ถัดจากไดรฟ์"
   hu: A Lomtár most a Kezdőlapon van, a meghajtók mellett.
 sidebar.duplicate_tab:
   en: Duplicate tab
@@ -391,6 +450,7 @@ sidebar.duplicate_tab:
   ru: "Дублировать вкладку"
   fr: "Dupliquer l'onglet"
   ko: "탭 복제"
+  th: "ทำซ้ำแท็บ"
   hu: Lap duplikálása
 sidebar.close_other_tabs:
   en: Close other tabs
@@ -403,6 +463,7 @@ sidebar.close_other_tabs:
   ru: "Закрыть другие вкладки"
   fr: "Fermer les autres onglets"
   ko: "다른 탭 닫기"
+  th: "ปิดแท็บอื่น"
   hu: A többi lap bezárása
 sidebar.close_tabs_right:
   en: Close tabs to the right
@@ -415,6 +476,7 @@ sidebar.close_tabs_right:
   ru: "Закрыть вкладки справа"
   fr: "Fermer les onglets à droite"
   ko: "오른쪽 탭 닫기"
+  th: "ปิดแท็บทางขวา"
   hu: Jobbra lévő lapok bezárása
 sidebar.close_tabs_below:
   en: Close tabs below
@@ -427,6 +489,7 @@ sidebar.close_tabs_below:
   ru: "Закрыть вкладки ниже"
   fr: "Fermer les onglets en dessous"
   ko: "아래쪽 탭 닫기"
+  th: "ปิดแท็บด้านล่าง"
   hu: Lent lévő lapok bezárása
 sidebar.close_duplicate_tabs:
   en: Close duplicate tabs
@@ -439,6 +502,7 @@ sidebar.close_duplicate_tabs:
   ru: "Закрыть повторяющиеся вкладки"
   fr: "Fermer les onglets en double"
   ko: "중복된 탭 닫기"
+  th: "ปิดแท็บที่ซ้ำกัน"
   hu: Ismétlődő lapok bezárása
 sidebar.reopen_closed_tab:
   en: Reopen closed tab
@@ -451,6 +515,7 @@ sidebar.reopen_closed_tab:
   ru: "Открыть закрытую вкладку"
   fr: "Rouvrir l'onglet fermé"
   ko: "닫은 탭 다시 열기"
+  th: "เปิดแท็บที่ปิดไปอีกครั้ง"
   hu: Bezárt lap újranyitása
 sidebar.drop_to_list:
   en: "Drop here to add to the list"
@@ -463,6 +528,7 @@ sidebar.drop_to_list:
   ru: "Отпустите здесь, чтобы добавить в список"
   fr: "Déposer ici pour ajouter à la liste"
   ko: "여기에 놓으면 목록에 추가됩니다"
+  th: "วางที่นี่เพื่อเพิ่มในรายการ"
   hu: Ide ejtve bekerül a listába
 sidebar.eject:
   en: Eject
@@ -475,6 +541,7 @@ sidebar.eject:
   ru: "Извлечь"
   fr: "Éjecter"
   ko: "꺼내기"
+  th: "ถอดออก"
   hu: Kiadás
 home.title:
   en: Home
@@ -487,6 +554,7 @@ home.title:
   ru: "Главная"
   fr: "Accueil"
   ko: "홈"
+  th: "หน้าแรก"
   hu: Kezdőlap
 home.move_to_sidebar_list:
   en: Move to the list in the sidebar
@@ -499,6 +567,7 @@ home.move_to_sidebar_list:
   ru: "Переместить в список на боковой панели"
   fr: "Déplacer vers la liste de la barre latérale"
   ko: "사이드바 목록으로 이동"
+  th: "ย้ายไปที่รายการในแถบด้านข้าง"
   hu: Áthelyezés az oldalsáv listájába
 home.recent:
   en: Recent files
@@ -511,6 +580,7 @@ home.recent:
   ru: "Недавние файлы"
   fr: "Fichiers récents"
   ko: "최근 파일"
+  th: "ไฟล์ล่าสุด"
   hu: Legutóbbi fájlok
 home.drives:
   en: Drives
@@ -523,6 +593,7 @@ home.drives:
   ru: "Диски"
   fr: "Lecteurs"
   ko: "드라이브"
+  th: "ไดรฟ์"
   hu: Meghajtók
 home.network:
   en: Network locations
@@ -535,6 +606,7 @@ home.network:
   ru: "Сетевые расположения"
   fr: "Emplacements réseau"
   ko: "네트워크 위치"
+  th: "ตำแหน่งเครือข่าย"
   hu: Hálózati helyek
 home.just_now:
   en: Just now
@@ -547,6 +619,7 @@ home.just_now:
   ru: "Только что"
   fr: "À l'instant"
   ko: "방금"
+  th: "เมื่อสักครู่"
   hu: Éppen most
 home.minutes_ago_one:
   en: "%{count} minute ago"
@@ -559,6 +632,7 @@ home.minutes_ago_one:
   ru: "%{count} минуту назад"
   fr: "Il y a %{count} minute"
   ko: "%{count}분 전"
+  th: "%{count} นาทีที่แล้ว"
   hu: "%{count} perce"
 home.minutes_ago_other:
   en: "%{count} minutes ago"
@@ -571,6 +645,7 @@ home.minutes_ago_other:
   ru: "%{count} мин. назад"
   fr: "Il y a %{count} minutes"
   ko: "%{count}분 전"
+  th: "%{count} นาทีที่แล้ว"
   hu: "%{count} perce"
 home.hours_ago_one:
   en: "%{count} hour ago"
@@ -583,6 +658,7 @@ home.hours_ago_one:
   ru: "%{count} час назад"
   fr: "Il y a %{count} heure"
   ko: "%{count}시간 전"
+  th: "%{count} ชั่วโมงที่แล้ว"
   hu: "%{count} órája"
 home.hours_ago_other:
   en: "%{count} hours ago"
@@ -595,6 +671,7 @@ home.hours_ago_other:
   ru: "%{count} ч назад"
   fr: "Il y a %{count} heures"
   ko: "%{count}시간 전"
+  th: "%{count} ชั่วโมงที่แล้ว"
   hu: "%{count} órája"
 home.yesterday:
   en: Yesterday
@@ -607,6 +684,7 @@ home.yesterday:
   ru: "Вчера"
   fr: "Hier"
   ko: "어제"
+  th: "เมื่อวานนี้"
   hu: Tegnap
 home.days_ago_one:
   en: "%{count} day ago"
@@ -619,6 +697,7 @@ home.days_ago_one:
   ru: "%{count} день назад"
   fr: "Il y a %{count} jour"
   ko: "%{count}일 전"
+  th: "%{count} วันที่แล้ว"
   hu: "%{count} napja"
 home.days_ago_other:
   en: "%{count} days ago"
@@ -631,6 +710,7 @@ home.days_ago_other:
   ru: "%{count} дн. назад"
   fr: "Il y a %{count} jours"
   ko: "%{count}일 전"
+  th: "%{count} วันที่แล้ว"
   hu: "%{count} napja"
 home.loading:
   en: Loading…
@@ -643,6 +723,7 @@ home.loading:
   ru: "Загрузка…"
   fr: "Chargement…"
   ko: "로드하는 중…"
+  th: "กำลังโหลด…"
   hu: Betöltés…
 home.no_recent:
   en: No recent files yet
@@ -655,6 +736,7 @@ home.no_recent:
   ru: "Недавних файлов пока нет"
   fr: "Aucun fichier récent pour l'instant"
   ko: "최근 파일이 아직 없습니다"
+  th: "ยังไม่มีไฟล์ล่าสุด"
   hu: Még nincsenek legutóbbi fájlok
 home.reveal:
   en: Show in folder
@@ -667,6 +749,7 @@ home.reveal:
   ru: "Показать в папке"
   fr: "Afficher dans le dossier"
   ko: "폴더에서 표시"
+  th: "แสดงในโฟลเดอร์"
   hu: Megjelenítés a mappában
 home.space:
   en: "%{free} free of %{total}"
@@ -679,6 +762,7 @@ home.space:
   ru: "Свободно %{free} из %{total}"
   fr: "%{free} libres sur %{total}"
   ko: "%{total} 중 %{free} 사용 가능"
+  th: "ว่าง %{free} จาก %{total}"
   hu: "%{free} szabad ennyiből: %{total}"
 sidebar.close_tab:
   en: Close tab
@@ -691,6 +775,7 @@ sidebar.close_tab:
   ru: "Закрыть вкладку"
   fr: "Fermer l'onglet"
   ko: "탭 닫기"
+  th: "ปิดแท็บ"
   hu: Lap bezárása
 sidebar.scroll_tabs_left:
   en: Scroll tabs left
@@ -703,6 +788,7 @@ sidebar.scroll_tabs_left:
   ru: "Прокрутить вкладки влево"
   fr: "Faire défiler les onglets vers la gauche"
   ko: "탭을 왼쪽으로 스크롤"
+  th: "เลื่อนแท็บไปทางซ้าย"
   hu: Lapok görgetése balra
 sidebar.scroll_tabs_right:
   en: Scroll tabs right
@@ -715,6 +801,7 @@ sidebar.scroll_tabs_right:
   ru: "Прокрутить вкладки вправо"
   fr: "Faire défiler les onglets vers la droite"
   ko: "탭을 오른쪽으로 스크롤"
+  th: "เลื่อนแท็บไปทางขวา"
   hu: Lapok görgetése jobbra
 sidebar.close_side:
   en: Close active side
@@ -727,6 +814,7 @@ sidebar.close_side:
   ru: "Закрыть активную сторону"
   fr: "Fermer le côté actif"
   ko: "활성 쪽 닫기"
+  th: "ปิดด้านที่ใช้งานอยู่"
   hu: Az aktív oldal bezárása
 sidebar.unsplit:
   en: "Back to one pane"
@@ -739,6 +827,7 @@ sidebar.unsplit:
   ru: "Вернуться к одной панели"
   fr: "Revenir à un seul volet"
   ko: "창 1개로 되돌리기"
+  th: "กลับไปใช้บานหน้าต่างเดียว"
   hu: Vissza egy panelre
 # ─── Tab placement
 sidebar.tabs_to_top:
@@ -752,6 +841,7 @@ sidebar.tabs_to_top:
   ru: "Переместить вкладки вверх"
   fr: "Déplacer les onglets en haut"
   ko: "탭을 위쪽으로 이동"
+  th: "ย้ายแท็บไปด้านบน"
   hu: Lapok áthelyezése felülre
 sidebar.tabs_to_side:
   en: Move tabs to the sidebar
@@ -764,6 +854,7 @@ sidebar.tabs_to_side:
   ru: "Переместить вкладки на боковую панель"
   fr: "Déplacer les onglets dans la barre latérale"
   ko: "탭을 사이드바로 이동"
+  th: "ย้ายแท็บไปที่แถบด้านข้าง"
   hu: Lapok áthelyezése az oldalsávba
 sidebar.network:
   en: Network
@@ -776,6 +867,7 @@ sidebar.network:
   ru: "Сеть"
   fr: "Réseau"
   ko: "네트워크"
+  th: "เครือข่าย"
   hu: Hálózat
 sidebar.network_hint:
   en: Shared folders you open show up here
@@ -788,6 +880,7 @@ sidebar.network_hint:
   ru: "Открытые вами общие папки появятся здесь"
   fr: "Les dossiers partagés que vous ouvrez apparaissent ici"
   ko: "연 공유 폴더가 여기에 표시됩니다"
+  th: "โฟลเดอร์ที่แชร์ซึ่งคุณเปิดจะแสดงที่นี่"
   hu: A megnyitott megosztott mappák itt jelennek meg
 sidebar.share_label:
   en: "%{share} (%{server})"
@@ -800,6 +893,7 @@ sidebar.share_label:
   ru: "%{share} (%{server})"
   fr: "%{share} (%{server})"
   ko: "%{share}(%{server})"
+  th: "%{share} (%{server})"
   hu: "%{share} (%{server})"
 sidebar.map_drive:
   en: Map network drive…
@@ -812,6 +906,7 @@ sidebar.map_drive:
   ru: "Подключить сетевой диск…"
   fr: "Connecter un lecteur réseau…"
   ko: "네트워크 드라이브 연결…"
+  th: "แมปไดรฟ์เครือข่าย…"
   hu: Hálózati meghajtó csatlakoztatása…
 sidebar.disconnect_drive:
   en: Disconnect network drive
@@ -824,6 +919,7 @@ sidebar.disconnect_drive:
   ru: "Отключить сетевой диск"
   fr: "Déconnecter le lecteur réseau"
   ko: "네트워크 드라이브 연결 끊기"
+  th: "ยกเลิกการเชื่อมต่อไดรฟ์เครือข่าย"
   hu: Hálózati meghajtó leválasztása
 sidebar.require_secure:
   en: "Require a secure connection"
@@ -836,6 +932,7 @@ sidebar.require_secure:
   ru: "Требовать безопасное подключение"
   fr: "Exiger une connexion sécurisée"
   ko: "보안 연결 필요"
+  th: "ต้องใช้การเชื่อมต่อที่ปลอดภัย"
   hu: Biztonságos kapcsolat megkövetelése
 sidebar.forget_share:
   en: Remove from this list
@@ -848,6 +945,7 @@ sidebar.forget_share:
   ru: "Удалить из этого списка"
   fr: "Retirer de cette liste"
   ko: "이 목록에서 제거"
+  th: "ลบออกจากรายการนี้"
   hu: Eltávolítás ebből a listából
 palette.workspace:
   en: Workspace
@@ -860,6 +958,7 @@ palette.workspace:
   ru: "Рабочая область"
   fr: "Espace de travail"
   ko: "작업 영역"
+  th: "พื้นที่ทำงาน"
   hu: Munkaterület
 sidebar.pin_tab:
   en: Pin tab
@@ -872,6 +971,7 @@ sidebar.pin_tab:
   ru: "Закрепить вкладку"
   fr: "Épingler l'onglet"
   ko: "탭 고정"
+  th: "ปักหมุดแท็บ"
   hu: Lap rögzítése
 sidebar.unpin_tab:
   en: Unpin tab
@@ -884,6 +984,7 @@ sidebar.unpin_tab:
   ru: "Открепить вкладку"
   fr: "Désépingler l'onglet"
   ko: "탭 고정 해제"
+  th: "เลิกปักหมุดแท็บ"
   hu: Lap feloldása
 sidebar.tab_pinned:
   en: Pinned
@@ -896,6 +997,7 @@ sidebar.tab_pinned:
   ru: "Закреплена"
   fr: "Épinglé"
   ko: "고정됨"
+  th: "ปักหมุดแล้ว"
   hu: Rögzítve
 sidebar.add_favorite:
   en: Add to favorites
@@ -908,6 +1010,7 @@ sidebar.add_favorite:
   ru: "Добавить в избранное"
   fr: "Ajouter aux favoris"
   ko: "즐겨찾기에 추가"
+  th: "เพิ่มในรายการโปรด"
   hu: Hozzáadás a kedvencekhez
 sidebar.follow_folder:
   en: Expand to open folder
@@ -920,19 +1023,23 @@ sidebar.follow_folder:
   ru: "Раскрывать до открытой папки"
   fr: "Développer jusqu'au dossier ouvert"
   ko: "열려 있는 폴더까지 펼치기"
+  th: "ขยายไปยังโฟลเดอร์ที่เปิดอยู่"
   hu: Kibontás a megnyitott mappáig
-sidebar.add_recycle:
-  en: Add Recycle Bin to favorites
-  zh-TW: 將資源回收筒加入最愛
-  zh-CN: 将回收站添加到收藏夹
-  de: Papierkorb zu Favoriten hinzufügen
-  es: Agregar Papelera de reciclaje a favoritos
-  pt-BR: Adicionar a Lixeira aos favoritos
-  ja: ごみ箱をお気に入りに追加
-  ru: "Добавить корзину в избранное"
-  fr: "Ajouter la Corbeille aux favoris"
-  ko: "휴지통을 즐겨찾기에 추가"
-  hu: Lomtár hozzáadása a kedvencekhez
+# The section of the Windows folders that aren't favorites: Desktop, Downloads, Documents,
+# Pictures, Music, Videos (#1081).
+sidebar.add_back_defaults:
+  en: Add back default folders
+  zh-TW: 加回預設資料夾
+  zh-CN: 加回默认文件夹
+  de: Standardordner wieder hinzufügen
+  es: Volver a añadir las carpetas predeterminadas
+  pt-BR: Adicionar de volta as pastas padrão
+  ja: 既定のフォルダーを戻す
+  ru: "Вернуть стандартные папки"
+  fr: "Rajouter les dossiers par défaut"
+  ko: "기본 폴더 다시 추가"
+  th: "เพิ่มโฟลเดอร์เริ่มต้นกลับคืน"
+  hu: Az alapértelmezett mappák visszaadása
 sidebar.remove_favorite:
   en: Remove from favorites
   zh-TW: 從最愛移除
@@ -944,6 +1051,7 @@ sidebar.remove_favorite:
   ru: "Удалить из избранного"
   fr: "Retirer des favoris"
   ko: "즐겨찾기에서 제거"
+  th: "ลบออกจากรายการโปรด"
   hu: Eltávolítás a kedvencek közül
 sidebar.drop_to_pin_tab:
   en: Drop here to pin
@@ -956,6 +1064,7 @@ sidebar.drop_to_pin_tab:
   ru: "Отпустите здесь, чтобы закрепить"
   fr: "Déposer ici pour épingler"
   ko: "여기에 놓으면 고정됩니다"
+  th: "วางที่นี่เพื่อปักหมุด"
   hu: Ide ejtve rögzül
 sidebar.close_all_tabs:
   en: Close all tabs
@@ -968,6 +1077,7 @@ sidebar.close_all_tabs:
   ru: "Закрыть все вкладки"
   fr: "Fermer tous les onglets"
   ko: "모든 탭 닫기"
+  th: "ปิดแท็บทั้งหมด"
   hu: Minden lap bezárása
 workspaces.title:
   en: Workspaces
@@ -980,6 +1090,7 @@ workspaces.title:
   ru: "Рабочие области"
   fr: "Espaces de travail"
   ko: "작업 영역"
+  th: "พื้นที่ทำงาน"
   hu: Munkaterületek
 workspaces.intro:
   en: Save these tabs to come back to them later. Opening a workspace replaces the open tabs; pinned tabs stay.
@@ -992,6 +1103,7 @@ workspaces.intro:
   ru: "Сохраните эти вкладки, чтобы вернуться к ним позже. Открытие рабочей области заменяет открытые вкладки; закрепленные остаются."
   fr: "Enregistrez ces onglets pour y revenir plus tard. Ouvrir un espace de travail remplace les onglets ouverts ; les onglets épinglés restent."
   ko: "현재 탭을 저장하여 나중에 다시 사용할 수 있습니다. 작업 영역을 열면 열려 있는 탭이 바뀌며, 고정된 탭은 유지됩니다."
+  th: "บันทึกแท็บเหล่านี้เพื่อกลับมาเปิดใหม่ภายหลัง การเปิดพื้นที่ทำงานจะแทนที่แท็บที่เปิดอยู่ แท็บที่ปักหมุดจะยังคงอยู่"
   hu: Mentse ezeket a lapokat, hogy később visszatérhessen hozzájuk. Egy munkaterület megnyitása lecseréli a nyitott lapokat; a rögzített lapok megmaradnak.
 workspaces.name_hint:
   en: Name
@@ -1004,6 +1116,7 @@ workspaces.name_hint:
   ru: "Имя"
   fr: "Nom"
   ko: "이름"
+  th: "ชื่อ"
   hu: Név
 workspaces.default_name:
   en: Workspace
@@ -1016,6 +1129,7 @@ workspaces.default_name:
   ru: "Рабочая область"
   fr: "Espace de travail"
   ko: "작업 영역"
+  th: "พื้นที่ทำงาน"
   hu: Munkaterület
 workspaces.save:
   en: Save
@@ -1028,6 +1142,7 @@ workspaces.save:
   ru: "Сохранить"
   fr: "Enregistrer"
   ko: "저장"
+  th: "บันทึก"
   hu: Mentés
 workspaces.replace:
   en: Replace
@@ -1040,6 +1155,7 @@ workspaces.replace:
   ru: "Заменить"
   fr: "Remplacer"
   ko: "바꾸기"
+  th: "แทนที่"
   hu: Csere
 workspaces.saved:
   en: Saved
@@ -1052,6 +1168,7 @@ workspaces.saved:
   ru: "Сохранено"
   fr: "Enregistré"
   ko: "저장됨"
+  th: "บันทึกแล้ว"
   hu: Mentve
 workspaces.none:
   en: No saved workspaces yet
@@ -1064,6 +1181,7 @@ workspaces.none:
   ru: "Сохраненных рабочих областей пока нет"
   fr: "Aucun espace de travail enregistré pour l'instant"
   ko: "저장된 작업 영역이 아직 없습니다"
+  th: "ยังไม่มีพื้นที่ทำงานที่บันทึกไว้"
   hu: Még nincs mentett munkaterület
 workspaces.rename:
   en: Rename
@@ -1076,6 +1194,7 @@ workspaces.rename:
   ru: "Переименовать"
   fr: "Renommer"
   ko: "이름 바꾸기"
+  th: "เปลี่ยนชื่อ"
   hu: Átnevezés
 workspaces.delete:
   en: Delete
@@ -1088,6 +1207,7 @@ workspaces.delete:
   ru: "Удалить"
   fr: "Supprimer"
   ko: "삭제"
+  th: "ลบ"
   hu: Törlés
 workspaces.deleted:
   en: Deleted workspace “%{name}”
@@ -1100,6 +1220,7 @@ workspaces.deleted:
   ru: "Рабочая область «%{name}» удалена"
   fr: "Espace de travail « %{name} » supprimé"
   ko: "작업 영역 “%{name}”을(를) 삭제했습니다"
+  th: "ลบพื้นที่ทำงาน “%{name}” แล้ว"
   hu: "„%{name}” munkaterület törölve"
 workspaces.name_empty:
   en: Type a name
@@ -1112,6 +1233,7 @@ workspaces.name_empty:
   ru: "Введите имя"
   fr: "Saisissez un nom"
   ko: "이름을 입력하세요"
+  th: "พิมพ์ชื่อ"
   hu: Írjon be egy nevet
 workspaces.name_taken:
   en: Another workspace has this name
@@ -1124,6 +1246,7 @@ workspaces.name_taken:
   ru: "Рабочая область с таким именем уже есть"
   fr: "Un autre espace de travail porte ce nom"
   ko: "이 이름의 작업 영역이 이미 있습니다"
+  th: "มีพื้นที่ทำงานอื่นใช้ชื่อนี้แล้ว"
   hu: Egy másik munkaterületnek már ez a neve
 workspaces.tabs_one:
   en: 1 tab
@@ -1136,6 +1259,7 @@ workspaces.tabs_one:
   ru: "1 вкладка"
   fr: "1 onglet"
   ko: "탭 1개"
+  th: "1 แท็บ"
   hu: 1 lap
 workspaces.tabs_other:
   en: "%{count} tabs"
@@ -1148,6 +1272,7 @@ workspaces.tabs_other:
   ru: "Вкладок: %{count}"
   fr: "%{count} onglets"
   ko: "탭 %{count}개"
+  th: "%{count} แท็บ"
   hu: "%{count} lap"
 workspaces.tabs_split_one:
   en: "1 tab, %{panes} panes"
@@ -1160,6 +1285,7 @@ workspaces.tabs_split_one:
   ru: "1 вкладка, панелей: %{panes}"
   fr: "1 onglet, %{panes} volets"
   ko: "탭 1개, 창 %{panes}개"
+  th: "1 แท็บ, %{panes} บานหน้าต่าง"
   hu: 1 lap, %{panes} panel
 workspaces.tabs_split_other:
   en: "%{count} tabs, %{panes} panes"
@@ -1172,6 +1298,7 @@ workspaces.tabs_split_other:
   ru: "Вкладок: %{count}, панелей: %{panes}"
   fr: "%{count} onglets, %{panes} volets"
   ko: "탭 %{count}개, 창 %{panes}개"
+  th: "%{count} แท็บ, %{panes} บานหน้าต่าง"
   hu: "%{count} lap, %{panes} panel"
 workspaces.save_tabs:
   en: "Save tabs as workspace…"
@@ -1184,6 +1311,7 @@ workspaces.save_tabs:
   ru: "Сохранить вкладки как рабочую область…"
   fr: "Enregistrer les onglets comme espace de travail…"
   ko: "탭을 작업 영역으로 저장…"
+  th: "บันทึกแท็บเป็นพื้นที่ทำงาน…"
   hu: Lapok mentése munkaterületként…
 workspaces.more:
   en: "More workspaces…"
@@ -1196,6 +1324,7 @@ workspaces.more:
   ru: "Другие рабочие области…"
   fr: "Autres espaces de travail…"
   ko: "작업 영역 더 보기…"
+  th: "พื้นที่ทำงานเพิ่มเติม…"
   hu: További munkaterületek…
 workspaces.update:
   en: "Update with current tabs"
@@ -1208,6 +1337,7 @@ workspaces.update:
   ru: "Обновить текущими вкладками"
   fr: "Mettre à jour avec les onglets actuels"
   ko: "현재 탭으로 업데이트"
+  th: "อัปเดตด้วยแท็บปัจจุบัน"
   hu: Frissítés a jelenlegi lapokkal
 workspaces.updated:
   en: "Updated workspace “%{name}” with the current tabs"
@@ -1220,6 +1350,7 @@ workspaces.updated:
   ru: "Рабочая область «%{name}» обновлена текущими вкладками"
   fr: "Espace de travail « %{name} » mis à jour avec les onglets actuels"
   ko: "작업 영역 “%{name}”을(를) 현재 탭으로 업데이트했습니다"
+  th: "อัปเดตพื้นที่ทำงาน “%{name}” ด้วยแท็บปัจจุบันแล้ว"
   hu: "„%{name}” munkaterület frissítve a jelenlegi lapokkal"
 # The name offered for the open tabs: the first tab's folder and how many tabs come with it
 # ("Downloads + 2").
@@ -1234,6 +1365,7 @@ workspaces.name_more:
   ru: "%{name} + %{count}"
   fr: "%{name} + %{count}"
   ko: "%{name} + %{count}"
+  th: "%{name} + %{count}"
   hu: "%{name} + %{count}"
 # ─── Screen reader names (read out, never shown)
 a11y.sidebar:
@@ -1247,6 +1379,7 @@ a11y.sidebar:
   ru: "Область навигации"
   fr: "Volet de navigation"
   ko: "탐색 창"
+  th: "บานหน้าต่างนำทาง"
   hu: Navigációs ablak
 a11y.address:
   en: Address
@@ -1259,6 +1392,7 @@ a11y.address:
   ru: "Адрес"
   fr: "Adresse"
   ko: "주소"
+  th: "ที่อยู่"
   hu: Cím
 a11y.toolbar:
   en: Command bar
@@ -1271,6 +1405,7 @@ a11y.toolbar:
   ru: "Панель команд"
   fr: "Barre de commandes"
   ko: "명령 모음"
+  th: "แถบคำสั่ง"
   hu: Parancssáv
 a11y.context_menu:
   en: Context menu
@@ -1283,6 +1418,7 @@ a11y.context_menu:
   ru: "Контекстное меню"
   fr: "Menu contextuel"
   ko: "바로 가기 메뉴"
+  th: "เมนูบริบท"
   hu: Helyi menü
 a11y.results:
   en: Results
@@ -1295,6 +1431,7 @@ a11y.results:
   ru: "Результаты"
   fr: "Résultats"
   ko: "결과"
+  th: "ผลลัพธ์"
   hu: Találatok
 a11y.subfolders_of:
   en: "Subfolders of %{name}"
@@ -1307,6 +1444,7 @@ a11y.subfolders_of:
   ru: "Подпапки «%{name}»"
   fr: "Sous-dossiers de %{name}"
   ko: "%{name}의 하위 폴더"
+  th: "โฟลเดอร์ย่อยของ %{name}"
   hu: "%{name} almappái"
 a11y.subfolders:
   en: Subfolders
@@ -1319,6 +1457,7 @@ a11y.subfolders:
   ru: "Подпапки"
   fr: "Sous-dossiers"
   ko: "하위 폴더"
+  th: "โฟลเดอร์ย่อย"
   hu: Almappák
 a11y.roots:
   en: Drives and places
@@ -1331,6 +1470,7 @@ a11y.roots:
   ru: "Диски и расположения"
   fr: "Lecteurs et emplacements"
   ko: "드라이브 및 위치"
+  th: "ไดรฟ์และตำแหน่ง"
   hu: Meghajtók és helyek
 a11y.more_folders:
   en: Hidden levels
@@ -1343,6 +1483,7 @@ a11y.more_folders:
   ru: "Скрытые уровни"
   fr: "Niveaux masqués"
   ko: "생략된 단계"
+  th: "ระดับที่ซ่อนอยู่"
   hu: Rejtett szintek
 a11y.position:
   en: "%{position} of %{count}"
@@ -1355,6 +1496,7 @@ a11y.position:
   ru: "%{position} из %{count}"
   fr: "%{position} sur %{count}"
   ko: "%{count}개 중 %{position}번째"
+  th: "%{position} จาก %{count}"
   hu: "%{position} / %{count}"
 a11y.clear_filter:
   en: Clear
@@ -1367,6 +1509,7 @@ a11y.clear_filter:
   ru: "Очистить"
   fr: "Effacer"
   ko: "지우기"
+  th: "ล้าง"
   hu: Törlés
 a11y.select_item:
   en: Select
@@ -1379,6 +1522,7 @@ a11y.select_item:
   ru: "Выбрать"
   fr: "Sélectionner"
   ko: "선택"
+  th: "เลือก"
   hu: Kijelölés
 # ─── Command palette (Ctrl+Shift+P) and Settings > Keyboard shortcuts
 palette.hint_run:
@@ -1392,6 +1536,7 @@ palette.hint_run:
   ru: "Выполнить"
   fr: "Exécuter"
   ko: "실행"
+  th: "เรียกใช้"
   hu: Futtatás
 cmd.command_palette:
   en: Show all commands
@@ -1404,6 +1549,7 @@ cmd.command_palette:
   ru: "Показать все команды"
   fr: "Afficher toutes les commandes"
   ko: "모든 명령 표시"
+  th: "แสดงคำสั่งทั้งหมด"
   hu: Minden parancs megjelenítése
 cmd.go_to_folder:
   en: Go to folder
@@ -1416,6 +1562,7 @@ cmd.go_to_folder:
   ru: "Перейти к папке"
   fr: "Aller au dossier"
   ko: "폴더로 이동"
+  th: "ไปที่โฟลเดอร์"
   hu: Ugrás mappára
 cmd.new_tab:
   en: New tab
@@ -1428,6 +1575,7 @@ cmd.new_tab:
   ru: "Новая вкладка"
   fr: "Nouvel onglet"
   ko: "새 탭"
+  th: "แท็บใหม่"
   hu: Új lap
 cmd.duplicate_tab:
   en: Duplicate tab
@@ -1440,6 +1588,7 @@ cmd.duplicate_tab:
   ru: "Дублировать вкладку"
   fr: "Dupliquer l'onglet"
   ko: "탭 복제"
+  th: "ทำซ้ำแท็บ"
   hu: Lap duplikálása
 cmd.open_terminal:
   en: Open in Terminal
@@ -1452,6 +1601,7 @@ cmd.open_terminal:
   ru: "Открыть в Терминале"
   fr: "Ouvrir dans Terminal"
   ko: "터미널에서 열기"
+  th: "เปิดในเทอร์มินัล"
   hu: Megnyitás a Terminálban
 cmd.new_window:
   en: New window
@@ -1464,6 +1614,7 @@ cmd.new_window:
   ru: "Новое окно"
   fr: "Nouvelle fenêtre"
   ko: "새 창"
+  th: "หน้าต่างใหม่"
   hu: Új ablak
 cmd.close_tab:
   en: Close tab
@@ -1476,6 +1627,7 @@ cmd.close_tab:
   ru: "Закрыть вкладку"
   fr: "Fermer l'onglet"
   ko: "탭 닫기"
+  th: "ปิดแท็บ"
   hu: Lap bezárása
 cmd.reopen_closed_tab:
   en: Reopen closed tab
@@ -1488,6 +1640,7 @@ cmd.reopen_closed_tab:
   ru: "Открыть закрытую вкладку"
   fr: "Rouvrir l'onglet fermé"
   ko: "닫은 탭 다시 열기"
+  th: "เปิดแท็บที่ปิดไปอีกครั้ง"
   hu: Bezárt lap újranyitása
 cmd.next_tab:
   en: Next tab
@@ -1500,6 +1653,7 @@ cmd.next_tab:
   ru: "Следующая вкладка"
   fr: "Onglet suivant"
   ko: "다음 탭"
+  th: "แท็บถัดไป"
   hu: Következő lap
 cmd.prev_tab:
   en: Previous tab
@@ -1512,6 +1666,7 @@ cmd.prev_tab:
   ru: "Предыдущая вкладка"
   fr: "Onglet précédent"
   ko: "이전 탭"
+  th: "แท็บก่อนหน้า"
   hu: Előző lap
 cmd.toggle_sync_browsing:
   en: Synchronized browsing
@@ -1524,6 +1679,7 @@ cmd.toggle_sync_browsing:
   ru: "Синхронный просмотр"
   fr: "Navigation synchronisée"
   ko: "동기화된 탐색"
+  th: "การเรียกดูแบบซิงค์"
   hu: Szinkronizált tallózás
 cmd.compare_folders:
   en: Compare folders
@@ -1536,6 +1692,7 @@ cmd.compare_folders:
   ru: "Сравнить папки"
   fr: "Comparer les dossiers"
   ko: "폴더 비교"
+  th: "เปรียบเทียบโฟลเดอร์"
   hu: Mappák összehasonlítása
 cmd.toggle_sidebar:
   en: Collapse or expand the sidebar
@@ -1548,6 +1705,7 @@ cmd.toggle_sidebar:
   ru: "Свернуть или развернуть боковую панель"
   fr: "Réduire ou développer la barre latérale"
   ko: "사이드바 접기 또는 펼치기"
+  th: "ยุบหรือขยายแถบด้านข้าง"
   hu: Oldalsáv összecsukása vagy kibontása
 cmd.focus_next_region:
   en: Move to the next part of the window
@@ -1560,6 +1718,7 @@ cmd.focus_next_region:
   ru: "Перейти к следующей части окна"
   fr: "Passer à la partie suivante de la fenêtre"
   ko: "창의 다음 영역으로 이동"
+  th: "ไปที่ส่วนถัดไปของหน้าต่าง"
   hu: Ugrás az ablak következő részére
 cmd.focus_prev_region:
   en: Move to the previous part of the window
@@ -1572,6 +1731,7 @@ cmd.focus_prev_region:
   ru: "Перейти к предыдущей части окна"
   fr: "Passer à la partie précédente de la fenêtre"
   ko: "창의 이전 영역으로 이동"
+  th: "ไปที่ส่วนก่อนหน้าของหน้าต่าง"
   hu: Ugrás az ablak előző részére
 cmd.open_workspaces:
   en: Workspaces
@@ -1584,6 +1744,7 @@ cmd.open_workspaces:
   ru: "Рабочие области"
   fr: "Espaces de travail"
   ko: "작업 영역"
+  th: "พื้นที่ทำงาน"
   hu: Munkaterületek
 cmd.open_settings:
   en: Settings
@@ -1596,6 +1757,7 @@ cmd.open_settings:
   ru: "Параметры"
   fr: "Paramètres"
   ko: "설정"
+  th: "การตั้งค่า"
   hu: Beállítások
 cmd.open_setup_guide:
   en: Welcome page
@@ -1608,6 +1770,7 @@ cmd.open_setup_guide:
   ru: "Страница приветствия"
   fr: "Page de bienvenue"
   ko: "시작 페이지"
+  th: "หน้าต้อนรับ"
   hu: Üdvözlőlap
 cmd.edit_layout:
   en: Edit layout
@@ -1620,6 +1783,7 @@ cmd.edit_layout:
   ru: "Изменить макет"
   fr: "Modifier la disposition"
   ko: "레이아웃 편집"
+  th: "แก้ไขเลย์เอาต์"
   hu: Elrendezés szerkesztése
 cmd.go_up:
   en: Up one level
@@ -1632,6 +1796,7 @@ cmd.go_up:
   ru: "На один уровень вверх"
   fr: "Monter d'un niveau"
   ko: "한 단계 위로"
+  th: "ขึ้นหนึ่งระดับ"
   hu: Egy szinttel feljebb
 cmd.go_home:
   en: Go to Home
@@ -1644,6 +1809,7 @@ cmd.go_home:
   ru: "Перейти на главную"
   fr: "Aller à l'accueil"
   ko: "홈으로 이동"
+  th: "ไปที่หน้าแรก"
   hu: Ugrás a Kezdőlapra
 cmd.go_back:
   en: Back
@@ -1656,6 +1822,7 @@ cmd.go_back:
   ru: "Назад"
   fr: "Précédent"
   ko: "뒤로"
+  th: "ย้อนกลับ"
   hu: Vissza
 cmd.go_forward:
   en: Forward
@@ -1668,6 +1835,7 @@ cmd.go_forward:
   ru: "Вперед"
   fr: "Suivant"
   ko: "앞으로"
+  th: "ไปข้างหน้า"
   hu: Előre
 cmd.focus_path_bar:
   en: Edit the path
@@ -1680,6 +1848,7 @@ cmd.focus_path_bar:
   ru: "Изменить путь"
   fr: "Modifier le chemin"
   ko: "경로 편집"
+  th: "แก้ไขพาธ"
   hu: Elérési út szerkesztése
 cmd.focus_filter:
   en: Filter this folder
@@ -1692,6 +1861,7 @@ cmd.focus_filter:
   ru: "Фильтр по этой папке"
   fr: "Filtrer ce dossier"
   ko: "이 폴더 필터링"
+  th: "กรองโฟลเดอร์นี้"
   hu: Szűrés ebben a mappában
 cmd.focus_search:
   en: Search subfolders
@@ -1704,6 +1874,7 @@ cmd.focus_search:
   ru: "Поиск в подпапках"
   fr: "Rechercher dans les sous-dossiers"
   ko: "하위 폴더 검색"
+  th: "ค้นหาโฟลเดอร์ย่อย"
   hu: Keresés az almappákban
 cmd.focus_computer_search:
   en: Search this PC
@@ -1716,6 +1887,7 @@ cmd.focus_computer_search:
   ru: "Поиск на этом компьютере"
   fr: "Rechercher dans ce PC"
   ko: "내 PC 검색"
+  th: "ค้นหาพีซีเครื่องนี้"
   hu: Keresés ezen a gépen
 cmd.global_search:
   en: Bring Arke forward and search this PC
@@ -1728,6 +1900,7 @@ cmd.global_search:
   ru: "Вывести Arke на передний план и искать на этом компьютере"
   fr: "Mettre Arke au premier plan et rechercher dans ce PC"
   ko: "Arke를 앞으로 가져와 내 PC 검색"
+  th: "นำ Arke มาด้านหน้าและค้นหาพีซีเครื่องนี้"
   hu: Arke előtérbe hozása és keresés ezen a gépen
 cmd.refresh:
   en: Refresh
@@ -1740,6 +1913,7 @@ cmd.refresh:
   ru: "Обновить"
   fr: "Actualiser"
   ko: "새로 고침"
+  th: "รีเฟรช"
   hu: Frissítés
 cmd.toggle_search_mode:
   en: Switch search mode
@@ -1752,6 +1926,7 @@ cmd.toggle_search_mode:
   ru: "Переключить режим поиска"
   fr: "Changer de mode de recherche"
   ko: "검색 모드 전환"
+  th: "สลับโหมดการค้นหา"
   hu: Keresési mód váltása
 cmd.toggle_hidden:
   en: Show or hide hidden files
@@ -1764,6 +1939,7 @@ cmd.toggle_hidden:
   ru: "Показать или скрыть скрытые файлы"
   fr: "Afficher ou masquer les éléments masqués"
   ko: "숨김 파일 표시 또는 숨기기"
+  th: "แสดงหรือซ่อนไฟล์ที่ซ่อน"
   hu: Rejtett fájlok megjelenítése vagy elrejtése
 cmd.toggle_extensions:
   en: Show or hide file name extensions
@@ -1776,7 +1952,34 @@ cmd.toggle_extensions:
   ru: "Показать или скрыть расширения имён файлов"
   fr: "Afficher ou masquer les extensions de noms de fichiers"
   ko: "파일 확장명 표시 또는 숨기기"
+  th: "แสดงหรือซ่อนนามสกุลไฟล์"
   hu: Fájlnévkiterjesztések megjelenítése vagy elrejtése
+cmd.collapse_all_groups:
+  en: Collapse all groups
+  zh-TW: 摺疊所有分組
+  zh-CN: 折叠所有分组
+  de: Alle Gruppen reduzieren
+  es: Contraer todos los grupos
+  pt-BR: Recolher todos os grupos
+  ja: すべてのグループを折りたたむ
+  ru: "Свернуть все группы"
+  fr: "Réduire tous les groupes"
+  ko: "모든 그룹 접기"
+  th: "ยุบทุกกลุ่ม"
+  hu: Minden csoport összecsukása
+cmd.expand_all_groups:
+  en: Expand all groups
+  zh-TW: 展開所有分組
+  zh-CN: 展开所有分组
+  de: Alle Gruppen erweitern
+  es: Expandir todos los grupos
+  pt-BR: Expandir todos os grupos
+  ja: すべてのグループを展開
+  ru: "Развернуть все группы"
+  fr: "Développer tous les groupes"
+  ko: "모든 그룹 펼치기"
+  th: "ขยายทุกกลุ่ม"
+  hu: Minden csoport kibontása
 cmd.toggle_preview_details:
   en: Show or hide the preview's details
   zh-TW: 顯示或隱藏預覽的詳細資料
@@ -1788,6 +1991,7 @@ cmd.toggle_preview_details:
   ru: "Показать или скрыть сведения в области просмотра"
   fr: "Afficher ou masquer les détails de l'aperçu"
   ko: "미리 보기 세부 정보 표시 또는 숨기기"
+  th: "แสดงหรือซ่อนรายละเอียดของตัวอย่าง"
   hu: Az előnézet részleteinek megjelenítése vagy elrejtése
 cmd.copy_as_path:
   en: Copy as path
@@ -1800,6 +2004,7 @@ cmd.copy_as_path:
   ru: "Копировать как путь"
   fr: "Copier en tant que chemin"
   ko: "경로로 복사"
+  th: "คัดลอกเป็นพาธ"
   hu: Másolás elérési útként
 cmd.add_to_shelf:
   en: Add to shelf
@@ -1812,6 +2017,7 @@ cmd.add_to_shelf:
   ru: "Добавить на полку"
   fr: "Ajouter à l'étagère"
   ko: "임시 보관함에 추가"
+  th: "เพิ่มในชั้นวาง"
   hu: Hozzáadás a polchoz
 cmd.copy:
   en: Copy
@@ -1824,6 +2030,7 @@ cmd.copy:
   ru: "Копировать"
   fr: "Copier"
   ko: "복사"
+  th: "คัดลอก"
   hu: Másolás
 cmd.cut:
   en: Cut
@@ -1836,6 +2043,7 @@ cmd.cut:
   ru: "Вырезать"
   fr: "Couper"
   ko: "잘라내기"
+  th: "ตัด"
   hu: Kivágás
 cmd.paste:
   en: Paste
@@ -1848,6 +2056,7 @@ cmd.paste:
   ru: "Вставить"
   fr: "Coller"
   ko: "붙여넣기"
+  th: "วาง"
   hu: Beillesztés
 cmd.delete:
   en: Delete
@@ -1860,6 +2069,7 @@ cmd.delete:
   ru: "Удалить"
   fr: "Supprimer"
   ko: "삭제"
+  th: "ลบ"
   hu: Törlés
 cmd.delete_permanently:
   en: Delete permanently
@@ -1872,6 +2082,7 @@ cmd.delete_permanently:
   ru: "Удалить окончательно"
   fr: "Supprimer définitivement"
   ko: "영구 삭제"
+  th: "ลบถาวร"
   hu: Végleges törlés
 cmd.rename:
   en: Rename
@@ -1884,6 +2095,7 @@ cmd.rename:
   ru: "Переименовать"
   fr: "Renommer"
   ko: "이름 바꾸기"
+  th: "เปลี่ยนชื่อ"
   hu: Átnevezés
 cmd.new_folder:
   en: New folder
@@ -1896,6 +2108,7 @@ cmd.new_folder:
   ru: "Новая папка"
   fr: "Nouveau dossier"
   ko: "새 폴더"
+  th: "โฟลเดอร์ใหม่"
   hu: Új mappa
 cmd.undo:
   en: Undo
@@ -1908,6 +2121,7 @@ cmd.undo:
   ru: "Отменить"
   fr: "Annuler"
   ko: "실행 취소"
+  th: "เลิกทำ"
   hu: Visszavonás
 cmd.redo:
   en: Redo
@@ -1920,6 +2134,7 @@ cmd.redo:
   ru: "Вернуть"
   fr: "Rétablir"
   ko: "다시 실행"
+  th: "ทำซ้ำ"
   hu: Mégis
 cmd.view_details:
   en: Details view
@@ -1932,6 +2147,7 @@ cmd.view_details:
   ru: "Вид «Таблица»"
   fr: "Affichage Détails"
   ko: "자세히 보기"
+  th: "มุมมองรายละเอียด"
   hu: Részletes nézet
 cmd.view_icons_extra_large:
   en: Extra large icons view
@@ -1944,6 +2160,7 @@ cmd.view_icons_extra_large:
   ru: "Вид «Огромные значки»"
   fr: "Affichage Très grandes icônes"
   ko: "아주 큰 아이콘 보기"
+  th: "มุมมองไอคอนขนาดใหญ่พิเศษ"
   hu: Extra nagy ikonok
 cmd.view_icons:
   en: Large icons view
@@ -1956,6 +2173,7 @@ cmd.view_icons:
   ru: "Вид «Крупные значки»"
   fr: "Affichage Grandes icônes"
   ko: "큰 아이콘 보기"
+  th: "มุมมองไอคอนขนาดใหญ่"
   hu: Nagy ikonok
 cmd.view_icons_medium:
   en: Medium icons view
@@ -1968,6 +2186,7 @@ cmd.view_icons_medium:
   ru: "Вид «Обычные значки»"
   fr: "Affichage Icônes moyennes"
   ko: "보통 아이콘 보기"
+  th: "มุมมองไอคอนขนาดกลาง"
   hu: Közepes ikonok
 cmd.view_icons_small:
   en: Small icons view
@@ -1980,7 +2199,21 @@ cmd.view_icons_small:
   ru: "Вид «Мелкие значки»"
   fr: "Affichage Petites icônes"
   ko: "작은 아이콘 보기"
+  th: "มุมมองไอคอนขนาดเล็ก"
   hu: Kis ikonok
+cmd.view_list:
+  en: "List view"
+  zh-TW: "清單檢視"
+  zh-CN: "列表视图"
+  de: "Ansicht „Liste“"
+  es: "Vista Lista"
+  pt-BR: "Exibição de lista"
+  ja: "一覧表示"
+  ru: "Вид «Список»"
+  fr: "Affichage Liste"
+  ko: "목록 보기"
+  th: "มุมมองรายการ"
+  hu: Listanézet
 cmd.view_columns:
   en: Columns view
   zh-TW: 欄位檢視
@@ -1992,6 +2225,7 @@ cmd.view_columns:
   ru: "Вид «Столбцы»"
   fr: "Affichage Colonnes"
   ko: "열 보기"
+  th: "มุมมองคอลัมน์"
   hu: Oszlopos nézet
 cmd.view_photos:
   en: "Photos view"
@@ -2004,6 +2238,7 @@ cmd.view_photos:
   ru: "Вид «Фото»"
   fr: "Affichage Photos"
   ko: "사진 보기"
+  th: "มุมมองรูปภาพ"
   hu: Fotónézet
 cmd.toggle_tree:
   en: Expand folders in the list
@@ -2016,6 +2251,7 @@ cmd.toggle_tree:
   ru: "Раскрывать папки в списке"
   fr: "Développer les dossiers dans la liste"
   ko: "목록에서 폴더 펼치기"
+  th: "ขยายโฟลเดอร์ในรายการ"
   hu: Mappák kibontása a listában
 cmd.quick_look:
   en: Quick Look
@@ -2028,6 +2264,7 @@ cmd.quick_look:
   ru: "Быстрый просмотр"
   fr: "Aperçu rapide"
   ko: "빠른 미리 보기"
+  th: "Quick Look"
   hu: Gyorsnézet
 cmd.select_all:
   en: Select all
@@ -2040,7 +2277,34 @@ cmd.select_all:
   ru: "Выделить все"
   fr: "Tout sélectionner"
   ko: "모두 선택"
+  th: "เลือกทั้งหมด"
   hu: Az összes kijelölése
+cmd.fit_columns:
+  en: Size all columns to fit
+  zh-TW: 調整所有欄位寬度以符合內容
+  zh-CN: 调整所有列宽以适应内容
+  de: Alle Spalten an Inhalt anpassen
+  es: Ajustar todas las columnas al contenido
+  pt-BR: Ajustar todas as colunas ao conteúdo
+  ja: すべての列の幅を内容に合わせる
+  ru: "Подогнать ширину всех столбцов под содержимое"
+  fr: "Ajuster toutes les colonnes au contenu"
+  ko: "모든 열 너비를 내용에 맞추기"
+  th: "ปรับขนาดทุกคอลัมน์ให้พอดี"
+  hu: Minden oszlop méretezése a tartalomhoz
+cmd.invert_selection:
+  en: Invert selection
+  zh-TW: 反向選取
+  zh-CN: 反向选择
+  de: Auswahl umkehren
+  es: Invertir selección
+  pt-BR: Inverter seleção
+  ja: 選択の切り替え
+  ru: "Обратить выделение"
+  fr: "Inverser la sélection"
+  ko: "선택 영역 반전"
+  th: "สลับการเลือก"
+  hu: Kijelölés megfordítása
 cmd.open_in_split:
   en: Open folder in split pane
   zh-TW: 在分割窗格開啟資料夾
@@ -2052,6 +2316,7 @@ cmd.open_in_split:
   ru: "Открыть папку в разделённой панели"
   fr: "Ouvrir le dossier dans le volet divisé"
   ko: "폴더를 분할 창에서 열기"
+  th: "เปิดโฟลเดอร์ในบานหน้าต่างแยก"
   hu: Mappa megnyitása osztott panelen
 cmd.open_in_new_tab:
   en: Open in new tab
@@ -2064,6 +2329,7 @@ cmd.open_in_new_tab:
   ru: "Открыть в новой вкладке"
   fr: "Ouvrir dans un nouvel onglet"
   ko: "새 탭에서 열기"
+  th: "เปิดในแท็บใหม่"
   hu: Megnyitás új lapon
 cmd.open_location:
   en: Open file location
@@ -2076,6 +2342,7 @@ cmd.open_location:
   ru: "Расположение файла"
   fr: "Ouvrir l'emplacement du fichier"
   ko: "파일 위치 열기"
+  th: "เปิดตำแหน่งไฟล์"
   hu: Fájl helyének megnyitása
 cmd.focus_next_stop:
   en: Move to the next control
@@ -2088,6 +2355,7 @@ cmd.focus_next_stop:
   ru: "Перейти к следующему элементу управления"
   fr: "Passer au contrôle suivant"
   ko: "다음 컨트롤로 이동"
+  th: "ไปที่ตัวควบคุมถัดไป"
   hu: Ugrás a következő vezérlőre
 cmd.focus_prev_stop:
   en: Move to the previous control
@@ -2100,6 +2368,7 @@ cmd.focus_prev_stop:
   ru: "Перейти к предыдущему элементу управления"
   fr: "Passer au contrôle précédent"
   ko: "이전 컨트롤로 이동"
+  th: "ไปที่ตัวควบคุมก่อนหน้า"
   hu: Ugrás az előző vezérlőre
 cmd.focus_other_pane:
   en: Switch to the other pane
@@ -2112,6 +2381,7 @@ cmd.focus_other_pane:
   ru: "Переключиться на другую панель"
   fr: "Passer à l'autre volet"
   ko: "다른 창으로 전환"
+  th: "สลับไปที่บานหน้าต่างอีกด้าน"
   hu: Váltás a másik panelre
 cmd.copy_to_peer:
   en: Copy to the other pane
@@ -2124,6 +2394,7 @@ cmd.copy_to_peer:
   ru: "Копировать в другую панель"
   fr: "Copier vers l'autre volet"
   ko: "다른 창으로 복사"
+  th: "คัดลอกไปยังบานหน้าต่างอีกด้าน"
   hu: Másolás a másik panelre
 cmd.move_to_peer:
   en: Move to the other pane
@@ -2136,6 +2407,7 @@ cmd.move_to_peer:
   ru: "Переместить в другую панель"
   fr: "Déplacer vers l'autre volet"
   ko: "다른 창으로 이동"
+  th: "ย้ายไปยังบานหน้าต่างอีกด้าน"
   hu: Áthelyezés a másik panelre
 # ─── Arranging the window's regions (layout.rs): the navigation group, the pane bar, the sidebar
 layout.back:
@@ -2149,6 +2421,7 @@ layout.back:
   ru: "Назад"
   fr: "Précédent"
   ko: "뒤로"
+  th: "ย้อนกลับ"
   hu: Vissza
 layout.forward:
   en: "Forward"
@@ -2161,6 +2434,7 @@ layout.forward:
   ru: "Вперед"
   fr: "Suivant"
   ko: "앞으로"
+  th: "ไปข้างหน้า"
   hu: Előre
 layout.refresh:
   en: "Refresh"
@@ -2173,6 +2447,7 @@ layout.refresh:
   ru: "Обновить"
   fr: "Actualiser"
   ko: "새로 고침"
+  th: "รีเฟรช"
   hu: Frissítés
 layout.edit:
   en: "Edit layout"
@@ -2185,7 +2460,22 @@ layout.edit:
   ru: "Изменить макет"
   fr: "Modifier la disposition"
   ko: "레이아웃 편집"
+  th: "แก้ไขเลย์เอาต์"
   hu: Elrendezés szerkesztése
+# The button that collapses and expands the sidebar, as the layout's menus name it (#948).
+layout.sidebar_toggle:
+  en: "Sidebar button"
+  zh-TW: "側邊欄按鈕"
+  zh-CN: "侧边栏按钮"
+  de: "Seitenleisten-Schaltfläche"
+  es: "Botón de la barra lateral"
+  pt-BR: "Botão da barra lateral"
+  ja: "サイドバーのボタン"
+  ru: "Кнопка боковой панели"
+  fr: "Bouton de la barre latérale"
+  ko: "사이드바 버튼"
+  th: "ปุ่มแถบด้านข้าง"
+  hu: Oldalsáv gombja
 layout.edit_menu:
   en: "Edit layout…"
   zh-TW: "編輯版面…"
@@ -2197,6 +2487,7 @@ layout.edit_menu:
   ru: "Изменить макет…"
   fr: "Modifier la disposition…"
   ko: "레이아웃 편집…"
+  th: "แก้ไขเลย์เอาต์…"
   hu: Elrendezés szerkesztése…
 layout.done:
   en: "Done"
@@ -2209,6 +2500,7 @@ layout.done:
   ru: "Готово"
   fr: "Terminé"
   ko: "완료"
+  th: "เสร็จสิ้น"
   hu: Kész
 layout.tip:
   en: "Drag the buttons to move them; Esc cancels."
@@ -2221,6 +2513,7 @@ layout.tip:
   ru: "Перетаскивайте кнопки, чтобы переместить их; Esc — отмена."
   fr: "Faites glisser les boutons pour les déplacer ; Échap annule."
   ko: "단추를 끌어 이동합니다. Esc 키를 누르면 취소됩니다."
+  th: "ลากปุ่มเพื่อย้ายตำแหน่ง กด Esc เพื่อยกเลิก"
   hu: Húzza a gombokat az áthelyezéshez; az Esc megszakítja.
 layout.unshown:
   en: "Not shown here now"
@@ -2233,6 +2526,7 @@ layout.unshown:
   ru: "Сейчас здесь не показано"
   fr: "Non affiché ici actuellement"
   ko: "현재 여기에 표시되지 않음"
+  th: "ไม่แสดงที่นี่ในขณะนี้"
   hu: Most itt nem látszik
 layout.tag_selection:
   en: "With a selection"
@@ -2245,6 +2539,7 @@ layout.tag_selection:
   ru: "При выделении"
   fr: "Avec une sélection"
   ko: "선택했을 때"
+  th: "เมื่อมีรายการที่เลือก"
   hu: Kijelöléskor
 layout.tag_split:
   en: "In split view"
@@ -2257,6 +2552,7 @@ layout.tag_split:
   ru: "В режиме двух панелей"
   fr: "En affichage divisé"
   ko: "분할 보기일 때"
+  th: "ในมุมมองแยก"
   hu: Osztott nézetben
 layout.tag_paste:
   en: "With something to paste"
@@ -2269,6 +2565,7 @@ layout.tag_paste:
   ru: "Когда есть что вставить"
   fr: "Avec quelque chose à coller"
   ko: "붙여넣을 항목이 있을 때"
+  th: "เมื่อมีสิ่งที่จะวาง"
   hu: Ha van mit beilleszteni
 layout.tag_more:
   en: "In “⋯” now"
@@ -2281,6 +2578,7 @@ layout.tag_more:
   ru: "Сейчас в «⋯»"
   fr: "Dans « ⋯ » actuellement"
   ko: "현재 “⋯” 안에 있음"
+  th: "ขณะนี้อยู่ใน “⋯”"
   hu: Most a „⋯” alatt
 layout.tray:
   en: "Hidden items"
@@ -2293,6 +2591,7 @@ layout.tray:
   ru: "Скрытые элементы"
   fr: "Éléments masqués"
   ko: "숨긴 항목"
+  th: "รายการที่ซ่อน"
   hu: Rejtett elemek
 layout.tray_empty:
   en: "Drag an item here to hide it"
@@ -2305,6 +2604,7 @@ layout.tray_empty:
   ru: "Перетащите сюда элемент, чтобы скрыть его"
   fr: "Faites glisser un élément ici pour le masquer"
   ko: "여기로 항목을 끌어 놓으면 숨겨집니다"
+  th: "ลากรายการมาที่นี่เพื่อซ่อน"
   hu: Húzzon ide egy elemet az elrejtéshez
 layout.scene:
   en: "Preview the pane bar"
@@ -2317,6 +2617,7 @@ layout.scene:
   ru: "Предпросмотр панели действий"
   fr: "Aperçu de la barre du volet"
   ko: "창 막대 미리 보기"
+  th: "แสดงตัวอย่างแถบบานหน้าต่าง"
   hu: A panelsáv előnézete
 layout.scene_all:
   en: "All buttons"
@@ -2329,6 +2630,7 @@ layout.scene_all:
   ru: "Все кнопки"
   fr: "Tous les boutons"
   ko: "모든 단추"
+  th: "ทุกปุ่ม"
   hu: Minden gomb
 layout.scene_plain:
   en: "Nothing selected"
@@ -2341,6 +2643,7 @@ layout.scene_plain:
   ru: "Ничего не выбрано"
   fr: "Rien de sélectionné"
   ko: "선택 안 함"
+  th: "ไม่ได้เลือกอะไร"
   hu: Nincs kijelölés
 layout.scene_selected:
   en: "Files selected"
@@ -2353,6 +2656,7 @@ layout.scene_selected:
   ru: "Выбраны файлы"
   fr: "Fichiers sélectionnés"
   ko: "파일을 선택했을 때"
+  th: "เลือกไฟล์อยู่"
   hu: Fájlok kijelölve
 layout.scene_split:
   en: "Selected in split view"
@@ -2365,6 +2669,7 @@ layout.scene_split:
   ru: "Выбрано в режиме двух панелей"
   fr: "Sélection en affichage divisé"
   ko: "분할 보기에서 선택했을 때"
+  th: "เลือกอยู่ในมุมมองแยก"
   hu: Kijelölve osztott nézetben
 layout.hidden_tag:
   en: "Hidden, click to show"
@@ -2377,6 +2682,7 @@ layout.hidden_tag:
   ru: "Скрыто, щелкните, чтобы показать"
   fr: "Masqué, cliquez pour afficher"
   ko: "숨김, 클릭하여 표시"
+  th: "ซ่อนอยู่ คลิกเพื่อแสดง"
   hu: Rejtett, kattintson a megjelenítéshez
 layout.path_box:
   en: "Path"
@@ -2389,6 +2695,7 @@ layout.path_box:
   ru: "Путь"
   fr: "Chemin"
   ko: "경로"
+  th: "พาธ"
   hu: Elérési út
 layout.drop_here:
   en: "Drop here"
@@ -2401,6 +2708,7 @@ layout.drop_here:
   ru: "Отпустите здесь"
   fr: "Déposer ici"
   ko: "여기에 놓기"
+  th: "วางที่นี่"
   hu: Ide ejthető
 layout.cant_hide:
   en: "%{name} can't be hidden"
@@ -2413,6 +2721,7 @@ layout.cant_hide:
   ru: "«%{name}» нельзя скрыть"
   fr: "%{name} ne peut pas être masqué"
   ko: "%{name}은(는) 숨길 수 없습니다"
+  th: "ไม่สามารถซ่อน %{name} ได้"
   hu: "%{name} nem rejthető el"
 layout.reset_all:
   en: "Reset all"
@@ -2425,6 +2734,7 @@ layout.reset_all:
   ru: "Сбросить все"
   fr: "Tout réinitialiser"
   ko: "모두 초기화"
+  th: "รีเซ็ตทั้งหมด"
   hu: Összes visszaállítása
 layout.reset_all_done:
   en: "Layout reset"
@@ -2437,19 +2747,21 @@ layout.reset_all_done:
   ru: "Макет сброшен"
   fr: "Disposition réinitialisée"
   ko: "레이아웃을 초기화했습니다"
+  th: "รีเซ็ตเลย์เอาต์แล้ว"
   hu: Elrendezés visszaállítva
 layout.strip_place:
-  en: "Tabs on top"
-  zh-TW: "上方分頁的位置"
-  zh-CN: "顶部标签页的位置"
-  de: "Tabs oben"
-  es: "Pestañas arriba"
-  pt-BR: "Abas no topo"
-  ja: "上部のタブの位置"
-  ru: "Вкладки сверху"
-  fr: "Onglets en haut"
-  ko: "위쪽 탭의 위치"
-  hu: Lapok felül
+  en: "Tabs"
+  zh-TW: "分頁位置"
+  zh-CN: "标签页位置"
+  de: "Registerkarten"
+  es: "Pestañas"
+  pt-BR: "Abas"
+  ja: "タブの位置"
+  ru: "Вкладки"
+  fr: "Onglets"
+  ko: "탭 위치"
+  th: "ตำแหน่งแท็บ"
+  hu: Lapok
 layout.bin:
   en: "Drop here to hide"
   zh-TW: "拖到這裡隱藏"
@@ -2461,6 +2773,7 @@ layout.bin:
   ru: "Отпустите здесь, чтобы скрыть"
   fr: "Déposer ici pour masquer"
   ko: "여기에 놓으면 숨겨집니다"
+  th: "วางที่นี่เพื่อซ่อน"
   hu: Ide ejtve elrejti
 layout.nav_group:
   en: "Navigation buttons"
@@ -2473,6 +2786,7 @@ layout.nav_group:
   ru: "Кнопки навигации"
   fr: "Boutons de navigation"
   ko: "탐색 단추"
+  th: "ปุ่มนำทาง"
   hu: Navigációs gombok
 layout.region_sidebar:
   en: "Sidebar sections"
@@ -2485,6 +2799,7 @@ layout.region_sidebar:
   ru: "Разделы боковой панели"
   fr: "Sections de la barre latérale"
   ko: "사이드바 섹션"
+  th: "ส่วนของแถบด้านข้าง"
   hu: Oldalsáv szakaszai
 layout.region_actions:
   en: "Pane bar buttons"
@@ -2497,6 +2812,7 @@ layout.region_actions:
   ru: "Кнопки панели действий"
   fr: "Boutons de la barre du volet"
   ko: "창 막대 단추"
+  th: "ปุ่มบนแถบบานหน้าต่าง"
   hu: Panelsáv gombjai
 layout.region_tools:
   en: "View tools"
@@ -2509,6 +2825,7 @@ layout.region_tools:
   ru: "Инструменты вида"
   fr: "Outils d'affichage"
   ko: "보기 도구"
+  th: "เครื่องมือมุมมอง"
   hu: Nézet eszközei
 layout.place_sidebar_top:
   en: "Sidebar's top row"
@@ -2521,6 +2838,7 @@ layout.place_sidebar_top:
   ru: "Верхняя строка боковой панели"
   fr: "Ligne du haut de la barre latérale"
   ko: "사이드바 맨 위 줄"
+  th: "แถวบนสุดของแถบด้านข้าง"
   hu: Az oldalsáv felső sora
 layout.place_pane_bar:
   en: "Pane bar"
@@ -2533,6 +2851,7 @@ layout.place_pane_bar:
   ru: "Панель действий"
   fr: "Barre du volet"
   ko: "창 막대"
+  th: "แถบบานหน้าต่าง"
   hu: Panelsáv
 layout.place_title_bar:
   en: "Title bar"
@@ -2545,6 +2864,7 @@ layout.place_title_bar:
   ru: "Строка заголовка"
   fr: "Barre de titre"
   ko: "제목 표시줄"
+  th: "แถบชื่อเรื่อง"
   hu: Címsor
 layout.place_own_row:
   en: "Row of their own"
@@ -2557,6 +2877,7 @@ layout.place_own_row:
   ru: "Отдельная строка"
   fr: "Ligne dédiée"
   ko: "별도의 줄"
+  th: "แถวแยกต่างหาก"
   hu: Saját sor
 layout.peer:
   en: "Copy to and Move to the other side"
@@ -2569,6 +2890,7 @@ layout.peer:
   ru: "Копировать и переместить на другую сторону"
   fr: "Copier vers et Déplacer vers l'autre côté"
   ko: "반대쪽으로 복사 및 이동"
+  th: "คัดลอกไปและย้ายไปยังอีกด้าน"
   hu: Másolás és áthelyezés a másik oldalra
 layout.view:
   en: "View switcher"
@@ -2581,6 +2903,7 @@ layout.view:
   ru: "Переключатель вида"
   fr: "Sélecteur d'affichage"
   ko: "보기 전환"
+  th: "ตัวสลับมุมมอง"
   hu: Nézetváltó
 layout.preview:
   en: "Preview pane"
@@ -2593,6 +2916,7 @@ layout.preview:
   ru: "Область просмотра"
   fr: "Volet d'aperçu"
   ko: "미리 보기 창"
+  th: "บานหน้าต่างแสดงตัวอย่าง"
   hu: Előnézeti panel
 layout.split:
   en: "Split view"
@@ -2605,6 +2929,7 @@ layout.split:
   ru: "Две панели"
   fr: "Affichage divisé"
   ko: "분할 보기"
+  th: "มุมมองแยก"
   hu: Osztott nézet
 layout.move_up:
   en: "Move up"
@@ -2617,6 +2942,7 @@ layout.move_up:
   ru: "Вверх"
   fr: "Monter"
   ko: "위로 이동"
+  th: "ย้ายขึ้น"
   hu: Mozgatás fel
 layout.move_down:
   en: "Move down"
@@ -2629,6 +2955,7 @@ layout.move_down:
   ru: "Вниз"
   fr: "Descendre"
   ko: "아래로 이동"
+  th: "ย้ายลง"
   hu: Mozgatás le
 layout.move_left:
   en: "Move left"
@@ -2641,6 +2968,7 @@ layout.move_left:
   ru: "Влево"
   fr: "Déplacer vers la gauche"
   ko: "왼쪽으로 이동"
+  th: "ย้ายไปทางซ้าย"
   hu: Mozgatás balra
 layout.move_right:
   en: "Move right"
@@ -2653,6 +2981,7 @@ layout.move_right:
   ru: "Вправо"
   fr: "Déplacer vers la droite"
   ko: "오른쪽으로 이동"
+  th: "ย้ายไปทางขวา"
   hu: Mozgatás jobbra
 layout.hide_item:
   en: "Hide “%{name}”"
@@ -2665,6 +2994,7 @@ layout.hide_item:
   ru: "Скрыть «%{name}»"
   fr: "Masquer « %{name} »"
   ko: "“%{name}” 숨기기"
+  th: "ซ่อน “%{name}”"
   hu: "„%{name}” elrejtése"
 layout.show_hidden:
   en: "Show hidden items"
@@ -2677,6 +3007,7 @@ layout.show_hidden:
   ru: "Показать скрытые элементы"
   fr: "Afficher les éléments masqués"
   ko: "숨긴 항목 표시"
+  th: "แสดงรายการที่ซ่อน"
   hu: Rejtett elemek megjelenítése
 layout.reset_nav:
   en: "Reset navigation buttons"
@@ -2689,6 +3020,7 @@ layout.reset_nav:
   ru: "Сбросить кнопки навигации"
   fr: "Réinitialiser les boutons de navigation"
   ko: "탐색 단추 초기화"
+  th: "รีเซ็ตปุ่มนำทาง"
   hu: Navigációs gombok visszaállítása
 layout.reset_pane_bar:
   en: "Reset pane bar"
@@ -2701,6 +3033,7 @@ layout.reset_pane_bar:
   ru: "Сбросить панель действий"
   fr: "Réinitialiser la barre du volet"
   ko: "창 막대 초기화"
+  th: "รีเซ็ตแถบบานหน้าต่าง"
   hu: Panelsáv visszaállítása
 layout.reset_sidebar:
   en: "Reset sidebar sections"
@@ -2713,6 +3046,7 @@ layout.reset_sidebar:
   ru: "Сбросить разделы боковой панели"
   fr: "Réinitialiser les sections de la barre latérale"
   ko: "사이드바 섹션 초기화"
+  th: "รีเซ็ตส่วนของแถบด้านข้าง"
   hu: Oldalsáv szakaszainak visszaállítása
 layout.nav_reset:
   en: "Navigation buttons reset"
@@ -2725,6 +3059,7 @@ layout.nav_reset:
   ru: "Кнопки навигации сброшены"
   fr: "Boutons de navigation réinitialisés"
   ko: "탐색 단추를 초기화했습니다"
+  th: "รีเซ็ตปุ่มนำทางแล้ว"
   hu: Navigációs gombok visszaállítva
 layout.pane_bar_reset:
   en: "Pane bar reset"
@@ -2737,6 +3072,7 @@ layout.pane_bar_reset:
   ru: "Панель действий сброшена"
   fr: "Barre du volet réinitialisée"
   ko: "창 막대를 초기화했습니다"
+  th: "รีเซ็ตแถบบานหน้าต่างแล้ว"
   hu: Panelsáv visszaállítva
 layout.sidebar_reset:
   en: "Sidebar sections reset"
@@ -2749,6 +3085,7 @@ layout.sidebar_reset:
   ru: "Разделы боковой панели сброшены"
   fr: "Sections de la barre latérale réinitialisées"
   ko: "사이드바 섹션을 초기화했습니다"
+  th: "รีเซ็ตส่วนของแถบด้านข้างแล้ว"
   hu: Oldalsáv szakaszai visszaállítva
 layout.to_pane_bar:
   en: "Move to pane bar"
@@ -2761,6 +3098,7 @@ layout.to_pane_bar:
   ru: "Переместить на панель действий"
   fr: "Déplacer vers la barre du volet"
   ko: "창 막대로 이동"
+  th: "ย้ายไปที่แถบบานหน้าต่าง"
   hu: Áthelyezés a panelsávra
 layout.to_sidebar:
   en: "Move to sidebar"
@@ -2773,6 +3111,7 @@ layout.to_sidebar:
   ru: "Переместить на боковую панель"
   fr: "Déplacer vers la barre latérale"
   ko: "사이드바로 이동"
+  th: "ย้ายไปที่แถบด้านข้าง"
   hu: Áthelyezés az oldalsávba
 layout.moved:
   en: "%{name}, %{position}"
@@ -2785,6 +3124,7 @@ layout.moved:
   ru: "%{name}, %{position}"
   fr: "%{name}, %{position}"
   ko: "%{name}, %{position}"
+  th: "%{name}, %{position}"
   hu: "%{name}, %{position}"
 layout.hidden_done:
   en: "%{name} hidden"
@@ -2797,6 +3137,7 @@ layout.hidden_done:
   ru: "«%{name}» скрыто"
   fr: "%{name} masqué"
   ko: "%{name}을(를) 숨겼습니다"
+  th: "ซ่อน %{name} แล้ว"
   hu: "%{name} elrejtve"
 layout.shown_done:
   en: "%{name} shown"
@@ -2809,4 +3150,5 @@ layout.shown_done:
   ru: "«%{name}» показано"
   fr: "%{name} affiché"
   ko: "%{name}을(를) 표시했습니다"
+  th: "แสดง %{name} แล้ว"
   hu: "%{name} megjelenítve"

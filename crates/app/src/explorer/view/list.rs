@@ -26,9 +26,9 @@ use super::super::{
 };
 use super::accept_drops_into;
 use super::cells::{
-    KnownHere, NamePress, cloud_badge, copy_flash, date_cell, entry_visual, folder_with_pictures,
-    hit_location, kind_icon, listed_visual, lists_shares, location_box, name_cell, names_in,
-    rename_box_h, row_wash, size_cell, video_badge,
+    KnownHere, NamePress, RenamePlace, cloud_badge, copy_flash, date_cell, entry_visual,
+    folder_with_pictures, hit_location, kind_icon, listed_visual, lists_shares, location_box,
+    name_cell, names_in, rename_box_h, row_wash, size_cell, video_badge, with_app_badge,
 };
 use crate::a11y::A11yExt as _;
 use crate::assets::Icon;
@@ -44,7 +44,7 @@ use crate::theme;
 /// It's added as blank trailing list items (see [`tail_items`]), not as bottom padding:
 /// `uniform_list` only draws rows inside its padded area, so padding would leave a blank band at
 /// the bottom of the list at every scroll position, not just after the last row.
-fn list_tail() -> gpui::Pixels {
+pub(super) fn list_tail() -> gpui::Pixels {
     crate::theme::scaled_px(96.)
 }
 
@@ -58,9 +58,38 @@ fn tail_items(item: Pixels) -> usize {
     (list_tail() / item).ceil() as usize
 }
 
-/// Scrollbar width (subtracted when computing grid columns)
-fn scrollbar_gutter() -> gpui::Pixels {
+/// Scrollbar width (subtracted when computing grid columns, and kept under the List view's rows)
+pub(super) fn scrollbar_gutter() -> gpui::Pixels {
     crate::theme::scaled_px(12.)
+}
+
+/// The icon grid across a list `width` wide, for tiles `tile` wide: how many columns, the space
+/// left of the first one, and the extra space between two columns. The sides stay the same
+/// (#854). As many columns fit as with a scrollbar's width each side (so the overlay scrollbar
+/// never covers a tile); what they leave over first widens the sides to the list's inset, where
+/// Details rows start (#448), then goes between the columns, up to a quarter tile each, rather
+/// than to the sides, where it made the margins up to half a tile wider than File Explorer's.
+/// Only what is left beyond that is shared by the sides.
+pub(crate) fn grid_columns(
+    width: gpui::Pixels,
+    tile: gpui::Pixels,
+) -> (usize, gpui::Pixels, gpui::Pixels) {
+    let side = scrollbar_gutter();
+    let room = (width - side * 2.).max(px(0.));
+    let cols = ((room / tile).floor() as usize).max(1);
+    let spare = (room - tile * cols as f32).max(px(0.));
+    // Whole pixels throughout, so columns don't land between device pixels.
+    let pad = (spare / 2.)
+        .min((theme::list_inset() - side).max(px(0.)))
+        .floor();
+    let spare = spare - pad * 2.;
+    let gap = if cols > 1 {
+        (spare / (cols - 1) as f32).min(tile / 4.).floor()
+    } else {
+        px(0.)
+    };
+    let rest = spare - gap * (cols - 1) as f32;
+    (cols, side + pad + (rest / 2.).floor(), gap)
 }
 
 gpui::actions!(
@@ -98,7 +127,11 @@ impl Explorer {
         let Some(failed) = &self.failed else {
             return Vec::new();
         };
-        let [action, up, edit] = &self.failed_keys;
+        let [action, up, edit, retry] = &self.failed_keys;
+        // Asking for access (#1085): Continue and Retry only.
+        if matches!(self.error_action, Some(ErrorAction::GetAccess { .. })) {
+            return vec![action.clone(), retry.clone()];
+        }
         let mut out = vec![action.clone()];
         if arke_core::path::parent(&failed.path).is_some() {
             out.push(up.clone());
@@ -107,12 +140,12 @@ impl Explorer {
         out
     }
 
-    /// What that page's button `ix` does (0 Retry or Sign in, 1 Up, 2 Edit path), clicked or
-    /// pressed from the keyboard.
+    /// What that page's button `ix` does (0 Retry, Sign in or Get access, 1 Up, 2 Edit path, 3
+    /// Retry beside Get access), clicked or pressed from the keyboard.
     fn press_failed(&mut self, ix: usize, window: &mut Window, cx: &mut Context<Self>) {
         match ix {
             0 if self.error_action.is_some() => self.run_error_action(window, cx),
-            0 => {
+            0 | 3 => {
                 if let Some(path) = self.failed.as_ref().map(|f| f.path.clone()) {
                     self.navigate(path, NavKind::New, cx);
                 }
@@ -441,7 +474,7 @@ impl Explorer {
                 entry,
                 rename_input,
                 self.shown_name_of(entry),
-                true,
+                RenamePlace::Row,
                 Some(press),
                 rename_box_h(self.row_height()),
             ))
@@ -464,7 +497,8 @@ impl Explorer {
             })
     }
 
-    /// `tips`: which of the rows get a tooltip with their whole name (column view names cut off).
+    /// `tips`: which of the rows get a tooltip with their whole name (names cut off in the column
+    /// view and the List view).
     pub(in crate::explorer) fn render_rows(
         &mut self,
         range: Range<usize>,
@@ -487,12 +521,15 @@ impl Explorer {
         let cut = self.cut_flags(&visible, cx);
         let flash = self.copy_flash_flags(&visible, cx);
         let images = self.media_for(&entries, range.clone(), false, cx);
+        let badges = self.badges_for(&entries, range.clone(), &images, theme::icon(), cx);
         let known = self.known_folders(self.current_path(), &entries, range.clone(), cx);
         let renaming = self
             .renaming
             .as_ref()
             .map(|r| (Arc::clone(&r.name), (r.input.clone(), r.problem)));
         let columns = self.columns_active();
+        // The List view's rows are the name alone.
+        let cells = !columns && !self.flow_active();
         let rows = range
             .filter_map(|ix| entries.get(ix).map(|entry| (ix, entry)))
             .enumerate()
@@ -535,14 +572,18 @@ impl Explorer {
                             .child(self.tree_lead(
                                 ix,
                                 entry,
-                                listed_visual(
-                                    shares,
-                                    entry,
-                                    known.get(k).copied().flatten(),
-                                    image,
+                                with_app_badge(
+                                    listed_visual(
+                                        shares,
+                                        entry,
+                                        known.get(k).copied().flatten(),
+                                        image,
+                                        theme::icon(),
+                                        theme::icon(),
+                                        self.measured.ui_scale,
+                                    ),
+                                    badges.get(k).cloned().flatten(),
                                     theme::icon(),
-                                    theme::icon(),
-                                    self.measured.ui_scale,
                                 ),
                                 cx,
                             ))
@@ -555,9 +596,7 @@ impl Explorer {
                             )),
                     )
                     .when(columns, |d| d.children(Self::column_row_tail(entry)))
-                    .when(!columns, |d| {
-                        d.children(self.detail_cells(entry))
-                    })
+                    .when(cells, |d| d.children(self.detail_cells(entry)))
                     .children(ime_anchor)
                     .into_any_element()
             })
@@ -605,15 +644,15 @@ impl Explorer {
         );
         let key = |ix: usize| {
             entries.get(ix).and_then(|e| {
-                if allowed {
+                let key = if allowed {
                     folder_px
                         .filter(|_| known.as_ref().is_none_or(|here| here.of(e).is_none()))
                         .and_then(|px| MediaKey::folder_pictures(&dir, e, px))
                         .or_else(|| MediaKey::sized(&dir, e, thumb_px))
                 } else {
                     MediaKey::unread(&dir, e, thumb_px.is_some())
-                }
-                .map(|k| k.with_icon_px(icon_px))
+                };
+                key.map(|k| k.with_icon_px(icon_px))
             })
         };
         let keys: Vec<Option<MediaKey>> = range.clone().map(key).collect();
@@ -633,6 +672,50 @@ impl Explorer {
         // A thumbnail decoded for another icon size stands in until this size's arrives.
         keys.iter()
             .map(|k| k.as_ref().and_then(|k| media.get_or_nearby(k)))
+            .collect()
+    }
+
+    /// The default app's icon each item in `range` wears on Arke's own type icon (#280), once
+    /// loaded: only for items drawn with that icon (`images`, what [`Self::media_for`] gave for
+    /// the same range, has no picture for them), `icon` wide.
+    /// One badge per type and size is asked of the media cache, from Windows' associations alone,
+    /// so network shares get them too.
+    pub(crate) fn badges_for(
+        &mut self,
+        entries: &[Entry],
+        range: Range<usize>,
+        images: &[Option<Arc<RenderImage>>],
+        icon: Pixels,
+        cx: &mut Context<Self>,
+    ) -> Vec<Option<Arc<RenderImage>>> {
+        let Some(side) = super::cells::app_badge_side(icon) else {
+            return Vec::new();
+        };
+        let px = crate::media::icon_source_px(f32::from(side), self.measured.ui_scale);
+        let keys: Vec<Option<MediaKey>> = range
+            .enumerate()
+            .map(|(k, ix)| {
+                if images.get(k).is_some_and(Option::is_some) {
+                    return None;
+                }
+                entries.get(ix).and_then(|e| MediaKey::app_badge(e, px))
+            })
+            .collect();
+        // Most items on screen share a few types: each is asked once.
+        let mut wanted: Vec<MediaKey> = Vec::new();
+        for key in keys.iter().flatten() {
+            if !wanted.contains(key) {
+                wanted.push(key.clone());
+            }
+        }
+        if wanted.is_empty() {
+            return Vec::new();
+        }
+        let view = cx.entity_id();
+        self.media.update(cx, |m, cx| m.want(view, wanted, cx));
+        let media = self.media.read(cx);
+        keys.iter()
+            .map(|k| k.as_ref().and_then(|k| media.get(k)))
             .collect()
     }
 
@@ -686,12 +769,12 @@ impl Explorer {
         let rows: Vec<Range<usize>> = rows
             .map(|r| (r * cols).min(len)..((r + 1) * cols).min(len))
             .collect();
-        self.render_tile_rows(rows, focused, cx)
+        let row_h = self.tile().h;
+        self.render_tile_rows(rows, row_h, focused, cx)
     }
 
-    /// Rows of grid tiles: each row is a contiguous run of items (when grouped, a group's last row
-    /// may be partial).
-    /// A tile's name (two lines at most), or its rename box.
+    /// A tile's name (two lines at most), or its rename box: the whole name on as many lines as
+    /// it takes, over the tiles below (#982).
     fn tile_label(
         &self,
         ix: usize,
@@ -704,7 +787,7 @@ impl Explorer {
                 entry,
                 Some(rename),
                 SharedString::default(),
-                false,
+                RenamePlace::Tile,
                 None,
                 theme::s_24(),
             ),
@@ -762,13 +845,36 @@ impl Explorer {
             .and_then(|frame| video_badge(frame, tile.image, tile.icon, self.measured.ui_scale))
     }
 
+    /// Rows of grid tiles: each row is a contiguous run of items (when grouped, a group's last row
+    /// may be partial). `row_h` is how tall each tile is drawn: the tile's height, or in the
+    /// grouped grid what its row's whole-pixel slots add up to (up to a few pixels less), so no
+    /// tile reaches into the row below, where a click would land on it and a marquee on the row
+    /// below.
+    pub(in crate::explorer) fn render_tile_rows(
+        &mut self,
+        rows: Vec<Range<usize>>,
+        row_h: Pixels,
+        focused: bool,
+        cx: &mut Context<Self>,
+    ) -> Vec<AnyElement> {
+        let mut out = Vec::with_capacity(rows.len());
+        // A collapsed group between two rows leaves a gap: its items, maybe thousands, aren't
+        // drawn and must not be looked up (#1420).
+        for run in rows.chunk_by(|row, next| row.end == next.start) {
+            out.extend(self.render_tile_run(run, row_h, focused, cx));
+        }
+        out
+    }
+
     #[expect(
         clippy::too_many_lines,
         reason = "one tile's parts in order: picture, check box, badges, name, rename box"
     )]
-    pub(in crate::explorer) fn render_tile_rows(
+    /// [`Self::render_tile_rows`] for rows that follow one another without a gap.
+    fn render_tile_run(
         &mut self,
-        rows: Vec<Range<usize>>,
+        rows: &[Range<usize>],
+        row_h: Pixels,
         focused: bool,
         cx: &mut Context<Self>,
     ) -> Vec<AnyElement> {
@@ -785,6 +891,8 @@ impl Explorer {
         let cut = self.cut_flags(&names, cx);
         let flash = self.copy_flash_flags(&names, cx);
         let images = self.media_for(&entries, start..end, true, cx);
+        let tile = self.tile();
+        let app_badges = self.badges_for(&entries, start..end, &images, tile.icon, cx);
         let known_folders = self.known_folders(self.current_path(), &entries, start..end, cx);
         let cursor = self.cursor;
         let shares = lists_shares(self.current_path());
@@ -793,9 +901,8 @@ impl Explorer {
             .renaming
             .as_ref()
             .map(|r| (Arc::clone(&r.name), (r.input.clone(), r.problem)));
-        let tile = self.tile();
-        let left = self.measured.grid_left;
-        rows.into_iter()
+        let (left, gap) = (self.measured.grid_left, self.measured.grid_gap);
+        rows.iter()
             .map(|row| {
                 let tiles: Vec<AnyElement> = (row.start..row.end.min(entries.len()))
                     .map(|ix| {
@@ -833,7 +940,7 @@ impl Explorer {
                             .relative()
                             .group(Self::check_group(ix))
                             .w(tile.w)
-                            .h(tile.h)
+                            .h(row_h)
                             .flex_none()
                             .flex()
                             .flex_col()
@@ -865,14 +972,18 @@ impl Explorer {
                                         {
                                             folder_with_pictures(pictures, tile.icon)
                                         }
-                                        image => listed_visual(
-                                            shares,
-                                            entry,
-                                            known,
-                                            image,
-                                            tile.image,
+                                        image => with_app_badge(
+                                            listed_visual(
+                                                shares,
+                                                entry,
+                                                known,
+                                                image,
+                                                tile.image,
+                                                tile.icon,
+                                                self.measured.ui_scale,
+                                            ),
+                                            app_badges.get(k).cloned().flatten(),
                                             tile.icon,
-                                            self.measured.ui_scale,
                                         ),
                                     })
                                     .children(play),
@@ -885,16 +996,19 @@ impl Explorer {
                             .into_any_element()
                     })
                     .collect();
-                div().flex().pl(left).children(tiles).into_any_element()
+                div()
+                    .flex()
+                    .pl(left)
+                    .gap(gap)
+                    .children(tiles)
+                    .into_any_element()
             })
             .collect()
     }
 
     fn grid_list(&mut self, len: usize, focused: bool, cx: &mut Context<Self>) -> AnyElement {
         // The list's width as it was laid out last (the preview pane and the paper's margin left
-        // out; the pane's width less the margin before the first layout). The columns get what is
-        // left after a scrollbar's width on each side, so the overlay scrollbar never covers a
-        // tile; what they leave over is shared by both sides, centering the grid (#854).
+        // out; the pane's width less the margin before the first layout).
         let laid_out = self.list_bounds.get().size.width;
         let width = if laid_out > px(0.) {
             laid_out
@@ -902,10 +1016,10 @@ impl Explorer {
             self.measured.pane_width - layout::paper_margin()
         };
         let tile = self.tile();
-        let side = scrollbar_gutter();
-        let cols = (((width - side * 2.) / tile.w).floor() as usize).max(1);
+        let (cols, left, gap) = grid_columns(width, tile.w);
         self.measured.grid_cols = cols;
-        self.measured.grid_left = ((width - tile.w * cols as f32) / 2.).max(px(0.));
+        self.measured.grid_left = left;
+        self.measured.grid_gap = gap;
         if std::mem::take(&mut self.icons.recenter)
             && let Some(ix) = self.cursor
         {
@@ -917,9 +1031,11 @@ impl Explorer {
             || (len.div_ceil(self.measured.grid_cols), tile.h),
             |g| (g.slots.len(), super::super::groups::slot_height(tile.h)),
         );
+        let items = count + tail_items(item_h);
+        self.measured.laid_items = items;
         let list = uniform_list(
             "grid",
-            count + tail_items(item_h),
+            items,
             cx.processor(
                 move |this, range: Range<usize>, _window, cx| match this.grid_groups() {
                     Some(groups) => this.render_grouped_grid(&groups, range, focused, cx),
@@ -938,9 +1054,11 @@ impl Explorer {
     /// Details list (also the last column of the column view); when grouped, headers and items are
     /// laid out together.
     fn details_list(&mut self, len: usize, focused: bool, cx: &mut Context<Self>) -> AnyElement {
+        let items = self.display_len(len) + tail_items(self.row_height());
+        self.measured.laid_items = items;
         let list = uniform_list(
             "files",
-            self.display_len(len) + tail_items(self.row_height()),
+            items,
             cx.processor(
                 move |this, range: Range<usize>, window, cx| {
                     if let Some(groups) = this.groups() {
@@ -1101,8 +1219,28 @@ impl Explorer {
             || failed.path.display().to_string(),
             |n| n.to_string_lossy().into_owned(),
         );
+        // A folder the user may get into (#1085) isn't a failure: a page of its own.
+        if let Some(ErrorAction::GetAccess { asking, .. }) = &self.error_action {
+            return self.render_access_page(&name, *asking, cx);
+        }
         let has_parent = arke_core::path::parent(&failed.path).is_some();
         let login = matches!(self.error_action, Some(ErrorAction::Login(_)));
+        let unlock = matches!(self.error_action, Some(ErrorAction::Unlock(_)));
+        let first = outline_button(
+            "failed-retry",
+            Some(&self.failed_keys[0]),
+            if login {
+                t!("toast.login")
+            } else if unlock {
+                t!("toast.unlock")
+            } else {
+                t!("toast.retry")
+            },
+            cx.listener(|this, _: &ClickEvent, window, cx| {
+                this.press_failed(0, window, cx);
+            }),
+        )
+        .into_any_element();
         div()
             .flex_1()
             .flex()
@@ -1139,11 +1277,83 @@ impl Explorer {
                     .text_ellipsis_start()
                     .child(failed.path.display().to_string()),
             )
+            .child(self.failed_actions(first, has_parent, cx))
+            .into_any_element()
+    }
+
+    /// The page of a folder the user may get into (#1085), as File Explorer asks: not an error
+    /// but a permission to ask for. A lock on a tile, what is needed, what Continue does, and
+    /// two buttons: Continue (with the UAC shield; greyed out while the system's prompt is up)
+    /// and Retry. Up and Edit path are on the bar above already.
+    fn render_access_page(&self, name: &str, asking: bool, cx: &mut Context<Self>) -> AnyElement {
+        let tile = div()
+            .size(theme::scaled_px(56.))
+            .flex()
+            .items_center()
+            .justify_center()
+            .rounded(theme::r_12())
+            .bg(theme::card())
+            .border_1()
+            .border_color(theme::line())
+            .shadow(theme::elev_1())
+            .child(
+                svg()
+                    .path(Icon::Lock.path())
+                    .size(theme::s_24())
+                    .text_color(theme::text_muted()),
+            );
+        let continue_button =
+            crate::components::Button::new("failed-retry", t!("list.access_continue").into_owned())
+                .variant(crate::components::ButtonVariant::Primary)
+                .uac_shield()
+                .disabled(asking)
+                .track_focus(&self.failed_keys[0])
+                .key_stop()
+                .selector("failed-get-access")
+                .on_click(cx.listener(|this, _: &ClickEvent, window, cx| {
+                    this.press_failed(0, window, cx);
+                }));
+        // Retry: the folder may open without it (its permissions changed elsewhere).
+        let retry = div()
+            .debug_selector(|| "failed-reload".to_owned())
+            .child(outline_button(
+                "failed-reload",
+                Some(&self.failed_keys[3]),
+                t!("toast.retry"),
+                cx.listener(|this, _: &ClickEvent, w, cx| this.press_failed(3, w, cx)),
+            ));
+        div()
+            .flex_1()
+            .flex()
+            .flex_col()
+            .items_center()
+            .justify_center()
+            .px(theme::s_32())
+            .child(tile)
             .child(
                 div()
-                    .flex()
-                    .gap(theme::s_8())
+                    .mt(theme::s_16())
+                    .text_size(theme::fs_15())
+                    .font_weight(theme::FW_STRONG)
+                    .text_center()
+                    .child(t!("list.access_title", name = name).into_owned()),
+            )
+            .child(
+                div()
+                    .debug_selector(|| "failed-access-note".to_owned())
                     .mt(theme::s_8())
+                    .max_w(theme::scaled_px(400.))
+                    .text_center()
+                    .text_color(theme::text_muted())
+                    .child(t!("list.access_body").into_owned()),
+            )
+            .child(
+                div()
+                    .mt(theme::s_20())
+                    .flex()
+                    .flex_wrap()
+                    .justify_center()
+                    .gap(theme::s_8())
                     .key_context(FAILED_CONTEXT)
                     .on_action(cx.listener(|this, _: &FailedNext, window, cx| {
                         this.step_failed_page(true, window, cx);
@@ -1154,35 +1364,59 @@ impl Explorer {
                     .on_action(cx.listener(|this, _: &FailedPress, window, cx| {
                         this.press_focused_failed(window, cx);
                     }))
-                    .child(outline_button(
-                        "failed-retry",
-                        Some(&self.failed_keys[0]),
-                        if login {
-                            t!("toast.login")
-                        } else {
-                            t!("toast.retry")
-                        },
-                        cx.listener(|this, _: &ClickEvent, window, cx| {
-                            this.press_failed(0, window, cx);
-                        }),
-                    ))
-                    .when(has_parent, |d| {
-                        d.child(outline_button(
-                            "failed-up",
-                            Some(&self.failed_keys[1]),
-                            t!("nav.up"),
-                            cx.listener(|this, _: &ClickEvent, w, cx| this.press_failed(1, w, cx)),
-                        ))
-                    })
-                    .child(outline_button(
-                        "failed-edit",
-                        Some(&self.failed_keys[2]),
-                        t!("list.failed_edit"),
-                        cx.listener(|this, _: &ClickEvent, window, cx| {
-                            this.press_failed(2, window, cx);
-                        }),
-                    )),
+                    .child(continue_button)
+                    .child(retry),
             )
+            .into_any_element()
+    }
+
+    /// The buttons of the page of a folder that can't be opened, in one row: Retry (or Sign in,
+    /// Unlock), Up, Edit path.
+    fn failed_actions(
+        &self,
+        first: AnyElement,
+        has_parent: bool,
+        cx: &mut Context<Self>,
+    ) -> AnyElement {
+        let mut others: Vec<AnyElement> = Vec::new();
+        if has_parent {
+            others.push(
+                outline_button(
+                    "failed-up",
+                    Some(&self.failed_keys[1]),
+                    t!("nav.up"),
+                    cx.listener(|this, _: &ClickEvent, w, cx| this.press_failed(1, w, cx)),
+                )
+                .into_any_element(),
+            );
+        }
+        others.push(
+            outline_button(
+                "failed-edit",
+                Some(&self.failed_keys[2]),
+                t!("list.failed_edit"),
+                cx.listener(|this, _: &ClickEvent, w, cx| this.press_failed(2, w, cx)),
+            )
+            .into_any_element(),
+        );
+        div()
+            .flex()
+            .flex_wrap()
+            .justify_center()
+            .gap(theme::s_8())
+            .mt(theme::s_8())
+            .key_context(FAILED_CONTEXT)
+            .on_action(cx.listener(|this, _: &FailedNext, window, cx| {
+                this.step_failed_page(true, window, cx);
+            }))
+            .on_action(cx.listener(|this, _: &FailedPrev, window, cx| {
+                this.step_failed_page(false, window, cx);
+            }))
+            .on_action(cx.listener(|this, _: &FailedPress, window, cx| {
+                this.press_focused_failed(window, cx);
+            }))
+            .child(first)
+            .children(others)
             .into_any_element()
     }
 
@@ -1321,7 +1555,11 @@ impl Explorer {
                     move || format!("date:{rel}")
                 }),
             )
-            .child(size_cell(entry, super::super::sizes::FolderSize::Unknown))
+            .child(size_cell(
+                entry,
+                super::super::sizes::FolderSize::Unknown,
+                crate::prefs::size_width(),
+            ))
             .into_any_element()
     }
 
@@ -1349,7 +1587,7 @@ impl Explorer {
 
     /// List content: rows, tiles, search results, or the empty/loading state.
     #[expect(clippy::too_many_lines, reason = "one match over every list state")]
-    fn list_body(&mut self, focused: bool, cx: &mut Context<Self>) -> AnyElement {
+    fn list_body(&mut self, focused: bool, window: &Window, cx: &mut Context<Self>) -> AnyElement {
         let message = |text: SharedString| {
             div()
                 .flex_1()
@@ -1372,9 +1610,11 @@ impl Explorer {
                     self.no_match_state(t!("list.no_match").into_owned(), None, cx)
                 }
                 Some(_) => {
+                    let items = self.search_row_count();
+                    self.measured.laid_items = items;
                     let list = uniform_list(
                         "search-results",
-                        self.search_row_count(),
+                        items,
                         cx.processor(move |this, range: Range<usize>, _window, cx| {
                             this.render_search_rows(range, focused, cx)
                         }),
@@ -1428,6 +1668,9 @@ impl Explorer {
                 Some(_) if self.view_mode == ViewMode::Icons => {
                     self.grid_list(view_len.unwrap_or(0), focused, cx)
                 }
+                Some(_) if self.view_mode == ViewMode::List => {
+                    self.flow_list(view_len.unwrap_or(0), focused, window, cx)
+                }
                 Some(_) => {
                     let list = self.details_list(view_len.unwrap_or(0), focused, cx);
                     if self.columns_active() {
@@ -1473,7 +1716,7 @@ impl Explorer {
     ) -> impl IntoElement {
         let focused = self.list_focus.is_focused(window);
         self.measured.ui_scale = window.scale_factor();
-        let body = self.list_body(focused, cx);
+        let body = self.list_body(focused, window, cx);
         let count = if self.search.mode {
             self.search.results.as_ref().map_or(0, |r| r.hits.len())
         } else {
@@ -1546,6 +1789,7 @@ impl Explorer {
             .on_action(cx.listener(Self::cursor_first))
             .on_action(cx.listener(Self::cursor_last))
             .on_action(cx.listener(Self::select_all))
+            .on_action(cx.listener(Self::invert_selection))
             .on_action(cx.listener(Self::toggle_cursor))
             .on_action(cx.listener(Self::space_preview_action))
             .on_action(cx.listener(Self::escape))
@@ -1570,10 +1814,15 @@ impl Explorer {
             }))
             .child(body)
             .children(self.render_marquee(cx))
-            // A drag resting near the top or bottom scrolls the list.
+            // A drag resting near the top or bottom scrolls the list; near either side in the
+            // List view, which scrolls sideways.
             .children(super::super::dnd::edge_scroller(
                 self.marquee_list().0.borrow().base_handle.clone(),
-                super::super::dnd::ScrollAxis::Vertical,
+                if self.flow_active() {
+                    super::super::dnd::ScrollAxis::Horizontal
+                } else {
+                    super::super::dnd::ScrollAxis::Vertical
+                },
                 cx,
             ))
             .child(Self::render_zoom_capture(cx))

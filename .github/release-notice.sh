@@ -39,8 +39,8 @@ else
   ask="A fix is out in [Arke $version]($url). Arke updates itself, or you can get it from the release page. Could you try it and say here whether it works for you? This issue stays open until then."
 fi
 
-# "(#N)", or several fixed together: "(#253, #255)".
-numbers="$( { grep -oE '\(#[0-9]+(, #[0-9]+)*\)' <<<"$body" | grep -oE '[0-9]+' || true; } | sort -nu)"
+# "(#N)", or several fixed together: "(#253, #255)" or "(#253 #255)".
+numbers="$( { grep -oE '\(#[0-9]+(,? #[0-9]+)*\)' <<<"$body" | grep -oE '[0-9]+' || true; } | sort -nu)"
 if [ -z "$numbers" ]; then
   echo "no issues in the notes of $TAG"
   exit 0
@@ -89,7 +89,7 @@ fi
 lines_for() {
   perl -CSD -ne '
     my $n = $ENV{ISSUE};
-    next unless /^- (.*?)\s*((?:\(#\d+(?:, #\d+)*\)\s*)+)$/;
+    next unless /^- (.*?)\s*((?:\(#\d+(?:,? #\d+)*\)\s*)+)$/;
     my ($line, $refs) = ($1, $2);
     print "$line\n" if grep { $_ == $n } $refs =~ /#(\d+)/g;' <"$notes/$1"
 }

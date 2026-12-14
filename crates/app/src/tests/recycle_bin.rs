@@ -555,6 +555,70 @@ fn open_bin_page<'a>(
     (page, cx)
 }
 
+/// Dragging the divider before a column of the bin sizes it, as the Details view's dividers do:
+/// the columns are against the right edge, so dragging left widens the column. The width is the
+/// one the Details view and the search results keep, and it is saved with the others.
+#[gpui::test]
+fn the_bins_columns_can_be_resized(cx: &mut TestAppContext) {
+    use crate::prefs::Col;
+    use crate::settings::SettingsStore;
+    use gpui::{Modifiers, MouseButton, point, px};
+    let shell = Arc::new(FakeShell::default());
+    *shell.recycled.lock() = vec![crate::shell::RecycledItem {
+        now: r"C:\$Recycle.Bin\S-1\$R000001".to_owned(),
+        name: "a.txt".to_owned(),
+        from: PathBuf::from(r"C:\o"),
+        deleted: Some(std::time::UNIX_EPOCH + Duration::from_secs(1)),
+        size: 1,
+        is_dir: false,
+    }];
+    let (_page, cx) = open_bin_page(cx, &shell);
+    // Wide enough for the Original location column.
+    cx.simulate_resize(gpui::size(px(1600.), px(900.)));
+    // The bin is read on a thread of its own, and its columns show once it is listed: a busy CI
+    // runner took longer than one `run_until_parked` for that.
+    wait_screen(cx, "the Original location header", |cx| {
+        cx.update(|window, _| window.refresh());
+        cx.debug_bounds("recycle-header-From").is_some()
+    });
+    let header = cx
+        .debug_bounds("recycle-header-From")
+        .expect("the Original location header is drawn");
+    let start = crate::prefs::width(Col::Location);
+    assert!(
+        f32::from(header.size.width - start).abs() < 1.,
+        "{header:?} {start:?}"
+    );
+
+    // The divider is in the gap before the column, half a gap from its left edge.
+    let (x, y) = (header.left() - crate::theme::s_12() / 2., header.center().y);
+    cx.simulate_mouse_down(point(x, y), MouseButton::Left, Modifiers::none());
+    cx.simulate_mouse_move(point(x - px(30.), y), MouseButton::Left, Modifiers::none());
+    cx.simulate_mouse_move(point(x - px(60.), y), MouseButton::Left, Modifiers::none());
+    cx.simulate_mouse_up(point(x - px(60.), y), MouseButton::Left, Modifiers::none());
+    cx.run_until_parked();
+
+    let wider = crate::prefs::width(Col::Location);
+    assert!(
+        f32::from(wider - (start + px(60.))).abs() < 1.,
+        "{start:?} -> {wider:?}"
+    );
+    let header = cx.debug_bounds("recycle-header-From").expect("drawn");
+    assert!(
+        f32::from(header.size.width - wider).abs() < 1.,
+        "{header:?}"
+    );
+    let saved = cx.update(|_, cx| {
+        SettingsStore::global(cx)
+            .read(cx)
+            .settings
+            .column_widths
+            .get(Col::Location)
+    });
+    assert_eq!(saved, Some(f32::from(wider).round() as u16));
+    cx.update(|_, cx| crate::prefs::set_width(Col::Location, None, cx));
+}
+
 /// Scrolls the Recycle Bin's list to its end with the wheel.
 fn scroll_bin_to_end(cx: &mut VisualTestContext) {
     let list = cx
