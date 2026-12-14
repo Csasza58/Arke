@@ -42,5 +42,7 @@ body:
       options:
         - label: I searched the existing issues and this one isn't there yet. / 我搜索过，还没有人提过。
           required: true
+        - label: This issue has only one request. I'll open another one for anything else. / 这里只写了一个建议，其他的我会另外开 issue。
+          required: true
         - label: I read [What Arke won't do](https://github.com/Koimsurai/Arke#what-arke-wont-do). / 我看过 [Arke 不做的事](https://github.com/Koimsurai/Arke#what-arke-wont-do)。
           required: true

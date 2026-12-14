@@ -78,3 +78,5 @@ body:
       options:
         - label: I searched the existing issues and this one isn't there yet. / 我搜索过，还没有人回报过这个问题。
           required: true
+        - label: This issue has only one problem. I'll open another one for anything else. / 这里只写了一个问题，其他的我会另外开 issue。
+          required: true
