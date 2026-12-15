@@ -121,8 +121,9 @@ fn narrow_preview_pane_shows_every_detail_in_full(cx: &mut TestAppContext) {
     assert!(kind.right() <= name.right() + px(1.), "inside the pane");
 }
 
-/// A short window: the preview gives up height so the name and every detail below it stay inside
-/// the window (they were pushed off its bottom edge).
+/// A short window: the preview gives up height so the name, the description, and the details
+/// block stay inside the window. The description does not shrink, so the detail rows scroll
+/// inside that block instead of pushing it past the bottom edge.
 #[gpui::test]
 fn a_short_window_keeps_the_details_on_screen(cx: &mut TestAppContext) {
     let at = SystemTime::UNIX_EPOCH + Duration::from_secs(1_790_000_000);
@@ -149,24 +150,41 @@ fn a_short_window_keeps_the_details_on_screen(cx: &mut TestAppContext) {
     cx.simulate_keystrokes("down");
     wait_until_app(cx, &view, "previewed", previewed);
     cx.run_until_parked();
+    let pane = bounds(cx, "preview-pane");
+    let desc = bounds(cx, "file-description");
+    let info = bounds(cx, "pane-info-block");
+    let scroll = bounds(cx, "pane-info-scroll");
+    assert!(
+        desc.top() >= pane.top() && desc.bottom() <= info.top() + px(1.),
+        "the description stays above the details: {desc:?} / {info:?}"
+    );
+    assert!(
+        info.bottom() <= height && scroll.bottom() <= height,
+        "the details block ends inside the window: {info:?} scroll {scroll:?}"
+    );
+    let name = bounds(cx, "pane-name");
+    assert!(name.top() >= px(0.) && name.bottom() <= height, "{name:?}");
     let rows = info_rows(cx);
     let last = rows.len() - 1;
     let id: &'static str = Box::leak(format!("pane-info-value-{last}").into_boxed_str());
     let location = bounds(cx, id);
     assert!(
-        location.bottom() <= height,
-        "the last detail ends inside the window: {location:?}"
+        location.top() >= scroll.top(),
+        "the last detail scrolls inside the details block: {location:?} / {scroll:?}"
     );
-    let name = bounds(cx, "pane-name");
-    assert!(name.top() >= px(0.) && name.bottom() <= height, "{name:?}");
 
-    // With room again, the preview takes its full height back.
+    // With room again, the preview takes its full height back and every detail fits.
     cx.simulate_resize(gpui::size(px(1400.), px(1000.)));
     cx.run_until_parked();
     let tall = bounds(cx, "pane-name");
     assert!(
         tall.top() > name.top(),
         "the preview grew: {tall:?} / {name:?}"
+    );
+    let location = bounds(cx, id);
+    assert!(
+        location.bottom() <= px(1000.),
+        "the last detail fits once the window is tall: {location:?}"
     );
 }
 
@@ -532,4 +550,38 @@ fn a_previewed_folder_lists_its_total_size(cx: &mut TestAppContext) {
     // turned off, went on once released), so it shows without asking.
     cx.simulate_keystrokes("up");
     wait_info(cx, &size, &arke_core::format::format_size(1005));
+}
+
+/// A short window and a page-shaped document (the frame wants a tall page) still keep the
+/// description inside the pane, above Info. It used to be laid out after Info and clipped.
+#[gpui::test]
+fn a_short_window_keeps_the_description_inside_the_pane(cx: &mut TestAppContext) {
+    let fs = FakeFs::new();
+    fs.insert_dir(r"C:\p", vec![file("notes.docx", 715_000)]);
+    let (view, cx) = setup(cx, fs, Arc::new(FakeShell::default()), r"C:\p");
+    wait_until(cx, &view, "load", loaded(r"C:\p"));
+    cx.simulate_resize(gpui::size(px(1280.), px(520.)));
+    view.update(cx, |v, cx| {
+        v.display.preview_pane = true;
+        cx.notify();
+    });
+    cx.simulate_keystrokes("down");
+    wait_until_app(cx, &view, "docx preview", |v, cx| {
+        v.preview
+            .read(cx)
+            .shown()
+            .is_some_and(|p| p.entry.name.as_ref() == "notes.docx")
+    });
+    cx.run_until_parked();
+    let pane = bounds(cx, "preview-pane");
+    let desc = bounds(cx, "file-description");
+    assert!(
+        desc.top() >= pane.top() && desc.bottom() <= pane.bottom() + px(1.),
+        "description inside the pane: {desc:?} pane {pane:?}"
+    );
+    let info = bounds(cx, "pane-info-value-0");
+    assert!(
+        desc.bottom() <= info.top() + px(1.),
+        "description sits above Info: {desc:?} info {info:?}"
+    );
 }

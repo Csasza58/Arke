@@ -24,6 +24,8 @@
 //!   (Quick Look switches sheets), PowerPoint's embedded thumbnail and every slide's text in the
 //!   pane, slide text cards in Quick Look (page keys turn slides). Parsed by Arke itself; no
 //!   Office or preview handlers.
+//! - A description the user types for a file (`preview/description.rs`). It is kept in its own
+//!   database, not on the file, and follows the file across a rename.
 //! - Anything else: large icon and details. The icon is the list's for it, as in File Explorer
 //!   (#1138): a program's own, or Windows' for a type Arke has no icon for, asked of the shared
 //!   media cache at the preview's size.
@@ -65,6 +67,7 @@ use rust_i18n::t;
 use super::{AppEvent, Explorer, kind_icon, spawn_thread};
 use office::{SlidesView, WorkbookView};
 
+mod description;
 mod folder_total;
 mod load;
 mod office;

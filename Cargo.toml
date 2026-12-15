@@ -127,6 +127,8 @@ serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 # Release tooling and update verification
 sha2 = "0.11"
+# Per-file descriptions (`descriptions.rs`): SQLite compiled in, so the exe needs no system library.
+rusqlite = { version = "0.43", default-features = false, features = ["bundled"] }
 # Update signatures (#249): Arke verifies, the release tooling signs.
 minisign-verify = "0.2.5"
 minisign = { version = "0.7.9", default-features = false }
