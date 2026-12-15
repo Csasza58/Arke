@@ -402,6 +402,21 @@ pub(super) const PDF_FRAME_RATIO: f32 = 1.3;
 pub(super) fn pane_frame_min_h() -> gpui::Pixels {
     crate::theme::scaled_px(96.)
 }
+
+/// `wanted`, or less when the column has already been measured, so `reserve` (the description,
+/// the title, the padding) still fits under the frame. A zero `column` is the first frame, before
+/// the pane has been drawn.
+pub(super) fn frame_h_in_column(
+    wanted: gpui::Pixels,
+    column: gpui::Pixels,
+    reserve: gpui::Pixels,
+) -> gpui::Pixels {
+    if column <= px(1.) {
+        return wanted;
+    }
+    let room = (column - reserve).max(pane_frame_min_h());
+    wanted.min(room)
+}
 /// The tallest frame the layout gives: `screen_h` with the details folded away (the frame takes
 /// the column), else the height the user dragged the boundary to, else the `auto` one.
 pub(super) fn frame_cap_h(
@@ -1493,8 +1508,8 @@ impl PreviewPane {
                         .min_h(crate::theme::scaled_px(96.))
                         .child(list),
                 )
-                .child(self.pane_info_block(preview, cx))
                 .children(self.description_section(preview, window, cx))
+                .child(self.pane_info_block(preview, cx))
                 .into_any_element();
         }
         // The pane's width follows the window or the user's drag, so the frame keeps the image
@@ -1529,6 +1544,18 @@ impl PreviewPane {
                 Self::content_size(&preview.body),
             )
         };
+        // A page-shaped frame (a document, a PDF) is otherwise as tall as 55% of the screen, and
+        // the description, which does not shrink, was laid out after Info and clipped past the
+        // pane. Leave that block's height, plus the title and the padding, under the frame.
+        let reserve = if preview.entry.is_dir_like() {
+            px(0.)
+        } else {
+            super::description::reserved_height()
+                + theme::s_16() * 2.
+                + theme::s_12() * 4.
+                + theme::h_ctl_sm()
+        };
+        let frame_h = frame_h_in_column(frame_h, self.previewer.split.get().column, reserve);
         // The frame takes up to `frame_h` and gives height back in a short window, so the name and
         // details below it stay on screen. PDF pages fit the height it got (measured at the last
         // layout; drawn once more when that changes).
@@ -1562,7 +1589,6 @@ impl PreviewPane {
         // first layout and changes with the window: draw again when it differs from the one used.
         let used_column = self.previewer.split.get().column;
         let column_split = Rc::clone(&self.previewer.split);
-        let share_set = crate::prefs::preview_split().is_some();
         let column_measure = gpui::canvas(
             move |bounds, _, _| {
                 let mut split = column_split.get();
@@ -1570,7 +1596,9 @@ impl PreviewPane {
                 column_split.set(split);
             },
             move |bounds, (), window, _| {
-                if share_set && bounds.size.height != used_column {
+                // The frame height depends on this column (it leaves room for the description).
+                // Draw again once the real height is known, and whenever the window changes it.
+                if bounds.size.height != used_column {
                     window.refresh();
                 }
             },
@@ -1657,23 +1685,20 @@ impl PreviewPane {
             )
             .children((!info_hidden).then(|| self.preview_split_handle(cx)))
             .child(div().flex_none().child(Self::pane_title(preview, cx)))
-            .child(self.pane_info_block(preview, cx))
             .children(self.description_section(preview, window, cx))
+            .child(self.pane_info_block(preview, cx))
             .into_any_element()
     }
 
-    /// The description under the details. Folders have none.
+    /// The description under the title, above Info. Folders and remote items have none.
     fn description_section(
         &self,
         preview: &Preview,
         window: &Window,
         cx: &mut Context<Self>,
     ) -> Option<AnyElement> {
-        if preview.entry.is_dir_like() {
-            None
-        } else {
-            self.desc.section(&preview.path, window, cx)
-        }
+        super::description::describable(&preview.path, &preview.entry)
+            .then(|| self.desc.section(window, cx))
     }
 
     /// Loads or clears the description for the item `show` is putting on screen.
@@ -1788,9 +1813,11 @@ pub(in crate::explorer) fn toggle_info(cx: &mut gpui::App) {
 impl Render for PreviewPane {
     fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         crate::redraw::drawing(cx.entity_id());
-        let frame = preview_frame(self.props.width).when(self.props.bordered, |frame| {
-            frame.border_l_1().border_color(theme::line())
-        });
+        let frame = preview_frame(self.props.width)
+            .debug_selector(|| "preview-pane".into())
+            .when(self.props.bordered, |frame| {
+                frame.border_l_1().border_color(theme::line())
+            });
         self.preview_column(frame, window, cx)
     }
 }

@@ -979,6 +979,16 @@ impl PreviewPane {
             self.previewer.look_scroll.set_offset(point(px(0.), px(0.)));
         }
         self.preview = preview;
+        // The description follows whatever file is on screen, including a PDF or a document whose
+        // body is filled in later. A path mismatch used to hide the field entirely.
+        match self.preview.as_ref() {
+            Some(shown) => {
+                let path = shown.path.clone();
+                let entry = shown.entry.clone();
+                self.note_description(&path, &entry, false, cx);
+            }
+            None => self.desc.dismiss(cx),
+        }
     }
 
     pub(in crate::explorer) fn handle_preview(

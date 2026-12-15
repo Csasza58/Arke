@@ -533,3 +533,37 @@ fn a_previewed_folder_lists_its_total_size(cx: &mut TestAppContext) {
     cx.simulate_keystrokes("up");
     wait_info(cx, &size, &arke_core::format::format_size(1005));
 }
+
+/// A short window and a page-shaped document (the frame wants a tall page) still keep the
+/// description inside the pane, above Info. It used to be laid out after Info and clipped.
+#[gpui::test]
+fn a_short_window_keeps_the_description_inside_the_pane(cx: &mut TestAppContext) {
+    let fs = FakeFs::new();
+    fs.insert_dir(r"C:\p", vec![file("notes.docx", 715_000)]);
+    let (view, cx) = setup(cx, fs, Arc::new(FakeShell::default()), r"C:\p");
+    wait_until(cx, &view, "load", loaded(r"C:\p"));
+    cx.simulate_resize(gpui::size(px(1280.), px(520.)));
+    view.update(cx, |v, cx| {
+        v.display.preview_pane = true;
+        cx.notify();
+    });
+    cx.simulate_keystrokes("down");
+    wait_until_app(cx, &view, "docx preview", |v, cx| {
+        v.preview
+            .read(cx)
+            .shown()
+            .is_some_and(|p| p.entry.name.as_ref() == "notes.docx")
+    });
+    cx.run_until_parked();
+    let pane = bounds(cx, "preview-pane");
+    let desc = bounds(cx, "file-description");
+    assert!(
+        desc.top() >= pane.top() && desc.bottom() <= pane.bottom() + px(1.),
+        "description inside the pane: {desc:?} pane {pane:?}"
+    );
+    let info = bounds(cx, "pane-info-value-0");
+    assert!(
+        desc.bottom() <= info.top() + px(1.),
+        "description sits above Info: {desc:?} info {info:?}"
+    );
+}

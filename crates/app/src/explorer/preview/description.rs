@@ -1,4 +1,4 @@
-//! The description field at the bottom of the preview pane.
+//! The description field under the preview's title, above Info.
 //!
 //! Reading and writing go through [`crate::descriptions`] on a background thread. A failure to
 //! open the database is shown in the pane; it does not stop the preview.
@@ -152,95 +152,83 @@ impl DescriptionEditor {
         self.save(cx);
     }
 
-    /// The block under the details, for a file the field is currently editing.
-    pub(super) fn section(
-        &self,
-        preview_path: &Path,
-        window: &Window,
-        cx: &mut Context<PreviewPane>,
-    ) -> Option<AnyElement> {
-        if self.path.as_deref() != Some(preview_path) {
-            return None;
-        }
+    /// The block for the file on screen. Drawn whenever the preview is a local file, including
+    /// while its text is still being read, so a tall preview cannot hide it by failing the path
+    /// check.
+    pub(super) fn section(&self, window: &Window, cx: &mut Context<PreviewPane>) -> AnyElement {
         let title = SharedString::from(t!("preview.description").into_owned());
         let focused = self.input.focus_handle(cx).is_focused(window);
         let error = self.error.clone();
-        Some(
-            div()
-                .id("file-description")
-                .debug_selector(|| "file-description".into())
-                .flex_none()
-                .flex()
-                .flex_col()
-                .gap(theme::s_6())
-                .w_full()
-                .child(
-                    div()
-                        .text_size(theme::fs_12())
-                        .text_color(theme::text_subtle())
-                        .when(crate::a11y::active(), |row| {
-                            row.child(crate::a11y::label_scope(title.clone()))
-                        })
-                        .child(title),
-                )
-                .child(
-                    div()
-                        .w_full()
-                        .min_h(theme::h_ctl() * 2.)
-                        .px(theme::s_8())
-                        .py(theme::s_4())
-                        .flex()
-                        .flex_col()
-                        .rounded(theme::r_8())
-                        .border_1()
-                        .bg(if focused {
-                            theme::surface()
-                        } else {
-                            theme::wash()
-                        })
-                        .border_color(if focused {
-                            theme::signal_line()
-                        } else {
-                            theme::line()
-                        })
-                        .child(self.input.clone()),
-                )
-                .child(crate::a11y::end_label_scope())
-                .child(
-                    div()
-                        .flex()
-                        .flex_none()
-                        .gap(theme::s_8())
-                        .child(
-                            Button::new(
-                                "description-save",
-                                t!("preview.description_save").to_string(),
-                            )
-                            .variant(ButtonVariant::Primary)
-                            .key_stop()
-                            .on_click(
-                                cx.listener(|this, _: &ClickEvent, _, cx| this.desc.save(cx)),
-                            ),
+        div()
+            .id("file-description")
+            .debug_selector(|| "file-description".into())
+            .flex_none()
+            .flex()
+            .flex_col()
+            .gap(theme::s_6())
+            .w_full()
+            .child(
+                div()
+                    .text_size(theme::fs_12())
+                    .text_color(theme::text_subtle())
+                    .when(crate::a11y::active(), |row| {
+                        row.child(crate::a11y::label_scope(title.clone()))
+                    })
+                    .child(title),
+            )
+            .child(
+                div()
+                    .w_full()
+                    .min_h(theme::h_ctl() * 2.)
+                    .px(theme::s_8())
+                    .py(theme::s_4())
+                    .flex()
+                    .flex_col()
+                    .rounded(theme::r_8())
+                    .border_1()
+                    .bg(if focused {
+                        theme::surface()
+                    } else {
+                        theme::wash()
+                    })
+                    .border_color(if focused {
+                        theme::signal_line()
+                    } else {
+                        theme::line()
+                    })
+                    .child(self.input.clone()),
+            )
+            .child(crate::a11y::end_label_scope())
+            .child(
+                div()
+                    .flex()
+                    .flex_none()
+                    .gap(theme::s_8())
+                    .child(
+                        Button::new(
+                            "description-save",
+                            t!("preview.description_save").to_string(),
                         )
-                        .child(
-                            Button::new(
-                                "description-delete",
-                                t!("preview.description_delete").to_string(),
-                            )
-                            .key_stop()
-                            .on_click(
-                                cx.listener(|this, _: &ClickEvent, _, cx| this.desc.delete(cx)),
-                            ),
-                        ),
-                )
-                .children(error.map(|text| {
-                    div()
-                        .text_size(theme::fs_12())
-                        .text_color(theme::danger())
-                        .child(text)
-                }))
-                .into_any_element(),
-        )
+                        .variant(ButtonVariant::Primary)
+                        .key_stop()
+                        .on_click(cx.listener(|this, _: &ClickEvent, _, cx| this.desc.save(cx))),
+                    )
+                    .child(
+                        Button::new(
+                            "description-delete",
+                            t!("preview.description_delete").to_string(),
+                        )
+                        .key_stop()
+                        .on_click(cx.listener(|this, _: &ClickEvent, _, cx| this.desc.delete(cx))),
+                    ),
+            )
+            .children(error.map(|text| {
+                div()
+                    .text_size(theme::fs_12())
+                    .text_color(theme::danger())
+                    .child(text)
+            }))
+            .into_any_element()
     }
 
     fn bump(&mut self) -> u64 {
@@ -311,6 +299,12 @@ impl DescriptionEditor {
 /// A local file. Folders and remote items are left for later.
 pub(super) fn describable(path: &Path, entry: &Entry) -> bool {
     !entry.is_dir_like() && !arke_core::remote::is_remote(path)
+}
+
+/// Height the description block keeps, so the preview frame can leave room for it.
+pub(super) fn reserved_height() -> gpui::Pixels {
+    // A heading, a two-line field, the save and delete buttons, and the gaps between them.
+    theme::h_ctl_sm() + theme::h_ctl() * 2. + theme::h_ctl_sm() + theme::s_6() * 2.
 }
 
 fn message(err: &Error) -> SharedString {
