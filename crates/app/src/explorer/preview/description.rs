@@ -4,6 +4,7 @@
 //! open the database is shown in the pane; it does not stop the preview.
 
 use std::path::{Path, PathBuf};
+use std::time::Duration;
 
 use arke_core::Entry;
 use gpui::{
@@ -30,7 +31,15 @@ pub(super) struct DescriptionEditor {
     /// The text last loaded or sent to be saved, so a late load can tell a typed change.
     known: String,
     error: Option<SharedString>,
+    /// Re-reads left after a miss. A copy or move can show the new file before its bytes are
+    /// the ones the description was saved for; the field asks again instead of staying blank.
+    retries_left: u8,
+    /// A timed re-read is waiting, so another miss doesn't stack one.
+    retry_pending: bool,
 }
+
+/// How many times a miss is read again, a fifth of a second apart.
+const RETRIES: u8 = 4;
 
 impl DescriptionEditor {
     pub(super) fn new(cx: &mut Context<PreviewPane>) -> Self {
@@ -48,6 +57,8 @@ impl DescriptionEditor {
             edited: false,
             known: String::new(),
             error: None,
+            retries_left: RETRIES,
+            retry_pending: false,
         }
     }
 
@@ -83,7 +94,12 @@ impl DescriptionEditor {
         }
         let generation = self.bump();
         if !same {
+            // A new file starts empty. `edited` goes false before the clear, so a Confirm that
+            // lands on this clear (Enter while the selection moves) cannot delete the description
+            // the previous file shares with its copies.
             self.edited = false;
+            self.retries_left = RETRIES;
+            self.retry_pending = false;
             self.known.clear();
             self.error = None;
             self.input
@@ -102,6 +118,7 @@ impl DescriptionEditor {
         self.bump();
         self.path = None;
         self.edited = false;
+        self.retry_pending = false;
         self.known.clear();
         self.error = None;
         self.input
@@ -109,8 +126,23 @@ impl DescriptionEditor {
         cx.notify();
     }
 
-    /// Writes the field. Blank text deletes the description.
+    /// Types `text` and saves it. Tests use this for Mentés after an edit.
+    #[cfg(test)]
+    pub(super) fn save_text(&mut self, text: String, cx: &mut Context<PreviewPane>) {
+        self.edited = true;
+        self.input.update(cx, |input, cx| input.set_text(text, cx));
+        self.save(cx);
+    }
+
+    /// Writes the field. Blank text the user typed, or the Delete button, deletes the description.
     pub(super) fn save(&mut self, cx: &mut Context<PreviewPane>) {
+        self.write(false, cx);
+    }
+
+    /// Writes the field. `explicit_delete` is the Delete button: it removes the description even
+    /// though clearing the box did not count as an edit. A blank field left by switching files
+    /// does not, or that save would delete the fingerprint a copy still shares.
+    fn write(&mut self, explicit_delete: bool, cx: &mut Context<PreviewPane>) {
         let Some(path) = self.path.clone() else {
             return;
         };
@@ -119,6 +151,9 @@ impl DescriptionEditor {
             text.clear();
             self.input
                 .update(cx, |input, cx| input.set_text(String::new(), cx));
+        }
+        if text.is_empty() && !explicit_delete && !self.edited {
+            return;
         }
         let generation = self.bump();
         self.known.clone_from(&text);
@@ -149,7 +184,7 @@ impl DescriptionEditor {
     pub(super) fn delete(&mut self, cx: &mut Context<PreviewPane>) {
         self.input
             .update(cx, |input, cx| input.set_text(String::new(), cx));
-        self.save(cx);
+        self.write(true, cx);
     }
 
     /// The block for the file on screen. Drawn whenever the preview is a local file, including
@@ -273,10 +308,44 @@ impl DescriptionEditor {
                 self.error = None;
                 self.input
                     .update(cx, |input, cx| input.set_text(String::new(), cx));
+                self.schedule_retry(cx);
             }
-            Err(err) => self.error = Some(message(&err)),
+            Err(err) => {
+                if !self.schedule_retry(cx) {
+                    self.error = Some(message(&err));
+                }
+            }
         }
         cx.notify();
+    }
+
+    /// Reads the file again after a miss. The preview can meet a copy while `CopyFile2` (or the
+    /// shell's copy) has already given it the final size and the source's modification time, and
+    /// a move can be asked for at the new path a moment before the rename is visible. Either way
+    /// the first read finds nothing; the bytes are there shortly after.
+    fn schedule_retry(&mut self, cx: &mut Context<PreviewPane>) -> bool {
+        if self.edited || self.retry_pending || self.retries_left == 0 {
+            return false;
+        }
+        self.retries_left -= 1;
+        self.retry_pending = true;
+        let generation = self.generation;
+        cx.spawn(async move |this, cx| {
+            cx.background_executor()
+                .timer(Duration::from_millis(200))
+                .await;
+            let _ = this.update(cx, |this, cx| {
+                this.desc.retry_pending = false;
+                if this.desc.generation != generation || this.desc.edited {
+                    return;
+                }
+                if let Some(path) = this.desc.path.clone() {
+                    this.desc.watch(&path, true, true, cx);
+                }
+            });
+        })
+        .detach();
+        true
     }
 
     fn apply_save(

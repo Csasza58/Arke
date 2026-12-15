@@ -206,6 +206,18 @@ impl PreviewPane {
         self.preview.as_ref()
     }
 
+    /// The description field's text.
+    #[cfg(test)]
+    pub(crate) fn description_text(&self, cx: &gpui::App) -> String {
+        self.desc.input().read(cx).text().to_owned()
+    }
+
+    /// Types `text` into the description and saves it, as Mentés does after an edit.
+    #[cfg(test)]
+    pub(crate) fn write_description(&mut self, text: String, cx: &mut Context<Self>) {
+        self.desc.save_text(text, cx);
+    }
+
     /// A date as the details show it.
     pub(super) fn date_text(
         &self,

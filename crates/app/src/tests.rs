@@ -47,6 +47,7 @@ mod expanded_more_options;
 mod external_programs;
 mod extract_queue;
 mod favorites;
+mod file_description;
 mod finish_first;
 mod focus_back_by_size;
 mod folder_merge;
@@ -2155,6 +2156,15 @@ fn dir(name: &str) -> Entry {
 fn setup<'a>(
     cx: &'a mut TestAppContext,
     fs: Arc<FakeFs>,
+    shell: Arc<FakeShell>,
+    start: &str,
+) -> (Entity<Explorer>, &'a mut VisualTestContext) {
+    setup_fs(cx, fs, shell, start)
+}
+
+fn setup_fs<'a>(
+    cx: &'a mut TestAppContext,
+    fs: Arc<dyn arke_core::Fs>,
     shell: Arc<FakeShell>,
     start: &str,
 ) -> (Entity<Explorer>, &'a mut VisualTestContext) {

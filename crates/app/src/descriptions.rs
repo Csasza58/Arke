@@ -12,8 +12,10 @@
 //! the description. An empty file has no bytes to share, so its key is its canonical path.
 //!
 //! [`paths`] remembers which fingerprint a path had, and the size and modification time it was
-//! computed from. A lookup reuses that fingerprint while both still match, and hashes again when
-//! either has changed.
+//! computed from. A lookup reuses that fingerprint while both still match and a description is
+//! stored for it. A miss is hashed again: a copy can be looked up while its bytes are still
+//! being written, after the destination already has its final size and the source's modification
+//! time, and that partial fingerprint must not stick.
 //!
 //! [`set`] takes a [`Source`]. [`Source::Ai`] leaves a [`Source::Manual`] row as it is, so a later
 //! automatic writer cannot replace text the user typed. [`Source::Manual`] replaces either.
@@ -208,7 +210,11 @@ impl Store {
         Ok(())
     }
 
-    /// The fingerprint to use, recomputed when the path index is missing or stale.
+    /// The fingerprint to use. The path index is reused only when it points at a stored description.
+    /// A copy inside Arke (`CopyFile2`, or the shell's copy) can show the new file, already at its
+    /// final size and with the source's modification time, before every byte is written. Indexing
+    /// that partial read would hide the description for good, since a later lookup would trust the
+    /// stamp and never hash the finished file.
     fn resolve(&self, path: &Path) -> Result<Resolved, Error> {
         let meta = match std::fs::metadata(path) {
             Ok(meta) => meta,
@@ -224,19 +230,25 @@ impl Store {
         if let Some((fingerprint, cached_size, cached_mtime)) = self.path_row(&key)?
             && cached_size == size
             && cached_mtime == mtime
+            && self.lookup(&fingerprint)?.is_some()
         {
             return Ok(Resolved { fingerprint });
         }
         let fingerprint = fingerprint_file(path, meta.len())?;
+        self.remember(&key, &fingerprint, size, mtime)?;
+        Ok(Resolved { fingerprint })
+    }
+
+    fn remember(&self, key: &str, fingerprint: &str, size: i64, mtime: i64) -> Result<(), Error> {
         self.conn.execute(
             "INSERT INTO paths (path, fingerprint, size, mtime) VALUES (?1, ?2, ?3, ?4)
-             ON CONFLICT(path) DO UPDATE SET
-                fingerprint = excluded.fingerprint,
-                size = excluded.size,
-                mtime = excluded.mtime",
+         ON CONFLICT(path) DO UPDATE SET
+            fingerprint = excluded.fingerprint,
+            size = excluded.size,
+            mtime = excluded.mtime",
             rusqlite::params![key, fingerprint, size, mtime],
         )?;
-        Ok(Resolved { fingerprint })
+        Ok(())
     }
 
     fn path_row(&self, key: &str) -> Result<Option<(String, i64, i64)>, Error> {
@@ -280,17 +292,58 @@ impl Store {
 
 /// [`Store::get`] on the roaming database.
 pub fn get(path: &Path) -> Result<Option<Description>, Error> {
-    Store::open_roaming()?.get(path)
+    open_default()?.get(path)
 }
 
 /// [`Store::set`] on the roaming database.
 pub fn set(path: &Path, text: &str, source: Source) -> Result<SetOutcome, Error> {
-    Store::open_roaming()?.set(path, text, source)
+    open_default()?.set(path, text, source)
 }
 
 /// [`Store::delete`] on the roaming database.
 pub fn delete(path: &Path) -> Result<(), Error> {
-    Store::open_roaming()?.delete(path)
+    open_default()?.delete(path)
+}
+
+fn open_default() -> Result<Store, Error> {
+    #[cfg(test)]
+    {
+        let path = TEST_DB.lock().clone();
+        if let Some(path) = path {
+            return Store::open(&path);
+        }
+    }
+    Store::open_roaming()
+}
+
+/// The database [`get`], [`set`] and [`delete`] open, when a test has pointed them at one.
+#[cfg(test)]
+static TEST_DB: parking_lot::Mutex<Option<std::path::PathBuf>> = parking_lot::Mutex::new(None);
+
+/// Holds [`get`], [`set`] and [`delete`] on `path` for this test, one test at a time.
+#[cfg(test)]
+pub(crate) struct TestDb {
+    _hold: parking_lot::MutexGuard<'static, ()>,
+}
+
+#[cfg(test)]
+static TEST_DB_TURN: parking_lot::Mutex<()> = parking_lot::Mutex::new(());
+
+#[cfg(test)]
+impl TestDb {
+    /// Points the preview's description calls at `path` until this value is dropped.
+    pub(crate) fn at(path: &Path) -> Self {
+        let hold = TEST_DB_TURN.lock();
+        *TEST_DB.lock() = Some(path.to_path_buf());
+        Self { _hold: hold }
+    }
+}
+
+#[cfg(test)]
+impl Drop for TestDb {
+    fn drop(&mut self) {
+        *TEST_DB.lock() = None;
+    }
 }
 
 fn migrate(conn: &mut Connection) -> Result<(), Error> {
@@ -613,5 +666,69 @@ mod tests {
         assert_ne!(a, b);
         assert!(a.starts_with("empty:"), "{a}");
         assert!(b.starts_with("empty:"), "{b}");
+    }
+
+    /// What Arke's own copy and its same-volume move do: copy the bytes, then rename. The
+    /// description was saved on the original and follows both.
+    #[test]
+    fn a_copy_and_a_move_keep_the_description() {
+        let dir = tempfile::tempdir().unwrap();
+        let mut store = Store::open(&dir.path().join("descriptions.sqlite")).unwrap();
+        let mut bytes = vec![3u8; usize::try_from(SAMPLE * 2 + 8).unwrap()];
+        let last = bytes.len() - 1;
+        bytes[0] = 1;
+        bytes[last] = 2;
+        let source = file(dir.path(), "notes.bin", &bytes);
+        assert_eq!(
+            store.set(&source, "kept", Source::Manual).unwrap(),
+            SetOutcome::Saved
+        );
+        let copied = dir.path().join("copies").join("notes.bin");
+        std::fs::create_dir(copied.parent().unwrap()).unwrap();
+        std::fs::copy(&source, &copied).unwrap();
+        assert_eq!(store.get(&copied).unwrap().unwrap().text, "kept");
+        let moved = dir.path().join("moved").join("notes.bin");
+        std::fs::create_dir(moved.parent().unwrap()).unwrap();
+        std::fs::rename(&copied, &moved).unwrap();
+        assert_eq!(store.get(&moved).unwrap().unwrap().text, "kept");
+        assert_eq!(
+            store.get(&source).unwrap().unwrap().text,
+            "kept",
+            "the original still has it"
+        );
+    }
+
+    /// A copy can be indexed while it already has its final size and modification time but not
+    /// yet its bytes (what the preview reads if it shows the new file during the copy). The next
+    /// read of the finished file has to find the description, not the partial fingerprint.
+    #[test]
+    fn a_partial_copy_indexed_under_the_final_stamp_is_read_again() {
+        let dir = tempfile::tempdir().unwrap();
+        let mut store = Store::open(&dir.path().join("descriptions.sqlite")).unwrap();
+        let mut bytes = vec![1u8; usize::try_from(SAMPLE * 2 + 32).unwrap()];
+        bytes[0] = 4;
+        let last = bytes.len() - 1;
+        bytes[last] = 5;
+        let source = file(dir.path(), "source.bin", &bytes);
+        store.set(&source, "kept", Source::Manual).unwrap();
+
+        let mut partial = bytes.clone();
+        partial[last] = 9;
+        let dest = dir.path().join("dest.bin");
+        std::fs::write(&dest, &partial).unwrap();
+        assert!(store.get(&dest).unwrap().is_none());
+        std::fs::write(&dest, &bytes).unwrap();
+        let meta = std::fs::metadata(&dest).unwrap();
+        // The partial read's row would keep winning while this stamp matches, which is what a
+        // copy does when it sets the size and the source's modification time before the bytes.
+        let indexed = store
+            .conn
+            .execute(
+                "UPDATE paths SET size = ?1, mtime = ?2",
+                rusqlite::params![size_key(meta.len()), mtime_millis(&meta)],
+            )
+            .unwrap();
+        assert!(indexed >= 1, "the partial read was indexed");
+        assert_eq!(store.get(&dest).unwrap().unwrap().text, "kept");
     }
 }
