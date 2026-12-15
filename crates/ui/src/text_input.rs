@@ -76,6 +76,8 @@ actions!(
         Copy,
         /// Enter: reports [`InputEvent::Confirm`].
         Confirm,
+        /// Shift+Enter in a left-aligned wrapping box: inserts a line break.
+        InsertLine,
         /// Escape: reports [`InputEvent::Cancel`].
         Cancel,
         /// Opens the edit menu (the menu key, Shift+F10).
@@ -118,6 +120,7 @@ pub fn bind_keys(cx: &mut App) {
         KeyBinding::new("home", Home, ctx),
         KeyBinding::new("end", End, ctx),
         KeyBinding::new("enter", Confirm, ctx),
+        KeyBinding::new("shift-enter", InsertLine, ctx),
         KeyBinding::new("escape", Cancel, ctx),
         // The edit menu from the keyboard, as in a Windows edit box.
         KeyBinding::new("shift-f10", OpenMenu, ctx),
@@ -160,6 +163,9 @@ pub struct TextInput {
     scroll_x: Pixels,
     /// The most rows a wrapping box grows to ([`Self::set_wrap`]); `None`: one line.
     wrap_lines: Option<usize>,
+    /// Rows of a wrapping box start at the left edge ([`Self::align_wrap_to_start`]).
+    /// Centered when false, as the rename box under an icon is.
+    wrap_start: bool,
     /// A wrapping box's rows as drawn last.
     last_wrap: Option<Wrapped>,
     /// How far a wrapping box's rows are scrolled up, so the caret's row stays in view once the
@@ -298,6 +304,7 @@ impl TextInput {
             last_bounds: None,
             scroll_x: Pixels::ZERO,
             wrap_lines: None,
+            wrap_start: false,
             last_wrap: None,
             scroll_y: Pixels::ZERO,
             caret_row: None,
@@ -329,7 +336,8 @@ impl TextInput {
 
     /// Wraps the text onto as many rows as it takes, each centered, the box growing down to at
     /// most `max_lines` rows and scrolling inside past that, as File Explorer's rename box under
-    /// an icon (#982). `None`: one line, scrolled sideways (the default). Up and Down move between
+    /// an icon (#982). [`Self::align_wrap_to_start`] puts the rows at the left edge instead.
+    /// `None`: one line, scrolled sideways (the default). Up and Down move between
     /// the rows. Not for a password field.
     pub fn set_wrap(&mut self, max_lines: Option<usize>, cx: &mut Context<Self>) {
         let max_lines = max_lines.map(|lines| lines.max(1));
@@ -343,6 +351,16 @@ impl TextInput {
         self.scroll_x = Pixels::ZERO;
         self.scroll_y = Pixels::ZERO;
         self.caret_row = None;
+        cx.notify();
+    }
+
+    /// Puts the rows of a wrapping box at the left edge. Without this they are centered, as the
+    /// rename box under an icon is. Shift+Enter then inserts a line break; Enter still confirms.
+    pub fn align_wrap_to_start(&mut self, cx: &mut Context<Self>) {
+        if self.wrap_start {
+            return;
+        }
+        self.wrap_start = true;
         cx.notify();
     }
 
@@ -621,6 +639,16 @@ impl TextInput {
             return;
         }
         cx.emit(InputEvent::Confirm);
+    }
+
+    /// Shift+Enter in a left-aligned wrapping box inserts a line break. Anywhere else the key
+    /// goes on to whatever is around the box.
+    fn insert_line(&mut self, _: &InsertLine, window: &mut Window, cx: &mut Context<Self>) {
+        if self.wrap_lines.is_none() || !self.wrap_start {
+            cx.propagate();
+            return;
+        }
+        self.replace_text_in_range(None, "\n", window, cx);
     }
 
     /// Shift+F10 or the menu key: the edit menu under the caret, its first usable row chosen.
@@ -1417,13 +1445,43 @@ fn follow_caret_y(
 /// the row is full, as GPUI wraps a label, so the rename box breaks the name where the tile's
 /// label did.
 fn wrap_starts(text: &str, font: Font, font_size: Pixels, width: Pixels, cx: &App) -> Vec<usize> {
-    let mut wrapper = cx.text_system().line_wrapper(font, font_size);
-    let fragments = [LineFragment::text(text)];
-    let mut starts = vec![0];
-    for boundary in wrapper.wrap_line(&fragments, width, IndentAdjustment::NoIndent) {
-        if boundary.ix > starts.last().copied().unwrap_or(0) && boundary.ix < text.len() {
-            starts.push(boundary.ix);
+    // A name has no line breaks: the same single pass as before.
+    if !text.contains('\n') {
+        let mut wrapper = cx.text_system().line_wrapper(font, font_size);
+        let fragments = [LineFragment::text(text)];
+        let mut starts = vec![0];
+        for boundary in wrapper.wrap_line(&fragments, width, IndentAdjustment::NoIndent) {
+            if boundary.ix > starts.last().copied().unwrap_or(0) && boundary.ix < text.len() {
+                starts.push(boundary.ix);
+            }
         }
+        return starts;
+    }
+    let mut starts = vec![0];
+    let mut wrapper = cx.text_system().line_wrapper(font, font_size);
+    let mut offset = 0;
+    while offset < text.len() {
+        let rest = &text[offset..];
+        let para_len = rest.find('\n').unwrap_or(rest.len());
+        let paragraph = &rest[..para_len];
+        if !paragraph.is_empty() {
+            let fragments = [LineFragment::text(paragraph)];
+            for boundary in wrapper.wrap_line(&fragments, width, IndentAdjustment::NoIndent) {
+                let ix = offset + boundary.ix;
+                if ix > starts.last().copied().unwrap_or(0) && ix < text.len() {
+                    starts.push(ix);
+                }
+            }
+        }
+        if para_len == rest.len() {
+            break;
+        }
+        // The next row starts after the newline, so this row keeps it.
+        let next = offset + para_len + 1;
+        if next < text.len() && next > starts.last().copied().unwrap_or(0) {
+            starts.push(next);
+        }
+        offset = next;
     }
     starts
 }
@@ -2119,7 +2177,11 @@ fn prepaint_wrapped(
                 &runs_in(runs, &(start..end)),
                 None,
             );
-            let left = ((bounds.size.width - line.width()) / 2.).max(Pixels::ZERO);
+            let left = if input.wrap_start {
+                Pixels::ZERO
+            } else {
+                ((bounds.size.width - line.width()) / 2.).max(Pixels::ZERO)
+            };
             WrapRow { start, line, left }
         })
         .collect();
@@ -2566,6 +2628,7 @@ impl Render for TextInput {
             .on_action(cx.listener(Self::copy))
             .on_action(cx.listener(Self::undo))
             .on_action(cx.listener(Self::confirm))
+            .on_action(cx.listener(Self::insert_line))
             .on_action(cx.listener(Self::cancel))
             .on_action(cx.listener(Self::open_menu_from_keyboard))
             .on_action(cx.listener(Self::menu_up))

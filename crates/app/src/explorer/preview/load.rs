@@ -740,6 +740,7 @@ impl PreviewPane {
             }
             if change != Saved::Content {
                 self.sync_same_item(pdf_target, change == Saved::Details, cx);
+                self.note_description(&path, &entry, false, cx);
                 return;
             }
             same_item = true;
@@ -748,6 +749,7 @@ impl PreviewPane {
             // New item: reset "actual size" to fit.
             self.reset_zoom(cx);
         }
+        self.note_description(&path, &entry, same_item, cx);
         self.start_preview(path, entry, pdf_target, cx);
     }
 

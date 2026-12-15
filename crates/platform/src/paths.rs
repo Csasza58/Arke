@@ -192,6 +192,12 @@ pub fn known_hosts_file() -> Option<PathBuf> {
     roaming_file("known_hosts")
 }
 
+/// `descriptions.sqlite` in the roaming folder: descriptions the user wrote for files. The file
+/// itself is never modified.
+pub fn descriptions_file() -> Option<PathBuf> {
+    roaming_file("descriptions.sqlite")
+}
+
 /// `arke.log` in the local folder.
 pub fn log_file() -> Option<PathBuf> {
     local_file("arke.log")
@@ -245,6 +251,7 @@ mod tests {
             assert_eq!(dir.file_name().and_then(|n| n.to_str()), Some(APP_DIR));
             assert_eq!(settings_file(), Some(dir.join("settings.json")));
             assert_eq!(known_hosts_file(), Some(dir.join("known_hosts")));
+            assert_eq!(descriptions_file(), Some(dir.join("descriptions.sqlite")));
             assert_eq!(roaming_file("shelf.json"), Some(dir.join("shelf.json")));
         } else {
             assert_eq!(settings_file(), None);

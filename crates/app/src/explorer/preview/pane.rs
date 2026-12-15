@@ -23,6 +23,7 @@ use rust_i18n::t;
 use super::super::details::DateTexts;
 use super::super::sizes::Total;
 use super::super::{AppEvent, Services, entry_icon, kind_icon, typed_icon};
+use super::description::DescriptionEditor;
 use super::load::{PdfCache, gzip_summary, shows_pixel_size};
 use super::quick_look::media_loading;
 use super::select::TextSelect;
@@ -147,6 +148,8 @@ pub(crate) struct PreviewPane {
     pub(super) events_tx: flume::Sender<AppEvent>,
     /// The item shown, and what was read of it.
     pub(crate) preview: Option<Preview>,
+    /// The description under the details, for a local file.
+    pub(super) desc: DescriptionEditor,
     /// The reads, scrolling, zoom and dividers.
     pub(crate) previewer: Previewer,
     /// Dates as the details show them (see `details.rs`), kept for the minute they were made in.
@@ -167,15 +170,21 @@ impl PreviewPane {
         events_tx: flume::Sender<AppEvent>,
         cx: &mut Context<Self>,
     ) -> Self {
+        let desc = DescriptionEditor::new(cx);
+        let mut redraw = crate::redraw::follow(crate::redraw::Stores::PREFS, cx);
+        redraw.push(cx.subscribe(desc.input(), |this, _, event, cx| {
+            this.desc.on_input(event, cx);
+        }));
         Self {
             props: PreviewProps::default(),
             services,
             events_tx,
             preview: None,
+            desc,
             previewer: Previewer::new(),
             dates: std::cell::RefCell::default(),
             look_first: std::cell::RefCell::default(),
-            _redraw: crate::redraw::follow(crate::redraw::Stores::PREFS, cx),
+            _redraw: redraw,
         }
     }
 
@@ -217,7 +226,10 @@ impl PreviewPane {
         // redraws, or the pane would be asked to draw again each frame.
         if self.preview.is_some() {
             self.set_preview(None, cx);
+            self.desc.dismiss(cx);
             cx.notify();
+        } else {
+            self.desc.dismiss(cx);
         }
     }
 
@@ -237,6 +249,7 @@ impl PreviewPane {
         self.previewer.zoom.wheel = 0.;
         if !keep {
             self.set_preview(None, cx);
+            self.desc.dismiss(cx);
         }
         cx.notify();
     }
@@ -1393,7 +1406,12 @@ impl PreviewPane {
         clippy::too_many_lines,
         reason = "Layouts for each kind (no selection, archive, folder, other) are kept together for easy comparison"
     )]
-    fn preview_column(&self, pane: gpui::Div, cx: &mut Context<Self>) -> AnyElement {
+    fn preview_column(
+        &self,
+        pane: gpui::Div,
+        window: &Window,
+        cx: &mut Context<Self>,
+    ) -> AnyElement {
         // The text drawn below is placed anew.
         self.previewer.pane_select.begin_frame();
         let Some(preview) = &self.preview else {
@@ -1476,6 +1494,7 @@ impl PreviewPane {
                         .child(list),
                 )
                 .child(self.pane_info_block(preview, cx))
+                .children(self.description_section(preview, window, cx))
                 .into_any_element();
         }
         // The pane's width follows the window or the user's drag, so the frame keeps the image
@@ -1639,7 +1658,38 @@ impl PreviewPane {
             .children((!info_hidden).then(|| self.preview_split_handle(cx)))
             .child(div().flex_none().child(Self::pane_title(preview, cx)))
             .child(self.pane_info_block(preview, cx))
+            .children(self.description_section(preview, window, cx))
             .into_any_element()
+    }
+
+    /// The description under the details. Folders have none.
+    fn description_section(
+        &self,
+        preview: &Preview,
+        window: &Window,
+        cx: &mut Context<Self>,
+    ) -> Option<AnyElement> {
+        if preview.entry.is_dir_like() {
+            None
+        } else {
+            self.desc.section(&preview.path, window, cx)
+        }
+    }
+
+    /// Loads or clears the description for the item `show` is putting on screen.
+    pub(super) fn note_description(
+        &mut self,
+        path: &std::path::Path,
+        entry: &arke_core::Entry,
+        reload: bool,
+        cx: &mut Context<Self>,
+    ) {
+        self.desc.watch(
+            path,
+            super::description::describable(path, entry),
+            reload,
+            cx,
+        );
     }
 
     /// The details under the preview, under their heading. Only in a window too short for the
@@ -1736,12 +1786,12 @@ pub(in crate::explorer) fn toggle_info(cx: &mut gpui::App) {
 /// multiple selection's summary there instead; Quick Look is the pane's floating layer
 /// ([`PreviewPane::render_quick_look`]).
 impl Render for PreviewPane {
-    fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+    fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         crate::redraw::drawing(cx.entity_id());
         let frame = preview_frame(self.props.width).when(self.props.bordered, |frame| {
             frame.border_l_1().border_color(theme::line())
         });
-        self.preview_column(frame, cx)
+        self.preview_column(frame, window, cx)
     }
 }
 
