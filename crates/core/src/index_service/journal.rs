@@ -32,6 +32,23 @@ impl Shared {
             .map(|root| self.opts.journal.as_ref().and_then(|j| j.cursor(root)))
             .collect();
         *self.journaled.lock() = now.iter().map(Option::is_some).collect();
+        // Silent otherwise: such a root is watched, and changes made while Arke was closed are
+        // only found by the next rebuild (#1389).
+        if self.opts.journal.is_some() {
+            for (root, _) in self
+                .opts
+                .roots
+                .iter()
+                .zip(&now)
+                .filter(|(_, c)| c.is_none())
+            {
+                log::info!(
+                    "global search: the index service gave no journal position for {}, \
+                     watching it",
+                    root.display()
+                );
+            }
+        }
         if now.iter().all(Option::is_none) {
             return Start::NoJournal;
         }
@@ -81,6 +98,13 @@ impl Shared {
         };
         let journaled = self.journaled.lock().clone();
         *self.latest.lock() = cursors.to_vec();
+        // After `latest`: a batch of changes the drain took before this doesn't count for the
+        // new positions (see `Shared::applied_up_to`).
+        {
+            let mut applied = self.applied.lock();
+            applied.0 += 1;
+            applied.1 = cursors.to_vec();
+        }
         let mut followers = self.followers.lock();
         followers.clear();
         self.live.store(0, Ordering::Relaxed);
@@ -187,7 +211,7 @@ impl Shared {
                         .map(|Change { path, moved_in }| (path, moved_in)),
                 );
                 // Queue first, then record the position, so a checkpoint sees pending work and
-                // never skips it.
+                // the positions the drain counts as applied never cover a change not queued yet.
                 if let Some(slot) = self.latest.lock().get_mut(root) {
                     *slot = Some(cursor);
                 }

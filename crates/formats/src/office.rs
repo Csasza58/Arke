@@ -840,7 +840,18 @@ pub struct Cell {
     pub text: String,
     /// A number (shown right-aligned)
     pub numeric: bool,
+    /// The cell's font is bold
+    pub bold: bool,
 }
+
+/// Excel's default column width in hundredths of a character (9.140625, the 64 px column).
+const DEFAULT_COL_WIDTH: u32 = 914;
+/// Excel's default row height in hundredths of a point (15 pt, the 20 px row).
+const DEFAULT_ROW_HEIGHT: u32 = 1500;
+/// Widest column or tallest row read, so a corrupt value can't push everything off the screen
+/// (255 characters and 409 points are Excel's own limits).
+const MAX_COL_WIDTH: u32 = 25_500;
+const MAX_ROW_HEIGHT: u32 = 40_900;
 
 /// The top-left part of a sheet.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
@@ -856,6 +867,16 @@ pub struct Sheet {
     pub total_rows: Option<u32>,
     /// A part was larger than the preview reads (cells may be missing)
     pub truncated: bool,
+    /// Widths the sheet sets for its columns from A, in hundredths of a character (0: not set;
+    /// at most [`SHEET_COLS`] entries)
+    pub col_widths: Vec<u32>,
+    /// The width of the columns it sets none for, in hundredths of a character (0: not set)
+    pub default_col_width: u32,
+    /// Heights the sheet sets for its rows from 1, in hundredths of a point (0: not set; at most
+    /// one per row shown)
+    pub row_heights: Vec<u32>,
+    /// The height of the rows it sets none for, in hundredths of a point (0: not set)
+    pub default_row_height: u32,
 }
 
 impl Sheet {
@@ -863,6 +884,40 @@ impl Sheet {
     pub fn columns(&self) -> usize {
         self.rows.iter().map(Vec::len).max().unwrap_or(0)
     }
+
+    /// Width of 0-based column `col` in hundredths of a character, as the sheet sets it. `None`
+    /// when the sheet says nothing about widths at all (made by a tool that leaves them to the
+    /// reader), so the caller can size columns by their text.
+    pub fn col_width(&self, col: usize) -> Option<u32> {
+        let set = self.col_widths.get(col).copied().filter(|&w| w > 0);
+        set.or_else(|| (self.default_col_width > 0).then_some(self.default_col_width))
+            .or_else(|| {
+                self.col_widths
+                    .iter()
+                    .any(|&w| w > 0)
+                    .then_some(DEFAULT_COL_WIDTH)
+            })
+    }
+
+    /// Height of 0-based row `row` in hundredths of a point, as the sheet sets it. `None` when
+    /// the sheet sets no heights at all.
+    pub fn row_height(&self, row: usize) -> Option<u32> {
+        let set = self.row_heights.get(row).copied().filter(|&h| h > 0);
+        set.or_else(|| (self.default_row_height > 0).then_some(self.default_row_height))
+            .or_else(|| {
+                self.row_heights
+                    .iter()
+                    .any(|&h| h > 0)
+                    .then_some(DEFAULT_ROW_HEIGHT)
+            })
+    }
+}
+
+/// An Excel size attribute ("12.75") in hundredths, capped at `max`. `None` for what isn't a
+/// positive number.
+fn hundredths(value: &str, max: u32) -> Option<u32> {
+    let v: f64 = value.trim().parse().ok()?;
+    (v.is_finite() && v > 0.).then(|| ((v * 100.).round() as u32).min(max))
 }
 
 /// A workbook's sheet names and one sheet's cells.
@@ -1004,11 +1059,21 @@ fn classify_format(code: &str) -> Format {
     Format::General
 }
 
-/// Number format per cell style index, from `styles.xml`.
-fn parse_number_formats(part: &Part) -> Result<Vec<Format>, OfficeError> {
+/// What a cell style (an index into `cellXfs`) changes about a cell.
+#[derive(Clone, Copy, Debug)]
+struct CellStyle {
+    format: Format,
+    bold: bool,
+}
+
+/// Number format and boldness per cell style index, from `styles.xml`.
+fn parse_cell_styles(part: &Part) -> Result<Vec<CellStyle>, OfficeError> {
     let mut custom: HashMap<u32, String> = HashMap::new();
-    let mut xf_ids: Vec<u32> = Vec::new();
-    let mut in_xfs = false;
+    // Per `cellXfs` entry: number format id and font index
+    let mut xfs: Vec<(u32, usize)> = Vec::new();
+    // Per font: bold
+    let mut fonts: Vec<bool> = Vec::new();
+    let (mut in_xfs, mut in_fonts) = (false, false);
     let mut xml = Xml::new(part);
     while let Some(event) = xml.next()? {
         match event {
@@ -1021,24 +1086,37 @@ fn parse_number_formats(part: &Part) -> Result<Vec<Format>, OfficeError> {
                         custom.insert(id, code);
                     }
                 }
+                "fonts" => in_fonts = true,
+                "font" if in_fonts => fonts.push(false),
+                "b" if in_fonts => {
+                    if let Some(bold) = fonts.last_mut() {
+                        *bold = toggle(&e);
+                    }
+                }
                 "cellXfs" => in_xfs = true,
-                "xf" if in_xfs => xf_ids.push(
+                "xf" if in_xfs => xfs.push((
                     attr(&e, "numFmtId")
                         .and_then(|v| v.parse().ok())
                         .unwrap_or(0),
-                ),
+                    attr(&e, "fontId").and_then(|v| v.parse().ok()).unwrap_or(0),
+                )),
                 _ => {}
             },
-            Event::End(e) if e.local_name().as_ref() == "cellXfs" => in_xfs = false,
+            Event::End(e) => match e.local_name().as_ref() {
+                "cellXfs" => in_xfs = false,
+                "fonts" => in_fonts = false,
+                _ => {}
+            },
             _ => {}
         }
     }
-    Ok(xf_ids
+    Ok(xfs
         .into_iter()
-        .map(|id| {
-            custom
+        .map(|(id, font)| CellStyle {
+            format: custom
                 .get(&id)
-                .map_or_else(|| builtin_format(id), |c| classify_format(c))
+                .map_or_else(|| builtin_format(id), |c| classify_format(c)),
+            bold: fonts.get(font).copied().unwrap_or(false),
         })
         .collect())
 }
@@ -1196,12 +1274,46 @@ fn parse_sheet(part: &Part, sheet: &mut Sheet) -> Result<Vec<RawCell>, OfficeErr
                             sheet.total_rows = parse_ref(last).1;
                         }
                     }
+                    "sheetFormatPr" => {
+                        sheet.default_col_width = attr(e, "defaultColWidth")
+                            .and_then(|w| hundredths(&w, MAX_COL_WIDTH))
+                            .unwrap_or(0);
+                        sheet.default_row_height = attr(e, "defaultRowHeight")
+                            .and_then(|h| hundredths(&h, MAX_ROW_HEIGHT))
+                            .unwrap_or(0);
+                    }
+                    // `<col min="2" max="4" width="12.7"/>`: one entry for a run of columns.
+                    "col" => {
+                        let first = attr(e, "min").and_then(|v| v.parse::<u32>().ok());
+                        let last = attr(e, "max").and_then(|v| v.parse::<u32>().ok());
+                        if let (Some(first), Some(width)) = (
+                            first.filter(|&c| c >= 1),
+                            attr(e, "width").and_then(|w| hundredths(&w, MAX_COL_WIDTH)),
+                        ) {
+                            let last = last.unwrap_or(first).min(SHEET_COLS);
+                            if sheet.col_widths.len() < last as usize {
+                                sheet.col_widths.resize(last as usize, 0);
+                            }
+                            for c in first..=last {
+                                sheet.col_widths[c as usize - 1] = width;
+                            }
+                        }
+                    }
                     "row" => {
                         row = attr(e, "r").and_then(|r| r.parse().ok()).unwrap_or(row + 1);
                         col = 0;
                         if row > SHEET_ROWS {
                             sheet.more_rows = true;
                             break;
+                        }
+                        if let Some(height) =
+                            attr(e, "ht").and_then(|h| hundredths(&h, MAX_ROW_HEIGHT))
+                            && row >= 1
+                        {
+                            if sheet.row_heights.len() < row as usize {
+                                sheet.row_heights.resize(row as usize, 0);
+                            }
+                            sheet.row_heights[row as usize - 1] = height;
                         }
                     }
                     "c" => {
@@ -1388,7 +1500,7 @@ pub fn read_workbook(reader: impl Read + Seek, index: usize) -> Result<Workbook,
     let formats = match rel_of(&rels, "/styles") {
         Some(styles) => pkg
             .read(&styles, MAX_STYLES)?
-            .and_then(|part| parse_number_formats(&part).ok())
+            .and_then(|part| parse_cell_styles(&part).ok())
             .unwrap_or_default(),
         None => Vec::new(),
     };
@@ -1410,9 +1522,11 @@ pub fn read_workbook(reader: impl Read + Seek, index: usize) -> Result<Workbook,
     // Dense grid up to the last used row and column.
     let mut grid: BTreeMap<u32, BTreeMap<u32, Cell>> = BTreeMap::new();
     for cell in cells {
+        let style = formats.get(cell.style).copied();
+        let bold = style.is_some_and(|s| s.bold);
         let (text, numeric) = match cell.value {
             RawValue::Number(raw) => {
-                let format = formats.get(cell.style).copied().unwrap_or(Format::General);
+                let format = style.map_or(Format::General, |s| s.format);
                 (format_number(&raw, format, date1904), true)
             }
             RawValue::Shared(ix) => (shared.get(&ix).cloned().unwrap_or_default(), false),
@@ -1422,9 +1536,15 @@ pub fn read_workbook(reader: impl Read + Seek, index: usize) -> Result<Workbook,
         if text.is_empty() {
             continue;
         }
-        grid.entry(cell.row)
-            .or_default()
-            .insert(cell.col, Cell { text, numeric });
+        let cell_at = grid.entry(cell.row).or_default();
+        cell_at.insert(
+            cell.col,
+            Cell {
+                text,
+                numeric,
+                bold,
+            },
+        );
     }
     let last_row = grid.keys().next_back().copied().unwrap_or(0);
     let last_col = grid
@@ -1446,6 +1566,7 @@ pub fn read_workbook(reader: impl Read + Seek, index: usize) -> Result<Workbook,
             row
         })
         .collect();
+    sheet.row_heights.resize(sheet.rows.len(), 0);
     book.sheet = sheet;
     Ok(book)
 }
@@ -1959,6 +2080,16 @@ pub mod fixtures {
     /// An `.xlsx` with these sheets (name, `<sheetData>` contents), shared strings and extra
     /// `styles.xml` content (`<numFmts>` and `<cellXfs>`).
     pub fn xlsx(sheets: &[(&str, &str)], shared: &[&str], styles: &str) -> Vec<u8> {
+        xlsx_with(sheets, shared, styles, "")
+    }
+
+    /// [`xlsx`] with `before_data` (`<sheetFormatPr>`, `<cols>`) ahead of every `<sheetData>`.
+    pub fn xlsx_with(
+        sheets: &[(&str, &str)],
+        shared: &[&str],
+        styles: &str,
+        before_data: &str,
+    ) -> Vec<u8> {
         const S: &str = "http://schemas.openxmlformats.org/spreadsheetml/2006/main";
         let mut book = format!(
             r#"<?xml version="1.0"?><workbook xmlns="{S}" xmlns:r="{REL}"><workbookPr/><sheets>"#
@@ -1986,7 +2117,7 @@ pub mod fixtures {
             parts.push((
                 format!("xl/worksheets/sheet{n}.xml"),
                 format!(
-                    r#"<?xml version="1.0"?><worksheet xmlns="{S}"><sheetData>{data}</sheetData></worksheet>"#
+                    r#"<?xml version="1.0"?><worksheet xmlns="{S}">{before_data}<sheetData>{data}</sheetData></worksheet>"#
                 )
                 .into_bytes(),
             ));
@@ -2364,10 +2495,74 @@ mod tests {
                 Cell::default(),
                 Cell {
                     text: "7".into(),
-                    numeric: true
+                    numeric: true,
+                    bold: false
                 }
             ]]
         );
+    }
+
+    /// #1402: the widths and heights a sheet sets reach the preview, with the default for the rest.
+    #[test]
+    fn workbook_column_widths_and_row_heights() {
+        let before = r#"<sheetFormatPr defaultRowHeight="15"/><cols><col min="1" max="1" width="4.5" customWidth="1"/><col min="3" max="4" width="20" customWidth="1"/><col min="9000" max="9100" width="50"/></cols>"#;
+        let data = r#"<row r="1" ht="30" customHeight="1"><c r="A1"><v>1</v></c><c r="E1"><v>2</v></c></row><row r="2"><c r="A2"><v>3</v></c></row><row r="3" ht="12.75"><c r="A3"><v>4</v></c></row>"#;
+        let bytes = fixtures::xlsx_with(&[("S", data)], &[], "", before);
+        let sheet = read_workbook(Cursor::new(bytes), 0).unwrap().sheet;
+        assert_eq!(sheet.columns(), 5);
+        assert_eq!(sheet.col_width(0), Some(450));
+        // Not set: the default column
+        assert_eq!(sheet.col_width(1), Some(DEFAULT_COL_WIDTH));
+        assert_eq!(sheet.col_width(2), Some(2000));
+        assert_eq!(sheet.col_width(3), Some(2000));
+        assert_eq!(sheet.col_width(4), Some(DEFAULT_COL_WIDTH));
+        // A run far past the columns shown is cut, not stored
+        assert!(sheet.col_widths.len() <= SHEET_COLS as usize);
+        assert_eq!(sheet.row_heights, [3000, 0, 1275]);
+        assert_eq!(sheet.row_height(0), Some(3000));
+        // Not set: `defaultRowHeight`
+        assert_eq!(sheet.row_height(1), Some(1500));
+        assert_eq!(sheet.row_height(2), Some(1275));
+    }
+
+    #[test]
+    fn a_sheet_without_sizes_leaves_them_to_the_reader() {
+        let data = r#"<row r="1"><c r="A1"><v>1</v></c></row>"#;
+        let sheet = read_workbook(Cursor::new(fixtures::xlsx(&[("S", data)], &[], "")), 0)
+            .unwrap()
+            .sheet;
+        assert_eq!(sheet.col_width(0), None);
+        assert_eq!(sheet.row_height(0), None);
+        // A default column width alone is a width for every column.
+        let bytes = fixtures::xlsx_with(
+            &[("S", data)],
+            &[],
+            "",
+            r#"<sheetFormatPr defaultColWidth="12.5" defaultRowHeight="18"/>"#,
+        );
+        let sheet = read_workbook(Cursor::new(bytes), 0).unwrap().sheet;
+        assert_eq!(sheet.col_width(7), Some(1250));
+        assert_eq!(sheet.row_height(0), Some(1800));
+        // Nonsense sizes are ignored or capped.
+        let bytes = fixtures::xlsx_with(
+            &[("S", r#"<row r="1" ht="-3"><c r="A1"><v>1</v></c></row>"#)],
+            &[],
+            "",
+            r#"<cols><col min="1" max="1" width="99999"/><col min="2" max="2" width="x"/></cols>"#,
+        );
+        let sheet = read_workbook(Cursor::new(bytes), 0).unwrap().sheet;
+        assert_eq!(sheet.col_width(0), Some(MAX_COL_WIDTH));
+        assert_eq!(sheet.row_height(0), None);
+    }
+
+    #[test]
+    fn bold_cells_follow_their_font() {
+        let styles = r#"<fonts><font><sz val="11"/></font><font><b/></font><font><b val="0"/></font></fonts><cellXfs><xf numFmtId="0" fontId="0"/><xf numFmtId="0" fontId="1"/><xf numFmtId="0" fontId="2"/></cellXfs>"#;
+        let data = r#"<row r="1"><c r="A1" s="0"><v>1</v></c><c r="B1" s="1"><v>2</v></c><c r="C1" s="2"><v>3</v></c><c r="D1"><v>4</v></c></row>"#;
+        let bytes = fixtures::xlsx(&[("S", data)], &[], styles);
+        let row = read_workbook(Cursor::new(bytes), 0).unwrap().sheet.rows;
+        let bold: Vec<bool> = row[0].iter().map(|c| c.bold).collect();
+        assert_eq!(bold, [false, true, false, false]);
     }
 
     #[test]

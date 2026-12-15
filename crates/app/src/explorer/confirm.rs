@@ -231,6 +231,9 @@ pub(crate) enum ConfirmAction {
     /// Confirming keeps the dialog up while the system's prompt is: a "no" there comes back to
     /// it, anything else closes it.
     Elevate(Box<AdminDialog>),
+    /// Let the location of the remote file `path` send it on to `server` from now on, without
+    /// the sign-in, and open it again (#381, #1404).
+    Redirect { path: PathBuf, server: String },
 }
 
 /// The dialog asking to run a rename or a new item as administrator (#586).
@@ -257,7 +260,9 @@ impl ConfirmAction {
     fn cancel_label(&self) -> SharedString {
         match self {
             Self::DropProperties(_) => t!("conflict.skip"),
-            Self::Op(..) | Self::NoBin { .. } | Self::Elevate(_) => t!("confirm.cancel"),
+            Self::Op(..) | Self::NoBin { .. } | Self::Elevate(_) | Self::Redirect { .. } => {
+                t!("confirm.cancel")
+            }
         }
         .into_owned()
         .into()
@@ -430,6 +435,32 @@ impl Explorer {
             return;
         };
         self.ask_no_recycle_bin(Vec::new(), purge, why, follow, window, cx);
+    }
+
+    /// Asks whether to get the remote file a server sent on to another server from there
+    /// (`redirect_ask`, #381, #1404): Go allows that server for the location from now on, without
+    /// the sign-in, and opens the file again; Cancel leaves it. Called during render, since the
+    /// dialog takes focus, and only once no other dialog is open.
+    pub(super) fn poll_redirect_ask(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        if self.confirm_dialog.is_open() {
+            return;
+        }
+        let Some((path, server)) = self.redirect_ask.take() else {
+            return;
+        };
+        let name = path
+            .file_name()
+            .map_or_else(String::new, |n| n.to_string_lossy().into_owned());
+        let host = arke_remote::redirect::shown_server(&server);
+        self.ask(
+            t!("redirect.title").into_owned(),
+            t!("redirect.body", name = name, host = host).into_owned(),
+            t!("redirect.go").into_owned(),
+            false,
+            ConfirmAction::Redirect { path, server },
+            window,
+            cx,
+        );
     }
 
     /// Asks about the items copies and moves kept back because the destination can't keep some of
@@ -680,6 +711,10 @@ impl Explorer {
             }
             ConfirmAction::DropProperties(ask) => self.run_without_properties(*ask, cx),
             ConfirmAction::Elevate(_) => {}
+            ConfirmAction::Redirect { path, server } => {
+                crate::remote_shell::allow_redirect(&self.services.remotes, &path, &server, cx);
+                self.open_file(path, cx);
+            }
         }
         cx.notify();
     }
@@ -722,9 +757,10 @@ impl Explorer {
         if let Some(mut confirm) = self.confirm_dialog.open.take() {
             let skipped = match &mut confirm.action {
                 ConfirmAction::DropProperties(ask) => Some(std::mem::take(&mut ask.failed)),
-                ConfirmAction::Op(..) | ConfirmAction::NoBin { .. } | ConfirmAction::Elevate(_) => {
-                    None
-                }
+                ConfirmAction::Op(..)
+                | ConfirmAction::NoBin { .. }
+                | ConfirmAction::Elevate(_)
+                | ConfirmAction::Redirect { .. } => None,
             };
             crate::motion::Leaving::start(
                 self,

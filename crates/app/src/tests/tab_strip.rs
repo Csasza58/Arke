@@ -209,6 +209,13 @@ fn scroll_buttons_show_when_the_tabs_overflow(cx: &mut TestAppContext) {
     );
     assert_eq!(offset(&ws, cx), px(0.), "the first tab, active, is in view");
     assert_eq!(edges(&ws, cx), (false, true), "only forward at the start");
+    // "All tabs" right after them, before "+", as in the title bar (#318).
+    let all = bounds(cx, "all-tabs");
+    let new_tab = bounds(cx, "strip-new-tab");
+    assert!(
+        all.left() >= right.right() - px(0.5) && all.right() <= new_tab.left() + px(0.5),
+        "between the forward button and +: {right:?} {all:?} {new_tab:?}"
+    );
 
     // Back at the start does nothing.
     press(cx, left.center());
@@ -275,6 +282,7 @@ fn scroll_buttons_show_when_the_tabs_overflow(cx: &mut TestAppContext) {
             && cx.debug_bounds("strip-scroll-right").is_none(),
         "three tabs fit again: no buttons"
     );
+    assert!(cx.debug_bounds("all-tabs").is_none(), "nor the list");
 }
 
 /// A tab on the strip shows its folder's full path on hover, as a tab in the sidebar does; the

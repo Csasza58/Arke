@@ -1149,6 +1149,32 @@ impl Explorer {
             .into_any_element()
     }
 
+    /// The keys that choose each scope, under its segment, as they are set in Settings (#1033): a
+    /// segment is too narrow to hold its name and "Ctrl+Shift+F" side by side. A scope whose key
+    /// was cleared leaves its place empty, so the others stay under their segments.
+    fn scope_keys_row(cx: &App) -> AnyElement {
+        let overrides = crate::settings::SettingsStore::try_global(cx)
+            .map_or_else(Default::default, |s| s.read(cx).settings.shortcuts.clone());
+        let cells = ["focus_filter", "focus_search", "focus_computer_search"].map(|id| {
+            let key = crate::commands::find(id)
+                .and_then(|command| crate::commands::shown_key(command, &overrides, cx));
+            div()
+                .flex_1()
+                .min_w_0()
+                .flex()
+                .justify_center()
+                .children(key.map(crate::components::Keycap::new))
+        });
+        // The track's padding and gap, so each key is centered under its segment.
+        div()
+            .debug_selector(|| "scope-keys".to_owned())
+            .flex()
+            .gap(theme::s_2())
+            .px(theme::s_2())
+            .children(cells)
+            .into_any_element()
+    }
+
     /// The search panel below the focused box (floats over the content): where to search, what
     /// that scope does (index status for "this PC"), the filters, and a keyboard hint.
     pub(super) fn render_scope_strip(
@@ -1234,9 +1260,11 @@ impl Explorer {
                         crate::components::Segmented::new()
                             .into_div()
                             .id("scope-group")
+                            .debug_selector(|| "scope-group".to_owned())
                             .a11y(gpui::Role::RadioGroup, t!("scope.section"))
                             .children(segments),
                     )
+                    .child(Self::scope_keys_row(cx))
                     .child(status),
             )
             .child(self.render_filter_section(cursor, cx))

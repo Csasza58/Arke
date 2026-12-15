@@ -15,6 +15,12 @@ fn open_folder(
 ) -> (Arc<FakeShell>, Entity<Explorer>, &mut VisualTestContext) {
     let fs = FakeFs::new();
     fs.insert_dir(r"C:\p", have);
+    // A file the clipboard lists: there, so pasting it copies it (one not there takes the
+    // clipboard's data object, #678).
+    fs.insert_dir(
+        r"C:\other",
+        vec![Entry::new("x.txt", EntryKind::File, 1, None, 0)],
+    );
     let shell = Arc::new(FakeShell::default());
     *shell.clock.lock() = Some(NOW);
     apply_to_fake_fs(&fs, &shell);
@@ -136,6 +142,7 @@ fn a_taken_name_is_numbered(cx: &mut TestAppContext) {
 }
 
 #[gpui::test]
+#[cfg_attr(not(windows), ignore = "written with Windows paths")]
 fn files_on_the_clipboard_still_paste_files(cx: &mut TestAppContext) {
     let (shell, view, cx) = open_folder(cx, vec![]);
     // Files and text together, as some programs copy them: the files win.

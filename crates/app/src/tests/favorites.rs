@@ -226,6 +226,56 @@ fn a_list_entry_dropped_outside_the_sidebar_is_removed_until_undone(cx: &mut Tes
     );
 }
 
+/// "Remove from favorites" in a tile's menu offers Undo too, as a drag off the sidebar does: a
+/// favorite removed by mistake comes back in its slot (#1081).
+#[gpui::test]
+fn removing_a_favorite_from_its_menu_can_be_undone(cx: &mut TestAppContext) {
+    let (_ws, cx) = window(cx);
+    change(cx, |st| st.favorites = Some(vec![p("a"), p("b"), p("c")]));
+    refresh(cx);
+    side_menus::right_click(cx, "tile-slot-1");
+    side_menus::pick(cx, &t!("sidebar.remove_favorite"));
+    refresh(cx);
+    assert_eq!(current(cx).favorites, Some(vec![p("a"), p("c")]));
+    let at = bounds(cx, "toast-notice-action-0").center();
+    click(cx, at);
+    assert_eq!(
+        current(cx).favorites,
+        Some(vec![p("a"), p("b"), p("c")]),
+        "back in its slot"
+    );
+}
+
+/// The Favorites heading's "Add back default folders ›" lists Windows' own folders that aren't
+/// favorites any more, where Windows has them, and adds one back; with all of them favorites the
+/// row isn't there (#1081).
+#[gpui::test]
+fn a_default_folder_taken_off_comes_back_from_the_heading(cx: &mut TestAppContext) {
+    let (_ws, cx) = window(cx);
+    let desktop = PathBuf::from(r"C:\home\Desktop");
+    let add_back = t!("sidebar.add_back_defaults").into_owned();
+    // The default tiles are those folders: nothing to add back.
+    side_menus::right_click(cx, "pin-list-label");
+    let rows = side_menus::labels(cx).expect("the heading's menu");
+    assert!(!rows.contains(&add_back), "{rows:?}");
+    cx.simulate_keystrokes("escape");
+    change(cx, |st| st.favorites = Some(vec![p("a")]));
+    refresh(cx);
+    side_menus::right_click(cx, "pin-list-label");
+    side_menus::pick(cx, &add_back);
+    assert_eq!(
+        side_menus::labels(cx),
+        Some(vec!["Desktop".to_owned()]),
+        "in a submenu"
+    );
+    side_menus::pick(cx, "Desktop");
+    refresh(cx);
+    assert!(current(cx).is_pinned(&desktop, &[]), "a favorite again");
+    side_menus::right_click(cx, "pin-list-label");
+    let rows = side_menus::labels(cx).expect("the heading's menu");
+    assert!(!rows.contains(&add_back), "nothing left to add: {rows:?}");
+}
+
 /// Dragged out and back over the sidebar, a favorite stops showing it would go and stays.
 #[gpui::test]
 fn a_favorite_dragged_out_and_back_stays(cx: &mut TestAppContext) {
@@ -615,7 +665,8 @@ fn unpinning_the_recycle_bin_says_it_is_on_home(cx: &mut TestAppContext) {
     let (ws, cx) = window(cx);
     assert!(current(cx).recycle_pinned);
     side_menus::right_click(cx, "recycle-drop");
-    side_menus::pick(cx, &t!("sidebar.remove_favorite"));
+    // A section of its own (#1026): hidden as the others are.
+    side_menus::pick(cx, &t!("layout.hide_item", name = t!("recycle.title")));
     assert!(!current(cx).recycle_pinned);
     let view = ws.update(cx, |ws, _| ws.active_view().clone());
     assert_eq!(
@@ -1147,9 +1198,10 @@ fn drawn_rows(keys: &[&str]) -> Vec<String> {
         .collect()
 }
 
-/// The folder actions after the favorites' rows, the same for every folder on this PC. The file
+/// The folder actions after the favorites' rows, the same for every folder on this PC; the last
+/// is the Windows menu, which a folder of the tree and a favorite have as a drive does. The file
 /// manager row names the system's own (`explorer::open_in_file_manager_label`).
-const FOLDER_TAIL: [&str; 5] = [
+const FOLDER_TAIL: [&str; 7] = [
     "-",
     "menu.open_terminal",
     if cfg!(target_os = "linux") {
@@ -1157,8 +1209,10 @@ const FOLDER_TAIL: [&str; 5] = [
     } else {
         "menu.open_in_explorer"
     },
+    "menu.copy",
     "menu.copy_path",
     "menu.properties",
+    "menu.more_options",
 ];
 
 /// A favorite has the same menu wherever it is, in the same order: a tile and a list row differ
@@ -1190,7 +1244,12 @@ fn folder_menus_match_wherever_the_folder_is(cx: &mut TestAppContext) {
         }
         side_menus::drawn(cx).expect("a menu opens")
     };
-    let open = ["sidebar.open_in_new_tab|menu.ctrl_click", "-"];
+    let open = [
+        "sidebar.open_in_new_tab|menu.ctrl_click",
+        "menu.open_new_window",
+        "menu.open_in_split",
+        "-",
+    ];
     let with = |rows: &[&str]| {
         let all: Vec<&str> = open
             .iter()
@@ -1326,6 +1385,52 @@ fn favorite_icons_are_asked_for_at_the_window_scale_on_a_page(cx: &mut TestAppCo
         cx.run_until_parked();
         assert_eq!(asked(cx), wanted, "on the page of {selector}");
     }
+}
+
+/// #1400: the collapsed sidebar draws a pinned Downloads, Documents, Pictures, Music or Videos
+/// with the icon the list gives it, not a plain folder; any other pinned folder keeps the folder.
+#[gpui::test]
+fn the_collapsed_sidebar_keeps_the_icons_of_pinned_known_folders(cx: &mut TestAppContext) {
+    let known = [
+        ("Downloads", KnownFolder::Downloads, "KfDownload"),
+        ("Documents", KnownFolder::Documents, "KfDocuments"),
+        ("Pictures", KnownFolder::Pictures, "KfPictures"),
+        ("Music", KnownFolder::Music, "KfMusic"),
+        ("Videos", KnownFolder::Videos, "KfVideos"),
+    ];
+    let home = PathBuf::from(r"C:\Users\me");
+    let fs = FakeFs::new();
+    fs.insert_dir(r"C:\w", vec![dir("plain")]);
+    fs.insert_dir(p("plain"), Vec::new());
+    fs.insert_dir(&home, known.iter().map(|(name, ..)| dir(name)).collect());
+    let shell = Arc::new(FakeShell::default());
+    for (name, kind, _) in known {
+        fs.insert_dir(home.join(name), Vec::new());
+        shell.extra_places.lock().push(Place {
+            label: name.into(),
+            path: home.join(name),
+            kind: PlaceKind::Folder(kind),
+        });
+    }
+    let (ws, cx) = setup_workspace_with(cx, fs, shell, r"C:\w");
+    let view = ws.update(cx, |ws, _| ws.active_view().clone());
+    wait_until(cx, &view, "load", loaded(r"C:\w"));
+    wait_until(cx, &view, "places", |v| v.places.len() > 5);
+    cx.simulate_resize(gpui::size(px(1200.), px(900.)));
+    let mut pinned: Vec<PathBuf> = known.iter().map(|(name, ..)| home.join(name)).collect();
+    pinned.push(p("plain"));
+    change(cx, |st| {
+        st.pinned = pinned;
+        st.sidebar_collapsed = true;
+    });
+    refresh(cx);
+    for (name, _, icon) in known {
+        assert!(
+            drawn(cx, &format!("rail-pin-icon {name} Some({icon})")),
+            "{name} keeps its icon"
+        );
+    }
+    assert!(drawn(cx, "rail-pin-icon plain Some(Folder)"));
 }
 
 /// #807: a space typed in a favorite's rename box is part of the name; it doesn't open the row,

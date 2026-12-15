@@ -17,6 +17,7 @@ place.profile:
   ru: "Папка пользователя"
   fr: "Dossier utilisateur"
   ko: "사용자 폴더"
+  th: "โฟลเดอร์ผู้ใช้"
   hu: Felhasználói mappa
 place.desktop:
   en: Desktop
@@ -29,6 +30,7 @@ place.desktop:
   ru: "Рабочий стол"
   fr: "Bureau"
   ko: "바탕 화면"
+  th: "เดสก์ท็อป"
   hu: Asztal
 place.downloads:
   en: Downloads
@@ -41,6 +43,7 @@ place.downloads:
   ru: "Загрузки"
   fr: "Téléchargements"
   ko: "다운로드"
+  th: "ดาวน์โหลด"
   hu: Letöltések
 place.documents:
   en: Documents
@@ -53,6 +56,7 @@ place.documents:
   ru: "Документы"
   fr: "Documents"
   ko: "문서"
+  th: "เอกสาร"
   hu: Dokumentumok
 place.pictures:
   en: Pictures
@@ -65,6 +69,7 @@ place.pictures:
   ru: "Изображения"
   fr: "Images"
   ko: "사진"
+  th: "รูปภาพ"
   hu: Képek
 place.music:
   en: Music
@@ -77,6 +82,7 @@ place.music:
   ru: "Музыка"
   fr: "Musique"
   ko: "음악"
+  th: "เพลง"
   hu: Zene
 place.videos:
   en: Videos
@@ -89,6 +95,7 @@ place.videos:
   ru: "Видео"
   fr: "Vidéos"
   ko: "동영상"
+  th: "วิดีโอ"
   hu: Videók
 # ─── Top bar
 nav.back:
@@ -102,6 +109,7 @@ nav.back:
   ru: "Назад (Alt+←)"
   fr: "Précédent (Alt+←)"
   ko: "뒤로 (Alt+←)"
+  th: "ย้อนกลับ (Alt+←)"
   hu: Vissza (Alt+←)
 nav.forward:
   en: Forward (Alt+→)
@@ -114,6 +122,7 @@ nav.forward:
   ru: "Вперед (Alt+→)"
   fr: "Suivant (Alt+→)"
   ko: "앞으로 (Alt+→)"
+  th: "ไปข้างหน้า (Alt+→)"
   hu: Előre (Alt+→)
 nav.back_to:
   en: "Back to %{folder} (Alt+←)"
@@ -126,6 +135,7 @@ nav.back_to:
   ru: "Назад в «%{folder}» (Alt+←)"
   fr: "Retour à %{folder} (Alt+←)"
   ko: "%{folder}(으)로 뒤로 (Alt+←)"
+  th: "ย้อนกลับไปที่ %{folder} (Alt+←)"
   hu: "Vissza ide: %{folder} (Alt+←)"
 nav.forward_to:
   en: "Forward to %{folder} (Alt+→)"
@@ -138,6 +148,7 @@ nav.forward_to:
   ru: "Вперед в «%{folder}» (Alt+→)"
   fr: "Avancer à %{folder} (Alt+→)"
   ko: "%{folder}(으)로 앞으로 (Alt+→)"
+  th: "ไปข้างหน้าที่ %{folder} (Alt+→)"
   hu: "Előre ide: %{folder} (Alt+→)"
 nav.up:
   en: Up (Alt+↑)
@@ -150,6 +161,7 @@ nav.up:
   ru: "Вверх (Alt+↑)"
   fr: "Monter d'un niveau (Alt+↑)"
   ko: "위로 (Alt+↑)"
+  th: "ขึ้นไปหนึ่งระดับ (Alt+↑)"
   hu: Fel (Alt+↑)
 nav.refresh:
   en: Refresh (F5)
@@ -162,6 +174,7 @@ nav.refresh:
   ru: "Обновить (F5)"
   fr: "Actualiser (F5)"
   ko: "새로 고침 (F5)"
+  th: "รีเฟรช (F5)"
   hu: Frissítés (F5)
 path.placeholder:
   en: Type a path, e.g. C:\Windows or %USERPROFILE%
@@ -174,6 +187,7 @@ path.placeholder:
   ru: "Введите путь, например C:\\Windows или %USERPROFILE%"
   fr: "Saisissez un chemin, par ex. C:\\Windows ou %USERPROFILE%"
   ko: "경로 입력(예: C:\\Windows, %USERPROFILE%)"
+  th: "พิมพ์พาธ เช่น C:\\Windows หรือ %USERPROFILE%"
   hu: "Írjon be egy elérési utat, például C:\\Windows vagy %USERPROFILE%"
 filter.placeholder:
   en: Search (Ctrl+F)
@@ -186,6 +200,7 @@ filter.placeholder:
   ru: "Поиск (Ctrl+F)"
   fr: "Rechercher (Ctrl+F)"
   ko: "검색 (Ctrl+F)"
+  th: "ค้นหา (Ctrl+F)"
   hu: Keresés (Ctrl+F)
 filter.placeholder_in:
   en: "Search %{folder} (Ctrl+F)"
@@ -198,6 +213,7 @@ filter.placeholder_in:
   ru: "Поиск в «%{folder}» (Ctrl+F)"
   fr: "Rechercher dans %{folder} (Ctrl+F)"
   ko: "%{folder} 검색 (Ctrl+F)"
+  th: "ค้นหาใน %{folder} (Ctrl+F)"
   hu: "Keresés itt: %{folder} (Ctrl+F)"
 filter.chip_tip:
   en: Show this filter in the search box
@@ -210,6 +226,7 @@ filter.chip_tip:
   ru: "Показать этот фильтр в поле поиска"
   fr: "Afficher ce filtre dans la zone de recherche"
   ko: "이 필터를 검색 상자에 표시"
+  th: "แสดงตัวกรองนี้ในกล่องค้นหา"
   hu: Szűrő megjelenítése a keresőmezőben
 filter.search_placeholder:
   en: Search subfolders
@@ -222,6 +239,7 @@ filter.search_placeholder:
   ru: "Поиск в подпапках"
   fr: "Rechercher dans les sous-dossiers"
   ko: "하위 폴더 검색"
+  th: "ค้นหาในโฟลเดอร์ย่อย"
   hu: Keresés az almappákban
 filter.search_in_placeholder:
   en: "Search subfolders of %{name}"
@@ -234,6 +252,7 @@ filter.search_in_placeholder:
   ru: "Поиск в подпапках «%{name}»"
   fr: "Rechercher dans les sous-dossiers de %{name}"
   ko: "%{name}의 하위 폴더 검색"
+  th: "ค้นหาในโฟลเดอร์ย่อยของ %{name}"
   hu: Keresés %{name} almappáiban
 filter.computer_placeholder:
   en: Search this PC
@@ -246,6 +265,7 @@ filter.computer_placeholder:
   ru: "Поиск на этом компьютере"
   fr: "Rechercher dans ce PC"
   ko: "내 PC 검색"
+  th: "ค้นหาพีซีเครื่องนี้"
   hu: Keresés ezen a gépen
 search.results_in:
   en: "Search results in %{place}"
@@ -258,6 +278,7 @@ search.results_in:
   ru: "Результаты поиска: %{place}"
   fr: "Résultats de la recherche dans %{place}"
   ko: "%{place}의 검색 결과"
+  th: "ผลการค้นหาใน %{place}"
   hu: "Keresési találatok itt: %{place}"
 scope.here:
   en: This folder
@@ -270,6 +291,7 @@ scope.here:
   ru: "Эта папка"
   fr: "Ce dossier"
   ko: "이 폴더"
+  th: "โฟลเดอร์นี้"
   hu: Ez a mappa
 scope.subfolders:
   en: Subfolders
@@ -282,6 +304,7 @@ scope.subfolders:
   ru: "Подпапки"
   fr: "Sous-dossiers"
   ko: "하위 폴더"
+  th: "โฟลเดอร์ย่อย"
   hu: Almappák
 scope.computer:
   en: This PC
@@ -294,6 +317,7 @@ scope.computer:
   ru: "Этот компьютер"
   fr: "Ce PC"
   ko: "내 PC"
+  th: "พีซีเครื่องนี้"
   hu: Ez a gép
 scope.here_hint:
   en: Filters as you type
@@ -306,6 +330,7 @@ scope.here_hint:
   ru: "Фильтрует по мере ввода"
   fr: "Filtre pendant la saisie"
   ko: "입력하는 대로 필터링합니다"
+  th: "กรองขณะพิมพ์"
   hu: Gépelés közben szűr
 scope.subfolders_hint:
   en: This folder and everything under it
@@ -318,6 +343,7 @@ scope.subfolders_hint:
   ru: "Эта папка и все, что в ней"
   fr: "Ce dossier et tout ce qu'il contient"
   ko: "이 폴더와 그 아래의 모든 항목"
+  th: "โฟลเดอร์นี้และทุกอย่างภายใน"
   hu: Ez a mappa és minden, ami alatta van
 scope.search_in_hint:
   en: "%{name} and everything under it"
@@ -330,6 +356,7 @@ scope.search_in_hint:
   ru: "«%{name}» и все, что в ней"
   fr: "%{name} et tout ce qu'il contient"
   ko: "%{name}과(와) 그 아래의 모든 항목"
+  th: "%{name} และทุกอย่างภายใน"
   hu: "%{name} és minden, ami alatta van"
 scope.chip_tip:
   en: Search options (Alt+↓)
@@ -342,6 +369,7 @@ scope.chip_tip:
   ru: "Параметры поиска (Alt+↓)"
   fr: "Options de recherche (Alt+↓)"
   ko: "검색 옵션 (Alt+↓)"
+  th: "ตัวเลือกการค้นหา (Alt+↓)"
   hu: Keresési lehetőségek (Alt+↓)
 scope.open_hint:
   en: Alt+↓ for options
@@ -354,6 +382,7 @@ scope.open_hint:
   ru: "Alt+↓ — параметры"
   fr: "Alt+↓ pour les options"
   ko: "Alt+↓: 옵션"
+  th: "กด Alt+↓ เพื่อดูตัวเลือก"
   hu: Alt+↓ a lehetőségekhez
 scope.keys_hint:
   en: "Arrows to move · Enter to choose · Esc to close"
@@ -366,6 +395,7 @@ scope.keys_hint:
   ru: "Стрелки — перемещение · Enter — выбор · Esc — закрыть"
   fr: "Flèches pour se déplacer · Entrée pour choisir · Échap pour fermer"
   ko: "화살표: 이동 · Enter: 선택 · Esc: 닫기"
+  th: "ลูกศรเพื่อเลื่อน · Enter เพื่อเลือก · Esc เพื่อปิด"
   hu: Nyilak a mozgáshoz · Enter a választáshoz · Esc a bezáráshoz
 scope.section:
   en: Search in
@@ -378,6 +408,7 @@ scope.section:
   ru: "Где искать"
   fr: "Rechercher dans"
   ko: "검색 위치"
+  th: "ค้นหาใน"
   hu: Keresés helye
 search.panel:
   en: Search options
@@ -390,6 +421,7 @@ search.panel:
   ru: "Параметры поиска"
   fr: "Options de recherche"
   ko: "검색 옵션"
+  th: "ตัวเลือกการค้นหา"
   hu: Keresési lehetőségek
 search.in_place:
   en: "Search in %{place}"
@@ -402,6 +434,7 @@ search.in_place:
   ru: "Поиск: %{place}"
   fr: "Rechercher dans %{place}"
   ko: "%{place}에서 검색"
+  th: "ค้นหาใน %{place}"
   hu: "Keresés itt: %{place}"
 search.close_to_path:
   en: Clear the search and show the path
@@ -414,6 +447,7 @@ search.close_to_path:
   ru: "Очистить поиск и показать путь"
   fr: "Effacer la recherche et afficher le chemin"
   ko: "검색을 지우고 경로 표시"
+  th: "ล้างการค้นหาและแสดงพาธ"
   hu: Keresés törlése és az elérési út megjelenítése
 scope.computer_off:
   en: Searching this PC is off
@@ -426,6 +460,7 @@ scope.computer_off:
   ru: "Поиск на этом компьютере выключен"
   fr: "La recherche dans ce PC est désactivée"
   ko: "내 PC 검색이 꺼져 있습니다"
+  th: "การค้นหาพีซีเครื่องนี้ปิดอยู่"
   hu: A keresés ezen a gépen ki van kapcsolva
 scope.enable:
   en: Turn on
@@ -438,6 +473,7 @@ scope.enable:
   ru: "Включить"
   fr: "Activer"
   ko: "켜기"
+  th: "เปิด"
   hu: Bekapcsolás
 scope.computer_prompt:
   en: Type a name to search this PC
@@ -450,6 +486,7 @@ scope.computer_prompt:
   ru: "Введите имя для поиска на этом компьютере"
   fr: "Saisissez un nom pour rechercher dans ce PC"
   ko: "이름을 입력하여 내 PC 검색"
+  th: "พิมพ์ชื่อเพื่อค้นหาพีซีเครื่องนี้"
   hu: Írjon be egy nevet a kereséshez ezen a gépen
 scope.results_incomplete:
   en: results may be incomplete while indexing
@@ -462,6 +499,7 @@ scope.results_incomplete:
   ru: "результаты могут быть неполными, пока идет индексирование"
   fr: "les résultats peuvent être incomplets pendant l'indexation"
   ko: "인덱싱하는 동안에는 결과가 불완전할 수 있습니다"
+  th: "ผลลัพธ์อาจไม่ครบถ้วนขณะกำลังสร้างดัชนี"
   hu: az eredmények indexelés közben hiányosak lehetnek
 scope.building_hint:
   en: "Results appear once the index is ready"
@@ -474,6 +512,7 @@ scope.building_hint:
   ru: "Результаты появятся, когда индекс будет готов"
   fr: "Les résultats apparaîtront quand l'index sera prêt"
   ko: "인덱스가 준비되면 결과가 표시됩니다"
+  th: "ผลลัพธ์จะแสดงเมื่อดัชนีพร้อม"
   hu: A találatok az index elkészülte után jelennek meg
 scope.widen_subfolders:
   en: Search subfolders
@@ -486,6 +525,7 @@ scope.widen_subfolders:
   ru: "Искать в подпапках"
   fr: "Rechercher dans les sous-dossiers"
   ko: "하위 폴더 검색"
+  th: "ค้นหาโฟลเดอร์ย่อย"
   hu: Keresés az almappákban
 scope.top_hits:
   en: Top %{count} matches
@@ -498,6 +538,7 @@ scope.top_hits:
   ru: "Лучшие совпадения: %{count}"
   fr: "%{count} meilleurs résultats"
   ko: "상위 %{count}개 일치 항목"
+  th: "%{count} รายการที่ตรงที่สุด"
   hu: Az első %{count} találat
 scope.widen_computer:
   en: Search this PC
@@ -510,6 +551,7 @@ scope.widen_computer:
   ru: "Искать на этом компьютере"
   fr: "Rechercher dans ce PC"
   ko: "내 PC 검색"
+  th: "ค้นหาพีซีเครื่องนี้"
   hu: Keresés ezen a gépen
 scope.search_here:
   en: Search this folder
@@ -522,6 +564,7 @@ scope.search_here:
   ru: "Искать в этой папке"
   fr: "Rechercher dans ce dossier"
   ko: "이 폴더 검색"
+  th: "ค้นหาโฟลเดอร์นี้"
   hu: Keresés ebben a mappában
 scope.contents_unavailable:
   en: This PC can't search inside files
@@ -534,6 +577,7 @@ scope.contents_unavailable:
   ru: "Поиск внутри файлов на этом компьютере недоступен"
   fr: "Ce PC ne peut pas rechercher dans les fichiers"
   ko: "내 PC에서는 파일 내용을 검색할 수 없습니다"
+  th: "พีซีเครื่องนี้ไม่สามารถค้นหาภายในไฟล์ได้"
   hu: Ez a gép nem tud a fájlok belsejében keresni
 scope.contents_unavailable_hint:
   en: "The index only knows names. Search this folder or its subfolders to look inside files."
@@ -546,6 +590,7 @@ scope.contents_unavailable_hint:
   ru: "Индекс знает только имена. Чтобы искать внутри файлов, выполните поиск в этой папке или ее подпапках."
   fr: "L'index ne connaît que les noms. Recherchez dans ce dossier ou ses sous-dossiers pour regarder à l'intérieur des fichiers."
   ko: "인덱스에는 이름만 있습니다. 파일 내용을 검색하려면 이 폴더 또는 하위 폴더를 검색하세요."
+  th: "ดัชนีรู้จักเฉพาะชื่อ ให้ค้นหาโฟลเดอร์นี้หรือโฟลเดอร์ย่อยเพื่อค้นหาภายในไฟล์"
   hu: Az index csak a neveket ismeri. Keressen ebben a mappában vagy az almappáiban, ha a fájlok belsejét nézné.
 filter.type:
   en: Type
@@ -558,6 +603,7 @@ filter.type:
   ru: "Тип"
   fr: "Type"
   ko: "종류"
+  th: "ชนิด"
   hu: Típus
 filter.size:
   en: Size
@@ -570,6 +616,7 @@ filter.size:
   ru: "Размер"
   fr: "Taille"
   ko: "크기"
+  th: "ขนาด"
   hu: Méret
 filter.date:
   en: Date modified
@@ -582,6 +629,7 @@ filter.date:
   ru: "Дата изменения"
   fr: "Date de modification"
   ko: "수정한 날짜"
+  th: "วันที่แก้ไข"
   hu: Módosítás dátuma
 filter.contents:
   en: Contents
@@ -594,6 +642,7 @@ filter.contents:
   ru: "Содержимое"
   fr: "Contenu"
   ko: "내용"
+  th: "เนื้อหา"
   hu: Tartalom
 filter.contents_tip:
   en: Search in file contents
@@ -606,6 +655,7 @@ filter.contents_tip:
   ru: "Поиск по содержимому файлов"
   fr: "Rechercher dans le contenu des fichiers"
   ko: "파일 내용에서 검색"
+  th: "ค้นหาในเนื้อหาของไฟล์"
   hu: Keresés a fájlok tartalmában
 filter.contents_unavailable:
   en: "Not available for This PC: the index only knows names"
@@ -618,6 +668,7 @@ filter.contents_unavailable:
   ru: "Недоступно для этого компьютера: индекс знает только имена"
   fr: "Indisponible pour Ce PC : l'index ne connaît que les noms"
   ko: "내 PC에서는 사용할 수 없습니다. 인덱스에는 이름만 있습니다"
+  th: "ใช้ไม่ได้กับพีซีเครื่องนี้: ดัชนีรู้จักเฉพาะชื่อ"
   hu: "Ezen a gépen nem érhető el: az index csak a neveket ismeri"
 filter.contents_remote:
   en: "Not available on servers: every file would be downloaded"
@@ -630,6 +681,7 @@ filter.contents_remote:
   ru: "Недоступно на серверах: пришлось бы скачать каждый файл"
   fr: "Indisponible sur les serveurs : chaque fichier serait téléchargé"
   ko: "서버에서는 사용할 수 없습니다. 모든 파일을 다운로드해야 합니다"
+  th: "ใช้ไม่ได้กับเซิร์ฟเวอร์: ต้องดาวน์โหลดทุกไฟล์"
   hu: "Kiszolgálókon nem érhető el: minden fájlt le kellene tölteni"
 filter.remove:
   en: Remove filter
@@ -642,6 +694,7 @@ filter.remove:
   ru: "Удалить фильтр"
   fr: "Supprimer le filtre"
   ko: "필터 제거"
+  th: "เอาตัวกรองออก"
   hu: Szűrő eltávolítása
 filter.type_folder:
   en: Folders
@@ -654,6 +707,7 @@ filter.type_folder:
   ru: "Папки"
   fr: "Dossiers"
   ko: "폴더"
+  th: "โฟลเดอร์"
   hu: Mappák
 filter.type_document:
   en: Documents
@@ -666,6 +720,7 @@ filter.type_document:
   ru: "Документы"
   fr: "Documents"
   ko: "문서"
+  th: "เอกสาร"
   hu: Dokumentumok
 filter.type_image:
   en: Images
@@ -678,6 +733,7 @@ filter.type_image:
   ru: "Изображения"
   fr: "Images"
   ko: "이미지"
+  th: "รูปภาพ"
   hu: Képek
 filter.type_audio:
   en: Audio
@@ -690,6 +746,7 @@ filter.type_audio:
   ru: "Аудио"
   fr: "Audio"
   ko: "오디오"
+  th: "เสียง"
   hu: Hang
 filter.type_video:
   en: Video
@@ -702,6 +759,7 @@ filter.type_video:
   ru: "Видео"
   fr: "Vidéo"
   ko: "비디오"
+  th: "วิดีโอ"
   hu: Videó
 filter.type_archive:
   en: Archives
@@ -714,6 +772,7 @@ filter.type_archive:
   ru: "Архивы"
   fr: "Archives"
   ko: "압축 파일"
+  th: "ไฟล์บีบอัด"
   hu: Archívumok
 filter.type_code:
   en: Code
@@ -726,6 +785,7 @@ filter.type_code:
   ru: "Код"
   fr: "Code"
   ko: "코드"
+  th: "โค้ด"
   hu: Kód
 filter.type_app:
   en: Apps
@@ -738,6 +798,7 @@ filter.type_app:
   ru: "Приложения"
   fr: "Applications"
   ko: "앱"
+  th: "แอป"
   hu: Alkalmazások
 filter.size_over:
   en: "Over %{size}"
@@ -750,6 +811,7 @@ filter.size_over:
   ru: "Более %{size}"
   fr: "Plus de %{size}"
   ko: "%{size} 이상"
+  th: "มากกว่า %{size}"
   hu: "%{size} felett"
 filter.size_empty:
   en: Empty
@@ -762,6 +824,7 @@ filter.size_empty:
   ru: "Пустые"
   fr: "Vide"
   ko: "비어 있음"
+  th: "ว่างเปล่า"
   hu: Üres
 filter.date_today:
   en: Today
@@ -774,6 +837,7 @@ filter.date_today:
   ru: "Сегодня"
   fr: "Aujourd'hui"
   ko: "오늘"
+  th: "วันนี้"
   hu: Ma
 filter.date_week:
   en: This week
@@ -786,6 +850,7 @@ filter.date_week:
   ru: "На этой неделе"
   fr: "Cette semaine"
   ko: "이번 주"
+  th: "สัปดาห์นี้"
   hu: Ezen a héten
 filter.date_month:
   en: This month
@@ -798,6 +863,7 @@ filter.date_month:
   ru: "В этом месяце"
   fr: "Ce mois-ci"
   ko: "이번 달"
+  th: "เดือนนี้"
   hu: Ebben a hónapban
 filter.date_year:
   en: This year
@@ -810,6 +876,7 @@ filter.date_year:
   ru: "В этом году"
   fr: "Cette année"
   ko: "올해"
+  th: "ปีนี้"
   hu: Idén
 filter.section:
   en: Filters
@@ -822,6 +889,7 @@ filter.section:
   ru: "Фильтры"
   fr: "Filtres"
   ko: "필터"
+  th: "ตัวกรอง"
   hu: Szűrők
 filter.clear_all:
   en: Clear filters
@@ -834,6 +902,7 @@ filter.clear_all:
   ru: "Сбросить фильтры"
   fr: "Effacer les filtres"
   ko: "필터 지우기"
+  th: "ล้างตัวกรอง"
   hu: Szűrők törlése
 filter.any_type:
   en: Any type
@@ -846,6 +915,7 @@ filter.any_type:
   ru: "Любой тип"
   fr: "Tous les types"
   ko: "모든 종류"
+  th: "ทุกชนิด"
   hu: Bármely típus
 filter.any_size:
   en: Any size
@@ -858,6 +928,7 @@ filter.any_size:
   ru: "Любой размер"
   fr: "Toutes les tailles"
   ko: "모든 크기"
+  th: "ทุกขนาด"
   hu: Bármely méret
 filter.any_date:
   en: Any time
@@ -870,6 +941,7 @@ filter.any_date:
   ru: "Любая дата"
   fr: "Toutes les dates"
   ko: "모든 기간"
+  th: "ทุกเวลา"
   hu: Bármikor
 filter.custom:
   en: "Custom: %{term}"
@@ -882,6 +954,7 @@ filter.custom:
   ru: "Свой: %{term}"
   fr: "Personnalisé : %{term}"
   ko: "사용자 지정: %{term}"
+  th: "กำหนดเอง: %{term}"
   hu: "Egyéni: %{term}"
 filter.contents_desc:
   en: "Finds text inside files, PDFs and Office documents included, typed after content:"
@@ -894,6 +967,7 @@ filter.contents_desc:
   ru: "Ищет текст внутри файлов, включая PDF и документы Office; вводится после content:"
   fr: "Trouve du texte dans les fichiers, PDF et documents Office compris, saisi après content:"
   ko: "content: 뒤에 입력하면 PDF와 Office 문서를 포함한 파일 안의 텍스트를 찾습니다"
+  th: "ค้นหาข้อความภายในไฟล์ รวมถึง PDF และเอกสาร Office โดยพิมพ์หลัง content:"
   hu: "A fájlok belsejében keres szöveget, a PDF-eket és az Office-dokumentumokat is beleértve, a content: után beírva"
 search.content_match:
   en: "Content match: %{line}"
@@ -906,6 +980,7 @@ search.content_match:
   ru: "Совпадение в содержимом: %{line}"
   fr: "Correspondance dans le contenu : %{line}"
   ko: "내용 일치: %{line}"
+  th: "เนื้อหาที่ตรงกัน: %{line}"
   hu: "Tartalmi találat: %{line}"
 filter.remove_named:
   en: "Remove filter %{name}"
@@ -918,6 +993,7 @@ filter.remove_named:
   ru: "Удалить фильтр «%{name}»"
   fr: "Supprimer le filtre %{name}"
   ko: "%{name} 필터 제거"
+  th: "เอาตัวกรอง %{name} ออก"
   hu: "%{name} szűrő eltávolítása"
 filter.conditions_one:
   en: "1 filter"
@@ -930,6 +1006,7 @@ filter.conditions_one:
   ru: "1 фильтр"
   fr: "1 filtre"
   ko: "필터 1개"
+  th: "1 ตัวกรอง"
   hu: 1 szűrő
 filter.conditions_other:
   en: "%{count} filters"
@@ -942,6 +1019,7 @@ filter.conditions_other:
   ru: "Фильтров: %{count}"
   fr: "%{count} filtres"
   ko: "필터 %{count}개"
+  th: "%{count} ตัวกรอง"
   hu: "%{count} szűrő"
 view.options:
   en: View options
@@ -954,6 +1032,7 @@ view.options:
   ru: "Параметры вида"
   fr: "Options d'affichage"
   ko: "보기 옵션"
+  th: "ตัวเลือกมุมมอง"
   hu: Nézet beállításai
 view.sort:
   en: Sort
@@ -966,6 +1045,7 @@ view.sort:
   ru: "Сортировка"
   fr: "Trier"
   ko: "정렬"
+  th: "เรียงลำดับ"
   hu: Rendezés
 view.layout:
   en: Layout
@@ -978,6 +1058,7 @@ view.layout:
   ru: "Макет"
   fr: "Disposition"
   ko: "레이아웃"
+  th: "เค้าโครง"
   hu: Elrendezés
 view.icons:
   en: Icons
@@ -990,6 +1071,7 @@ view.icons:
   ru: "Значки"
   fr: "Icônes"
   ko: "아이콘"
+  th: "ไอคอน"
   hu: Ikonok
 view.icon_size:
   en: Icon size
@@ -1002,6 +1084,7 @@ view.icon_size:
   ru: "Размер значков"
   fr: "Taille des icônes"
   ko: "아이콘 크기"
+  th: "ขนาดไอคอน"
   hu: Ikonméret
 view.icon_px:
   en: "%{px} px"
@@ -1014,6 +1097,7 @@ view.icon_px:
   ru: "%{px} px"
   fr: "%{px} px"
   ko: "%{px}px"
+  th: "%{px} px"
   hu: "%{px} px"
 # ─── Photo wall (#289)
 view.photos:
@@ -1027,6 +1111,7 @@ view.photos:
   ru: "Фото"
   fr: "Photos"
   ko: "사진"
+  th: "รูปภาพ"
   hu: Fotók
 view.photo_size:
   en: "Picture size"
@@ -1039,7 +1124,23 @@ view.photo_size:
   ru: "Размер фото"
   fr: "Taille des photos"
   ko: "사진 크기"
+  th: "ขนาดรูปภาพ"
   hu: Képméret
+# ─── List view (#364): small icons and names in columns, scrolled sideways, as File Explorer's
+# "List" (the view switcher, the View menu, Settings' default view).
+view.list:
+  en: "List"
+  zh-TW: "清單"
+  zh-CN: "列表"
+  de: "Liste"
+  es: "Lista"
+  pt-BR: "Lista"
+  ja: "一覧"
+  ru: "Список"
+  fr: "Liste"
+  ko: "목록"
+  th: "รายการ"
+  hu: Lista
 # A month on the photo wall's timeline: %{month} from photos.months.
 photos.month_year:
   en: "%{month} %{year}"
@@ -1052,6 +1153,7 @@ photos.month_year:
   ru: "%{month} %{year}"
   fr: "%{month} %{year}"
   ko: "%{year}년 %{month}"
+  th: "%{month} %{year}"
   hu: "%{year}. %{month}"
 # A day on the timeline (few pictures): %{month} from photos.months_of.
 photos.day_month_year:
@@ -1065,6 +1167,7 @@ photos.day_month_year:
   ru: "%{day} %{month} %{year}"
   fr: "%{day} %{month} %{year}"
   ko: "%{year}년 %{month} %{day}일"
+  th: "%{day} %{month} %{year}"
   hu: "%{year}. %{month} %{day}."
 # The twelve months, comma-separated, as named alone (with a year).
 photos.months:
@@ -1078,6 +1181,7 @@ photos.months:
   ru: "январь,февраль,март,апрель,май,июнь,июль,август,сентябрь,октябрь,ноябрь,декабрь"
   fr: "janvier,février,mars,avril,mai,juin,juillet,août,septembre,octobre,novembre,décembre"
   ko: "1월,2월,3월,4월,5월,6월,7월,8월,9월,10월,11월,12월"
+  th: "มกราคม,กุมภาพันธ์,มีนาคม,เมษายน,พฤษภาคม,มิถุนายน,กรกฎาคม,สิงหาคม,กันยายน,ตุลาคม,พฤศจิกายน,ธันวาคม"
   hu: január,február,március,április,május,június,július,augusztus,szeptember,október,november,december
 # The twelve months, comma-separated, as named with a day (Russian takes the genitive).
 photos.months_of:
@@ -1091,6 +1195,7 @@ photos.months_of:
   ru: "января,февраля,марта,апреля,мая,июня,июля,августа,сентября,октября,ноября,декабря"
   fr: "janvier,février,mars,avril,mai,juin,juillet,août,septembre,octobre,novembre,décembre"
   ko: "1월,2월,3월,4월,5월,6월,7월,8월,9월,10월,11월,12월"
+  th: "มกราคม,กุมภาพันธ์,มีนาคม,เมษายน,พฤษภาคม,มิถุนายน,กรกฎาคม,สิงหาคม,กันยายน,ตุลาคม,พฤศจิกายน,ธันวาคม"
   hu: január,február,március,április,május,június,július,augusztus,szeptember,október,november,december
 # The twelve months, short, comma-separated, for the timeline's jump list.
 photos.months_short:
@@ -1104,6 +1209,7 @@ photos.months_short:
   ru: "янв,фев,мар,апр,май,июн,июл,авг,сен,окт,ноя,дек"
   fr: "janv.,févr.,mars,avr.,mai,juin,juil.,août,sept.,oct.,nov.,déc."
   ko: "1월,2월,3월,4월,5월,6월,7월,8월,9월,10월,11월,12월"
+  th: "ม.ค.,ก.พ.,มี.ค.,เม.ย.,พ.ค.,มิ.ย.,ก.ค.,ส.ค.,ก.ย.,ต.ค.,พ.ย.,ธ.ค."
   hu: jan,febr,márc,ápr,máj,jún,júl,aug,szept,okt,nov,dec
 photos.undated:
   en: "No date"
@@ -1116,6 +1222,7 @@ photos.undated:
   ru: "Без даты"
   fr: "Sans date"
   ko: "날짜 없음"
+  th: "ไม่มีวันที่"
   hu: Nincs dátum
 photos.jump:
   en: "Go to a month"
@@ -1128,6 +1235,7 @@ photos.jump:
   ru: "Перейти к месяцу"
   fr: "Aller à un mois"
   ko: "월로 이동"
+  th: "ไปยังเดือน"
   hu: Ugrás egy hónapra
 photos.timeline:
   en: "Timeline"
@@ -1140,6 +1248,7 @@ photos.timeline:
   ru: "Хронология"
   fr: "Chronologie"
   ko: "타임라인"
+  th: "ไทม์ไลน์"
   hu: Idővonal
 photos.sort_by_date:
   en: "Sort by date for the timeline"
@@ -1152,6 +1261,7 @@ photos.sort_by_date:
   ru: "Сортировать по дате, чтобы показать хронологию"
   fr: "Trier par date pour afficher la chronologie"
   ko: "타임라인을 보려면 날짜순으로 정렬"
+  th: "เรียงตามวันที่เพื่อใช้ไทม์ไลน์"
   hu: Rendezés dátum szerint az idővonalhoz
 view.density:
   en: Density
@@ -1164,6 +1274,7 @@ view.density:
   ru: "Плотность"
   fr: "Densité"
   ko: "밀도"
+  th: "ความหนาแน่น"
   hu: Sűrűség
 view.tree_desc:
   en: "Click the arrow next to a folder to see its contents here"
@@ -1176,6 +1287,7 @@ view.tree_desc:
   ru: "Нажмите стрелку рядом с папкой, чтобы увидеть ее содержимое здесь"
   fr: "Cliquez sur la flèche à côté d'un dossier pour voir son contenu ici"
   ko: "폴더 옆의 화살표를 클릭하면 여기에 내용이 표시됩니다"
+  th: "คลิกลูกศรข้างโฟลเดอร์เพื่อดูเนื้อหาที่นี่"
   hu: Kattintson a mappa melletti nyílra, hogy a tartalma itt jelenjen meg
 sel.count:
   en: "%{count} selected"
@@ -1188,7 +1300,86 @@ sel.count:
   ru: "Выбрано: %{count}"
   fr: "%{count} sélectionné(s)"
   ko: "%{count}개 선택됨"
+  th: "เลือกแล้ว %{count} รายการ"
   hu: "%{count} kijelölve"
+sel.left_out_one:
+  en: " (not counting 1 folder)"
+  zh-TW: （不含 1 個資料夾）
+  zh-CN: （不含 1 个文件夹）
+  de: " (ohne 1 Ordner)"
+  es: " (sin contar 1 carpeta)"
+  pt-BR: " (sem contar 1 pasta)"
+  ja: （1 個のフォルダーを除く）
+  ru: " (без 1 папки)"
+  fr: " (sans 1 dossier)"
+  ko: " (폴더 1개 제외)"
+  th: " (ไม่รวม 1 โฟลเดอร์)"
+  hu: " (1 mappa nélkül)"
+sel.left_out_other:
+  en: " (not counting %{count} folders)"
+  zh-TW: （不含 %{count} 個資料夾）
+  zh-CN: （不含 %{count} 个文件夹）
+  de: " (ohne %{count} Ordner)"
+  es: " (sin contar %{count} carpetas)"
+  pt-BR: " (sem contar %{count} pastas)"
+  ja: （%{count} 個のフォルダーを除く）
+  ru: " (без папок: %{count})"
+  fr: " (sans %{count} dossiers)"
+  ko: " (폴더 %{count}개 제외)"
+  th: " (ไม่รวม %{count} โฟลเดอร์)"
+  hu: " (%{count} mappa nélkül)"
+sel.calculate_size:
+  en: Calculate size
+  zh-TW: 計算大小
+  zh-CN: 计算大小
+  de: Größe berechnen
+  es: Calcular tamaño
+  pt-BR: Calcular tamanho
+  ja: サイズを計算
+  ru: "Вычислить размер"
+  fr: "Calculer la taille"
+  ko: "크기 계산"
+  th: "คำนวณขนาด"
+  hu: Méret kiszámítása
+sel.calculate:
+  en: Calculate
+  zh-TW: 計算
+  zh-CN: 计算
+  de: Berechnen
+  es: Calcular
+  pt-BR: Calcular
+  ja: 計算
+  ru: "Вычислить"
+  fr: "Calculer"
+  ko: "계산"
+  th: "คำนวณ"
+  hu: Számítás
+sel.modified:
+  en: "Modified %{date}"
+  zh-TW: 修改於 %{date}
+  zh-CN: 修改于 %{date}
+  de: "Geändert %{date}"
+  es: "Modificado %{date}"
+  pt-BR: "Modificado %{date}"
+  ja: "更新 %{date}"
+  ru: "Изменён: %{date}"
+  fr: "Modifié %{date}"
+  ko: "수정 %{date}"
+  th: "แก้ไขเมื่อ %{date}"
+  hu: "Módosítva: %{date}"
+sel.created:
+  en: "Created %{date}"
+  zh-TW: 建立於 %{date}
+  zh-CN: 创建于 %{date}
+  de: "Erstellt %{date}"
+  es: "Creado %{date}"
+  pt-BR: "Criado %{date}"
+  ja: "作成 %{date}"
+  ru: "Создан: %{date}"
+  fr: "Créé %{date}"
+  ko: "생성 %{date}"
+  th: "สร้างเมื่อ %{date}"
+  hu: "Létrehozva: %{date}"
 sel.copy_to:
   en: Copy to %{name}
   zh-TW: 複製到 %{name}
@@ -1200,6 +1391,7 @@ sel.copy_to:
   ru: "Копировать в «%{name}»"
   fr: "Copier vers %{name}"
   ko: "%{name}(으)로 복사"
+  th: "คัดลอกไปที่ %{name}"
   hu: "Másolás ide: %{name}"
 sel.move_to:
   en: Move to %{name}
@@ -1212,6 +1404,7 @@ sel.move_to:
   ru: "Переместить в «%{name}»"
   fr: "Déplacer vers %{name}"
   ko: "%{name}(으)로 이동"
+  th: "ย้ายไปที่ %{name}"
   hu: "Áthelyezés ide: %{name}"
 sel.open:
   en: Open
@@ -1224,6 +1417,7 @@ sel.open:
   ru: "Открыть"
   fr: "Ouvrir"
   ko: "열기"
+  th: "เปิด"
   hu: Megnyitás
 sel.cut:
   en: Cut
@@ -1236,6 +1430,7 @@ sel.cut:
   ru: "Вырезать"
   fr: "Couper"
   ko: "잘라내기"
+  th: "ตัด"
   hu: Kivágás
 sel.copy:
   en: Copy
@@ -1248,6 +1443,7 @@ sel.copy:
   ru: "Копировать"
   fr: "Copier"
   ko: "복사"
+  th: "คัดลอก"
   hu: Másolás
 sel.rename:
   en: Rename
@@ -1260,6 +1456,7 @@ sel.rename:
   ru: "Переименовать"
   fr: "Renommer"
   ko: "이름 바꾸기"
+  th: "เปลี่ยนชื่อ"
   hu: Átnevezés
 sel.more:
   en: More actions
@@ -1272,6 +1469,7 @@ sel.more:
   ru: "Другие действия"
   fr: "Plus d'actions"
   ko: "기타 작업"
+  th: "การทำงานเพิ่มเติม"
   hu: További műveletek
 sel.delete:
   en: Delete
@@ -1284,6 +1482,7 @@ sel.delete:
   ru: "Удалить"
   fr: "Supprimer"
   ko: "삭제"
+  th: "ลบ"
   hu: Törlés
 info.matched_one:
   en: "1 match"
@@ -1296,6 +1495,7 @@ info.matched_one:
   ru: "1 совпадение"
   fr: "1 résultat"
   ko: "1개 일치"
+  th: "ตรงกัน 1 รายการ"
   hu: 1 találat
 info.matched_other:
   en: "%{count} matches"
@@ -1308,6 +1508,7 @@ info.matched_other:
   ru: "Совпадений: %{count}"
   fr: "%{count} résultats"
   ko: "%{count}개 일치"
+  th: "ตรงกัน %{count} รายการ"
   hu: "%{count} találat"
 info.showing_first:
   en: " (showing the first %{count})"
@@ -1320,6 +1521,7 @@ info.showing_first:
   ru: " (показаны первые %{count})"
   fr: " (affichage des %{count} premiers)"
   ko: " (처음 %{count}개 표시)"
+  th: " (แสดง %{count} รายการแรก)"
   hu: " (az első %{count} látható)"
 info.scanned:
   en: Scanned %{count} items
@@ -1332,6 +1534,7 @@ info.scanned:
   ru: "Просмотрено элементов: %{count}"
   fr: "%{count} éléments analysés"
   ko: "%{count}개 항목을 검사했습니다"
+  th: "สแกนแล้ว %{count} รายการ"
   hu: "%{count} elem átnézve"
 info.content_read_one:
   en: "Read 1 file"
@@ -1344,6 +1547,7 @@ info.content_read_one:
   ru: "Прочитан 1 файл"
   fr: "1 fichier lu"
   ko: "파일 1개를 읽었습니다"
+  th: "อ่านแล้ว 1 ไฟล์"
   hu: 1 fájl elolvasva
 info.content_read_other:
   en: "Read %{count} files"
@@ -1356,6 +1560,7 @@ info.content_read_other:
   ru: "Прочитано файлов: %{count}"
   fr: "%{count} fichiers lus"
   ko: "파일 %{count}개를 읽었습니다"
+  th: "อ่านแล้ว %{count} ไฟล์"
   hu: "%{count} fájl elolvasva"
 info.content_reading:
   en: "Searching contents… %{read} of %{total} files"
@@ -1368,6 +1573,7 @@ info.content_reading:
   ru: "Поиск по содержимому… файлов: %{read} из %{total}"
   fr: "Recherche dans le contenu… %{read} fichiers sur %{total}"
   ko: "내용 검색 중… 파일 %{total}개 중 %{read}개"
+  th: "กำลังค้นหาเนื้อหา… %{read} จาก %{total} ไฟล์"
   hu: Tartalom keresése… %{read} / %{total} fájl
 info.searching:
   en: Searching… %{scanned}
@@ -1380,6 +1586,7 @@ info.searching:
   ru: "Поиск… %{scanned}"
   fr: "Recherche… %{scanned}"
   ko: "검색 중… %{scanned}"
+  th: "กำลังค้นหา… %{scanned}"
   hu: Keresés… %{scanned}
 info.truncated:
   en: "Too many results; narrow the search"
@@ -1392,6 +1599,7 @@ info.truncated:
   ru: "Слишком много результатов; уточните поиск"
   fr: "Trop de résultats ; affinez la recherche"
   ko: "결과가 너무 많습니다. 검색 범위를 좁혀 주세요"
+  th: "ผลลัพธ์มากเกินไป โปรดจำกัดการค้นหาให้แคบลง"
   hu: Túl sok találat; szűkítse a keresést
 info.unreadable_one:
   en: "1 folder couldn't be read"
@@ -1404,6 +1612,7 @@ info.unreadable_one:
   ru: "Не удалось прочитать 1 папку"
   fr: "1 dossier n'a pas pu être lu"
   ko: "폴더 1개를 읽을 수 없습니다"
+  th: "อ่านโฟลเดอร์ไม่ได้ 1 โฟลเดอร์"
   hu: 1 mappa nem olvasható
 info.unreadable_other:
   en: "%{count} folders couldn't be read"
@@ -1416,6 +1625,7 @@ info.unreadable_other:
   ru: "Не удалось прочитать папок: %{count}"
   fr: "%{count} dossiers n'ont pas pu être lus"
   ko: "폴더 %{count}개를 읽을 수 없습니다"
+  th: "อ่านโฟลเดอร์ไม่ได้ %{count} โฟลเดอร์"
   hu: "%{count} mappa nem olvasható"
 info.filtered:
   en: "%{shown} of %{total} items match"
@@ -1428,6 +1638,7 @@ info.filtered:
   ru: "Подходит элементов: %{shown} из %{total}"
   fr: "%{shown} éléments sur %{total} correspondent"
   ko: "%{total}개 항목 중 %{shown}개 일치"
+  th: "ตรงกัน %{shown} จาก %{total} รายการ"
   hu: "%{shown} / %{total} elem felel meg"
 info.items_one:
   en: "1 item"
@@ -1440,6 +1651,7 @@ info.items_one:
   ru: "1 элемент"
   fr: "1 élément"
   ko: "1개 항목"
+  th: "1 รายการ"
   hu: 1 elem
 info.items_other:
   en: "%{count} items"
@@ -1452,6 +1664,7 @@ info.items_other:
   ru: "Элементов: %{count}"
   fr: "%{count} éléments"
   ko: "%{count}개 항목"
+  th: "%{count} รายการ"
   hu: "%{count} elem"
 time.today:
   en: "Today %{time}"
@@ -1464,6 +1677,7 @@ time.today:
   ru: "Сегодня %{time}"
   fr: "Aujourd'hui, %{time}"
   ko: "오늘 %{time}"
+  th: "วันนี้ %{time}"
   hu: Ma %{time}
 time.yesterday:
   en: "Yesterday %{time}"
@@ -1476,6 +1690,7 @@ time.yesterday:
   ru: "Вчера %{time}"
   fr: "Hier, %{time}"
   ko: "어제 %{time}"
+  th: "เมื่อวาน %{time}"
   hu: Tegnap %{time}
 time.this_year:
   en: "%{month}/%{day}"
@@ -1488,6 +1703,7 @@ time.this_year:
   ru: "%{day}.%{month}"
   fr: "%{day}/%{month}"
   ko: "%{month}/%{day}"
+  th: "%{day}/%{month}"
   hu: "%{month}. %{day}."
 time.date:
   en: "%{year}/%{month}/%{day}"
@@ -1500,6 +1716,7 @@ time.date:
   ru: "%{day}.%{month}.%{year}"
   fr: "%{day}/%{month}/%{year}"
   ko: "%{year}/%{month}/%{day}"
+  th: "%{day}/%{month}/%{year}"
   hu: "%{year}. %{month}. %{day}."
 path.edit_tip:
   en: Click to type a path (Ctrl+L)
@@ -1512,6 +1729,7 @@ path.edit_tip:
   ru: "Нажмите, чтобы ввести путь (Ctrl+L)"
   fr: "Cliquez pour saisir un chemin (Ctrl+L)"
   ko: "클릭하여 경로 입력 (Ctrl+L)"
+  th: "คลิกเพื่อพิมพ์พาธ (Ctrl+L)"
   hu: Kattintson egy elérési út beírásához (Ctrl+L)
 path.no_folders:
   en: No folders
@@ -1524,6 +1742,7 @@ path.no_folders:
   ru: "Нет папок"
   fr: "Aucun dossier"
   ko: "폴더 없음"
+  th: "ไม่มีโฟลเดอร์"
   hu: Nincsenek mappák
 path.history:
   en: Recent locations
@@ -1536,6 +1755,7 @@ path.history:
   ru: "Недавние расположения"
   fr: "Emplacements récents"
   ko: "최근 위치"
+  th: "ตำแหน่งล่าสุด"
   hu: Legutóbbi helyek
 path.no_history:
   en: No recent locations
@@ -1548,6 +1768,7 @@ path.no_history:
   ru: "Нет недавних расположений"
   fr: "Aucun emplacement récent"
   ko: "최근 위치 없음"
+  th: "ไม่มีตำแหน่งล่าสุด"
   hu: Nincsenek legutóbbi helyek
 path.suggest_hint:
   en: "↑↓ choose · Tab complete · Enter go"
@@ -1560,6 +1781,7 @@ path.suggest_hint:
   ru: "↑↓ — выбор · Tab — дополнить · Enter — перейти"
   fr: "↑↓ choisir · Tab compléter · Entrée valider"
   ko: "↑↓ 선택 · Tab 완성 · Enter 이동"
+  th: "↑↓ เลือก · Tab เติมให้ครบ · Enter ไป"
   hu: "↑↓ választás · Tab kiegészítés · Enter ugrás"
 group.today:
   en: Today
@@ -1572,6 +1794,7 @@ group.today:
   ru: "Сегодня"
   fr: "Aujourd'hui"
   ko: "오늘"
+  th: "วันนี้"
   hu: Ma
 group.yesterday:
   en: Yesterday
@@ -1584,6 +1807,7 @@ group.yesterday:
   ru: "Вчера"
   fr: "Hier"
   ko: "어제"
+  th: "เมื่อวาน"
   hu: Tegnap
 group.this_week:
   en: Earlier this week
@@ -1596,6 +1820,7 @@ group.this_week:
   ru: "Ранее на этой неделе"
   fr: "Plus tôt cette semaine"
   ko: "이번 주 초"
+  th: "ก่อนหน้านี้ในสัปดาห์นี้"
   hu: Korábban ezen a héten
 group.last_week:
   en: Last week
@@ -1608,6 +1833,7 @@ group.last_week:
   ru: "На прошлой неделе"
   fr: "La semaine dernière"
   ko: "지난주"
+  th: "สัปดาห์ที่แล้ว"
   hu: Múlt héten
 group.this_month:
   en: Earlier this month
@@ -1620,6 +1846,7 @@ group.this_month:
   ru: "Ранее в этом месяце"
   fr: "Plus tôt ce mois-ci"
   ko: "이번 달 초"
+  th: "ก่อนหน้านี้ในเดือนนี้"
   hu: Korábban ebben a hónapban
 group.last_month:
   en: Last month
@@ -1632,6 +1859,7 @@ group.last_month:
   ru: "В прошлом месяце"
   fr: "Le mois dernier"
   ko: "지난달"
+  th: "เดือนที่แล้ว"
   hu: Múlt hónapban
 group.this_year:
   en: Earlier this year
@@ -1644,6 +1872,7 @@ group.this_year:
   ru: "Ранее в этом году"
   fr: "Plus tôt cette année"
   ko: "올해 초"
+  th: "ก่อนหน้านี้ในปีนี้"
   hu: Korábban idén
 group.year:
   en: "%{year}"
@@ -1656,6 +1885,7 @@ group.year:
   ru: "%{year}"
   fr: "%{year}"
   ko: "%{year}"
+  th: "%{year}"
   hu: "%{year}"
 group.future:
   en: In the future
@@ -1668,6 +1898,7 @@ group.future:
   ru: "В будущем"
   fr: "Dans le futur"
   ko: "미래"
+  th: "ในอนาคต"
   hu: A jövőben
 group.unknown:
   en: Unknown
@@ -1680,6 +1911,7 @@ group.unknown:
   ru: "Неизвестно"
   fr: "Inconnu"
   ko: "알 수 없음"
+  th: "ไม่ทราบ"
   hu: Ismeretlen
 group.other:
   en: Other
@@ -1692,6 +1924,7 @@ group.other:
   ru: "Другое"
   fr: "Autre"
   ko: "기타"
+  th: "อื่นๆ"
   hu: Egyéb
 group.no_extension:
   en: No extension
@@ -1704,6 +1937,7 @@ group.no_extension:
   ru: "Без расширения"
   fr: "Sans extension"
   ko: "확장명 없음"
+  th: "ไม่มีนามสกุล"
   hu: Nincs kiterjesztés
 group.no_attributes:
   en: No attributes
@@ -1716,6 +1950,7 @@ group.no_attributes:
   ru: "Без атрибутов"
   fr: "Sans attributs"
   ko: "특성 없음"
+  th: "ไม่มีแอตทริบิวต์"
   hu: Nincs attribútum
 group.size_empty:
   en: Empty (0 KB)
@@ -1728,6 +1963,7 @@ group.size_empty:
   ru: "Пустые (0 КБ)"
   fr: "Vide (0 Ko)"
   ko: "비어 있음 (0 KB)"
+  th: "ว่างเปล่า (0 KB)"
   hu: Üres (0 KB)
 group.size_tiny:
   en: Tiny (0 – 16 KB)
@@ -1740,6 +1976,7 @@ group.size_tiny:
   ru: "Крошечные (0 – 16 КБ)"
   fr: "Minuscule (0 – 16 Ko)"
   ko: "아주 작음 (0 – 16 KB)"
+  th: "เล็กมาก (0 – 16 KB)"
   hu: Apró (0 – 16 KB)
 group.size_small:
   en: Small (16 KB – 1 MB)
@@ -1752,6 +1989,7 @@ group.size_small:
   ru: "Маленькие (16 КБ – 1 МБ)"
   fr: "Petit (16 Ko – 1 Mo)"
   ko: "작음 (16 KB – 1 MB)"
+  th: "เล็ก (16 KB – 1 MB)"
   hu: Kicsi (16 KB – 1 MB)
 group.size_medium:
   en: Medium (1 – 128 MB)
@@ -1764,6 +2002,7 @@ group.size_medium:
   ru: "Средние (1 – 128 МБ)"
   fr: "Moyen (1 – 128 Mo)"
   ko: "보통 (1 – 128 MB)"
+  th: "กลาง (1 – 128 MB)"
   hu: Közepes (1 – 128 MB)
 group.size_large:
   en: Large (128 MB – 1 GB)
@@ -1776,6 +2015,7 @@ group.size_large:
   ru: "Большие (128 МБ – 1 ГБ)"
   fr: "Grand (128 Mo – 1 Go)"
   ko: "큼 (128 MB – 1 GB)"
+  th: "ใหญ่ (128 MB – 1 GB)"
   hu: Nagy (128 MB – 1 GB)
 group.size_huge:
   en: Huge (1 – 4 GB)
@@ -1788,6 +2028,7 @@ group.size_huge:
   ru: "Огромные (1 – 4 ГБ)"
   fr: "Énorme (1 – 4 Go)"
   ko: "아주 큼 (1 – 4 GB)"
+  th: "ใหญ่มาก (1 – 4 GB)"
   hu: Hatalmas (1 – 4 GB)
 group.size_gigantic:
   en: Gigantic (> 4 GB)
@@ -1800,6 +2041,7 @@ group.size_gigantic:
   ru: "Гигантские (> 4 ГБ)"
   fr: "Gigantesque (> 4 Go)"
   ko: "거대 (> 4 GB)"
+  th: "ใหญ่มหึมา (> 4 GB)"
   hu: Óriási (> 4 GB)
 info.hidden:
   en: "%{count} hidden (Ctrl+H to show)"
@@ -1812,6 +2054,7 @@ info.hidden:
   ru: "Скрыто: %{count} (Ctrl+H — показать)"
   fr: "%{count} masqués (Ctrl+H pour afficher)"
   ko: "%{count}개 숨김 (Ctrl+H로 표시)"
+  th: "ซ่อนอยู่ %{count} รายการ (กด Ctrl+H เพื่อแสดง)"
   hu: "%{count} rejtett (Ctrl+H a megjelenítéshez)"
 info.hidden_short:
   en: "%{count} hidden"
@@ -1824,6 +2067,7 @@ info.hidden_short:
   ru: "Скрыто: %{count}"
   fr: "%{count} masqués"
   ko: "%{count}개 숨김"
+  th: "ซ่อนอยู่ %{count} รายการ"
   hu: "%{count} rejtett"
 info.size_files:
   en: "%{size} in files"
@@ -1836,6 +2080,7 @@ info.size_files:
   ru: "В файлах: %{size}"
   fr: "%{size} dans les fichiers"
   ko: "파일 %{size}"
+  th: "%{size} ในไฟล์"
   hu: "%{size} a fájlokban"
 info.size_total:
   en: "%{size} with subfolders"
@@ -1848,6 +2093,7 @@ info.size_total:
   ru: "С вложенными папками: %{size}"
   fr: "%{size} avec les sous-dossiers"
   ko: "하위 폴더 포함 %{size}"
+  th: "%{size} รวมโฟลเดอร์ย่อย"
   hu: "%{size} az almappákkal"
 info.size_show:
   en: Show the folder's size
@@ -1860,6 +2106,7 @@ info.size_show:
   ru: "Показать размер папки"
   fr: "Afficher la taille du dossier"
   ko: "폴더 크기 표시"
+  th: "แสดงขนาดของโฟลเดอร์"
   hu: A mappa méretének megjelenítése
 info.size_hide:
   en: Hide the folder's size
@@ -1872,6 +2119,7 @@ info.size_hide:
   ru: "Скрыть размер папки"
   fr: "Masquer la taille du dossier"
   ko: "폴더 크기 숨기기"
+  th: "ซ่อนขนาดของโฟลเดอร์"
   hu: A mappa méretének elrejtése
 info.loading:
   en: Loading…
@@ -1884,6 +2132,7 @@ info.loading:
   ru: "Загрузка…"
   fr: "Chargement…"
   ko: "로드하는 중…"
+  th: "กำลังโหลด…"
   hu: Betöltés…
 # ─── List
 col.name:
@@ -1897,6 +2146,7 @@ col.name:
   ru: "Имя"
   fr: "Nom"
   ko: "이름"
+  th: "ชื่อ"
   hu: Név
 col.location:
   en: Location
@@ -1909,6 +2159,7 @@ col.location:
   ru: "Расположение"
   fr: "Emplacement"
   ko: "위치"
+  th: "ตำแหน่งที่ตั้ง"
   hu: Hely
 col.created:
   en: Date created
@@ -1921,6 +2172,7 @@ col.created:
   ru: "Дата создания"
   fr: "Date de création"
   ko: "만든 날짜"
+  th: "วันที่สร้าง"
   hu: Létrehozás dátuma
 col.modified:
   en: Date modified
@@ -1933,6 +2185,7 @@ col.modified:
   ru: "Дата изменения"
   fr: "Modifié le"
   ko: "수정한 날짜"
+  th: "วันที่แก้ไข"
   hu: Módosítás dátuma
 col.type:
   en: Type
@@ -1945,6 +2198,7 @@ col.type:
   ru: "Тип"
   fr: "Type"
   ko: "종류"
+  th: "ชนิด"
   hu: Típus
 col.size:
   en: Size
@@ -1957,6 +2211,7 @@ col.size:
   ru: "Размер"
   fr: "Taille"
   ko: "크기"
+  th: "ขนาด"
   hu: Méret
 col.extension:
   en: Extension
@@ -1969,6 +2224,7 @@ col.extension:
   ru: "Расширение"
   fr: "Extension"
   ko: "확장명"
+  th: "นามสกุล"
   hu: Kiterjesztés
 col.attributes:
   en: Attributes
@@ -1981,6 +2237,7 @@ col.attributes:
   ru: "Атрибуты"
   fr: "Attributs"
   ko: "특성"
+  th: "แอตทริบิวต์"
   hu: Attribútumok
 # The same column on Linux, where it shows the Unix permissions (rwxr-xr-x).
 col.permissions:
@@ -1994,6 +2251,7 @@ col.permissions:
   ru: "Права"
   fr: "Permissions"
   ko: "권한"
+  th: "สิทธิ์"
   hu: Engedélyek
 col.link_target:
   en: Link target
@@ -2006,6 +2264,7 @@ col.link_target:
   ru: "Объект ссылки"
   fr: "Cible du lien"
   ko: "링크 대상"
+  th: "เป้าหมายของลิงก์"
   hu: Hivatkozás célja
 col.dimensions:
   en: Dimensions
@@ -2018,6 +2277,7 @@ col.dimensions:
   ru: "Размеры"
   fr: "Dimensions"
   ko: "치수"
+  th: "ขนาดภาพ"
   hu: Méretek
 col.sort_hint:
   en: "Shift+click to also sort by this"
@@ -2030,6 +2290,7 @@ col.sort_hint:
   ru: "Shift+щелчок — добавить сортировку по этому столбцу"
   fr: "Shift+clic pour trier aussi par cette colonne"
   ko: "Shift+클릭하면 이 열도 정렬에 추가됩니다"
+  th: "กด Shift ค้างแล้วคลิกเพื่อเรียงลำดับตามคอลัมน์นี้ด้วย"
   hu: Shift+kattintás, ha ez szerint is rendez
 list.here:
   en: (this folder)
@@ -2042,6 +2303,7 @@ list.here:
   ru: "(эта папка)"
   fr: "(ce dossier)"
   ko: "(이 폴더)"
+  th: "(โฟลเดอร์นี้)"
   hu: "(ez a mappa)"
 list.search_prompt:
   en: "Type a name to search this folder and its subfolders"
@@ -2054,6 +2316,7 @@ list.search_prompt:
   ru: "Введите имя для поиска в этой папке и ее подпапках"
   fr: "Saisissez un nom pour rechercher dans ce dossier et ses sous-dossiers"
   ko: "이름을 입력하여 이 폴더와 하위 폴더 검색"
+  th: "พิมพ์ชื่อเพื่อค้นหาในโฟลเดอร์นี้และโฟลเดอร์ย่อย"
   hu: Írjon be egy nevet a kereséshez ebben a mappában és az almappáiban
 list.search_in_prompt:
   en: "Type a name to search %{name} and its subfolders"
@@ -2066,6 +2329,7 @@ list.search_in_prompt:
   ru: "Введите имя для поиска в «%{name}» и его подпапках"
   fr: "Saisissez un nom pour rechercher dans %{name} et ses sous-dossiers"
   ko: "이름을 입력하여 %{name}과(와) 하위 폴더 검색"
+  th: "พิมพ์ชื่อเพื่อค้นหาใน %{name} และโฟลเดอร์ย่อย"
   hu: "Írjon be egy nevet a kereséshez itt: %{name} és az almappáiban"
 list.no_match:
   en: No matching items
@@ -2078,6 +2342,7 @@ list.no_match:
   ru: "Нет подходящих элементов"
   fr: "Aucun élément correspondant"
   ko: "일치하는 항목이 없습니다"
+  th: "ไม่มีรายการที่ตรงกัน"
   hu: Nincs egyező elem
 list.similar:
   en: Similar results
@@ -2090,6 +2355,7 @@ list.similar:
   ru: "Похожие результаты"
   fr: "Résultats similaires"
   ko: "비슷한 결과"
+  th: "ผลลัพธ์ที่คล้ายกัน"
   hu: Hasonló találatok
 list.similar_only:
   en: No exact matches; showing similar results
@@ -2102,6 +2368,7 @@ list.similar_only:
   ru: "Точных совпадений нет; показаны похожие результаты"
   fr: "Aucune correspondance exacte ; affichage de résultats similaires"
   ko: "정확히 일치하는 항목이 없습니다. 비슷한 결과를 표시합니다"
+  th: "ไม่มีรายการที่ตรงทั้งหมด แสดงผลลัพธ์ที่คล้ายกัน"
   hu: Nincs pontos találat; hasonló eredmények látszanak
 list.searching:
   en: Searching…
@@ -2114,6 +2381,7 @@ list.searching:
   ru: "Поиск…"
   fr: "Recherche…"
   ko: "검색하는 중…"
+  th: "กำลังค้นหา…"
   hu: Keresés…
 list.searching_contents:
   en: Searching file contents…
@@ -2126,6 +2394,7 @@ list.searching_contents:
   ru: "Поиск по содержимому файлов…"
   fr: "Recherche dans le contenu des fichiers…"
   ko: "파일 내용 검색하는 중…"
+  th: "กำลังค้นหาเนื้อหาของไฟล์…"
   hu: Fájltartalom keresése…
 list.no_filter_match:
   en: No items match the filter
@@ -2138,6 +2407,7 @@ list.no_filter_match:
   ru: "Нет элементов, подходящих под фильтр"
   fr: "Aucun élément ne correspond au filtre"
   ko: "필터와 일치하는 항목이 없습니다"
+  th: "ไม่มีรายการที่ตรงกับตัวกรอง"
   hu: Nincs a szűrőnek megfelelő elem
 list.no_filter_hint:
   en: Press Esc to clear the filter
@@ -2150,6 +2420,7 @@ list.no_filter_hint:
   ru: "Нажмите Esc, чтобы сбросить фильтр"
   fr: "Appuyez sur Échap pour effacer le filtre"
   ko: "Esc 키를 눌러 필터 지우기"
+  th: "กด Esc เพื่อล้างตัวกรอง"
   hu: Az Esc törli a szűrőt
 list.empty:
   en: This folder is empty
@@ -2162,6 +2433,7 @@ list.empty:
   ru: "Эта папка пуста"
   fr: "Ce dossier est vide"
   ko: "이 폴더는 비어 있습니다"
+  th: "โฟลเดอร์นี้ว่างเปล่า"
   hu: Ez a mappa üres
 list.blank_disc:
   en: This disc is blank
@@ -2174,6 +2446,7 @@ list.blank_disc:
   ru: "Этот диск пуст"
   fr: "Ce disque est vierge"
   ko: "이 디스크는 비어 있습니다"
+  th: "ดิสก์นี้ว่างเปล่า"
   hu: Ez a lemez üres
 list.blank_disc_hint:
   en: Arke can't burn discs yet.
@@ -2186,6 +2459,7 @@ list.blank_disc_hint:
   ru: "Arke пока не умеет записывать диски."
   fr: "Arke ne peut pas encore graver de disques."
   ko: "Arke는 아직 디스크에 쓸 수 없습니다."
+  th: "Arke ยังไม่สามารถเขียนดิสก์ได้"
   hu: Az Arke még nem tud lemezt írni.
 list.burn_in_explorer:
   en: Burn with File Explorer
@@ -2198,6 +2472,7 @@ list.burn_in_explorer:
   ru: "Записать с помощью Проводника"
   fr: "Graver avec l'Explorateur de fichiers"
   ko: "파일 탐색기로 디스크에 쓰기"
+  th: "เขียนดิสก์ด้วย File Explorer"
   hu: Írás a Fájlkezelővel
 list.no_shares:
   en: No shared folders
@@ -2210,6 +2485,7 @@ list.no_shares:
   ru: "Нет общих папок"
   fr: "Aucun dossier partagé"
   ko: "공유 폴더가 없습니다"
+  th: "ไม่มีโฟลเดอร์ที่แชร์"
   hu: Nincsenek megosztott mappák
 list.empty_hint:
   en: Drag files here, or press Ctrl+Shift+N for a new folder
@@ -2222,6 +2498,7 @@ list.empty_hint:
   ru: "Перетащите сюда файлы или нажмите Ctrl+Shift+N, чтобы создать папку"
   fr: "Faites glisser des fichiers ici ou appuyez sur Ctrl+Shift+N pour créer un dossier"
   ko: "여기로 파일을 끌어 놓거나 Ctrl+Shift+N을 눌러 새 폴더를 만드세요"
+  th: "ลากไฟล์มาวางที่นี่ หรือกด Ctrl+Shift+N เพื่อสร้างโฟลเดอร์ใหม่"
   hu: Húzzon ide fájlokat, vagy nyomja meg a Ctrl+Shift+N billentyűket egy új mappához
 list.failed_title:
   en: "Couldn't open “%{name}”"
@@ -2234,6 +2511,7 @@ list.failed_title:
   ru: "Не удалось открыть «%{name}»"
   fr: "Impossible d'ouvrir « %{name} »"
   ko: "“%{name}”을(를) 열 수 없습니다"
+  th: "ไม่สามารถเปิด “%{name}”"
   hu: "Nem sikerült megnyitni: „%{name}”"
 list.failed_edit:
   en: Edit path (Ctrl+L)
@@ -2246,7 +2524,62 @@ list.failed_edit:
   ru: "Изменить путь (Ctrl+L)"
   fr: "Modifier le chemin (Ctrl+L)"
   ko: "경로 편집 (Ctrl+L)"
+  th: "แก้ไขพาธ (Ctrl+L)"
   hu: Elérési út szerkesztése (Ctrl+L)
+# A folder whose permissions refuse the user: adds the user to them for good, after the system's
+# permission prompt, as File Explorer's Continue does (#1085). Also the error toast's button.
+list.get_access:
+  en: "Get access permanently…"
+  zh-TW: "永久取得存取權…"
+  zh-CN: "永久获取访问权限…"
+  de: "Dauerhaft Zugriff erhalten…"
+  es: "Obtener acceso permanente…"
+  pt-BR: "Obter acesso permanente…"
+  ja: "永続的にアクセス許可を取得…"
+  ru: "Получить постоянный доступ…"
+  fr: "Obtenir l'accès de façon permanente…"
+  ko: "영구적으로 액세스 권한 얻기…"
+  th: "รับสิทธิ์เข้าถึงแบบถาวร…"
+  hu: Végleges hozzáférés kérése…
+list.access_title:
+  en: "You need permission to open “%{name}”"
+  zh-TW: 需要權限才能開啟「%{name}」
+  zh-CN: 需要权限才能打开“%{name}”
+  de: "Zum Öffnen von „%{name}“ ist eine Berechtigung nötig"
+  es: "Necesitas permiso para abrir “%{name}”"
+  pt-BR: "Você precisa de permissão para abrir “%{name}”"
+  ja: "「%{name}」を開くにはアクセス許可が必要です"
+  ru: "Нужно разрешение, чтобы открыть «%{name}»"
+  fr: "Une autorisation est nécessaire pour ouvrir « %{name} »"
+  ko: "“%{name}”을(를) 열려면 권한이 필요합니다"
+  th: "ต้องมีสิทธิ์จึงจะเปิด “%{name}” ได้"
+  hu: Engedély kell „%{name}” megnyitásához
+list.access_continue:
+  en: Continue
+  zh-TW: 繼續
+  zh-CN: 继续
+  de: Fortsetzen
+  es: Continuar
+  pt-BR: Continuar
+  ja: 続行
+  ru: Продолжить
+  fr: Continuer
+  ko: 계속
+  th: ดำเนินการต่อ
+  hu: Folytatás
+list.access_body:
+  en: "You don't have access to this folder yet. Continue to get access to it permanently; Windows asks for administrator approval first."
+  zh-TW: 你目前沒有這個資料夾的存取權限。按「繼續」可以永久取得存取權，Windows 會先要求系統管理員確認。
+  zh-CN: 你当前没有此文件夹的访问权限。点击“继续”可以永久获取访问权限，Windows 会先要求管理员确认。
+  de: "Sie haben noch keinen Zugriff auf diesen Ordner. Mit „Fortsetzen“ erhalten Sie dauerhaft Zugriff; Windows fragt zuerst nach Administratorrechten."
+  es: "Aún no tienes acceso a esta carpeta. Pulsa Continuar para obtener acceso permanente; Windows pedirá antes permiso de administrador."
+  pt-BR: "Você ainda não tem acesso a esta pasta. Clique em Continuar para obter acesso permanente; o Windows pede permissão de administrador antes."
+  ja: このフォルダーへのアクセス許可がまだありません。[続行] を押すと永続的にアクセスできるようになります。先に Windows が管理者の承認を求めます。
+  ru: "У вас пока нет доступа к этой папке. Нажмите «Продолжить», чтобы получить постоянный доступ; сначала Windows запросит права администратора."
+  fr: "Vous n'avez pas encore accès à ce dossier. Continuez pour en obtenir l'accès permanent ; Windows demande d'abord l'autorisation d'un administrateur."
+  ko: 아직 이 폴더에 액세스할 권한이 없습니다. [계속]을 누르면 영구적으로 액세스할 수 있으며, Windows에서 먼저 관리자 승인을 요청합니다.
+  th: คุณยังไม่มีสิทธิ์เข้าถึงโฟลเดอร์นี้ กด “ดำเนินการต่อ” เพื่อรับสิทธิ์เข้าถึงแบบถาวร โดย Windows จะขอสิทธิ์ผู้ดูแลระบบก่อน
+  hu: Még nincs hozzáférése ehhez a mappához. A folytatással végleges hozzáférést kap; a Windows előbb rendszergazdai jóváhagyást kér.
 list.cannot_show:
   en: This location can't be shown
   zh-TW: 無法顯示這個位置
@@ -2258,6 +2591,7 @@ list.cannot_show:
   ru: "Это расположение нельзя показать"
   fr: "Cet emplacement ne peut pas être affiché"
   ko: "이 위치는 표시할 수 없습니다"
+  th: "ไม่สามารถแสดงตำแหน่งนี้ได้"
   hu: Ez a hely nem jeleníthető meg
 preview.encoding:
   en: Encoding
@@ -2270,6 +2604,7 @@ preview.encoding:
   ru: "Кодировка"
   fr: "Encodage"
   ko: "인코딩"
+  th: "การเข้ารหัส"
   hu: Kódolás
 preview.encoding_legacy:
   en: System default (ANSI)
@@ -2282,6 +2617,7 @@ preview.encoding_legacy:
   ru: "Системная по умолчанию (ANSI)"
   fr: "Par défaut du système (ANSI)"
   ko: "시스템 기본값 (ANSI)"
+  th: "ค่าเริ่มต้นของระบบ (ANSI)"
   hu: Rendszer alapértelmezése (ANSI)
 preview.archive_summary:
   en: "%{files}, %{dirs} · %{size} unpacked"
@@ -2294,6 +2630,7 @@ preview.archive_summary:
   ru: "%{files}, %{dirs} · %{size} в распакованном виде"
   fr: "%{files}, %{dirs} · %{size} décompressés"
   ko: "%{files}, %{dirs} · 압축 해제 시 %{size}"
+  th: "%{files}, %{dirs} · %{size} เมื่อแตกไฟล์"
   hu: "%{files}, %{dirs} · %{size} kibontva"
 preview.archive_partial:
   en: " (first part only)"
@@ -2306,6 +2643,7 @@ preview.archive_partial:
   ru: " (только начало)"
   fr: " (première partie seulement)"
   ko: " (앞부분만)"
+  th: " (เฉพาะส่วนแรก)"
   hu: " (csak az első rész)"
 preview.more_unknown:
   en: More items not shown
@@ -2318,6 +2656,7 @@ preview.more_unknown:
   ru: "Другие элементы не показаны"
   fr: "D'autres éléments ne sont pas affichés"
   ko: "표시되지 않은 항목이 더 있습니다"
+  th: "ไม่ได้แสดงรายการเพิ่มเติม"
   hu: További, meg nem jelenített elemek
 preview.taken:
   en: Taken
@@ -2330,6 +2669,7 @@ preview.taken:
   ru: "Снято"
   fr: "Pris le"
   ko: "촬영한 날짜"
+  th: "ถ่ายเมื่อ"
   hu: Készült
 preview.camera:
   en: Camera
@@ -2342,6 +2682,7 @@ preview.camera:
   ru: "Камера"
   fr: "Appareil photo"
   ko: "카메라"
+  th: "กล้อง"
   hu: Fényképezőgép
 preview.lens:
   en: Lens
@@ -2354,6 +2695,7 @@ preview.lens:
   ru: "Объектив"
   fr: "Objectif"
   ko: "렌즈"
+  th: "เลนส์"
   hu: Objektív
 preview.exposure:
   en: Exposure
@@ -2366,6 +2708,7 @@ preview.exposure:
   ru: "Экспозиция"
   fr: "Exposition"
   ko: "노출"
+  th: "การรับแสง"
   hu: Expozíció
 preview.range:
   en: "%{from} – %{to}"
@@ -2378,6 +2721,7 @@ preview.range:
   ru: "%{from} – %{to}"
   fr: "%{from} – %{to}"
   ko: "%{from} – %{to}"
+  th: "%{from} – %{to}"
   hu: "%{from} – %{to}"
 preview.selected_one:
   en: "1 item selected"
@@ -2390,6 +2734,7 @@ preview.selected_one:
   ru: "Выбран 1 элемент"
   fr: "1 élément sélectionné"
   ko: "항목 1개 선택됨"
+  th: "เลือก 1 รายการ"
   hu: 1 elem kijelölve
 preview.selected_other:
   en: "%{count} items selected"
@@ -2402,6 +2747,7 @@ preview.selected_other:
   ru: "Выбрано элементов: %{count}"
   fr: "%{count} éléments sélectionnés"
   ko: "항목 %{count}개 선택됨"
+  th: "เลือก %{count} รายการ"
   hu: "%{count} elem kijelölve"
 preview.selected_parts:
   en: "%{files}, %{dirs}"
@@ -2414,6 +2760,7 @@ preview.selected_parts:
   ru: "%{files}, %{dirs}"
   fr: "%{files}, %{dirs}"
   ko: "%{files}, %{dirs}"
+  th: "%{files}, %{dirs}"
   hu: "%{files}, %{dirs}"
 preview.files_only_one:
   en: "1 file"
@@ -2426,6 +2773,7 @@ preview.files_only_one:
   ru: "1 файл"
   fr: "1 fichier"
   ko: "파일 1개"
+  th: "1 ไฟล์"
   hu: 1 fájl
 preview.files_only_other:
   en: "%{count} files"
@@ -2438,6 +2786,7 @@ preview.files_only_other:
   ru: "Файлов: %{count}"
   fr: "%{count} fichiers"
   ko: "파일 %{count}개"
+  th: "%{count} ไฟล์"
   hu: "%{count} fájl"
 preview.dirs_only_one:
   en: "1 folder"
@@ -2450,6 +2799,7 @@ preview.dirs_only_one:
   ru: "1 папка"
   fr: "1 dossier"
   ko: "폴더 1개"
+  th: "1 โฟลเดอร์"
   hu: 1 mappa
 preview.dirs_only_other:
   en: "%{count} folders"
@@ -2462,6 +2812,7 @@ preview.dirs_only_other:
   ru: "Папок: %{count}"
   fr: "%{count} dossiers"
   ko: "폴더 %{count}개"
+  th: "%{count} โฟลเดอร์"
   hu: "%{count} mappa"
 preview.total_size:
   en: Total size
@@ -2474,19 +2825,8 @@ preview.total_size:
   ru: "Общий размер"
   fr: "Taille totale"
   ko: "총 크기"
+  th: "ขนาดรวม"
   hu: Teljes méret
-preview.total_size_files:
-  en: "%{size} (files only)"
-  zh-TW: "%{size}（不含資料夾）"
-  zh-CN: "%{size}（不含文件夹）"
-  de: "%{size} (nur Dateien)"
-  es: "%{size} (solo archivos)"
-  pt-BR: "%{size} (somente arquivos)"
-  ja: "%{size}（ファイルのみ）"
-  ru: "%{size} (только файлы)"
-  fr: "%{size} (fichiers seulement)"
-  ko: "%{size}(파일만)"
-  hu: "%{size} (csak a fájlok)"
 preview.modified_range:
   en: Modified
   zh-TW: 修改日期
@@ -2498,6 +2838,7 @@ preview.modified_range:
   ru: "Изменено"
   fr: "Modifié"
   ko: "수정한 날짜"
+  th: "แก้ไขเมื่อ"
   hu: Módosítva
 preview.by_type:
   en: By type
@@ -2510,6 +2851,7 @@ preview.by_type:
   ru: "По типам"
   fr: "Par type"
   ko: "종류별"
+  th: "ตามชนิด"
   hu: Típus szerint
 preview.other_types:
   en: "Other types: %{count}"
@@ -2522,6 +2864,7 @@ preview.other_types:
   ru: "Другие типы: %{count}"
   fr: "Autres types : %{count}"
   ko: "기타 종류: %{count}"
+  th: "ชนิดอื่น: %{count}"
   hu: "Egyéb típusok: %{count}"
 preview.too_many:
   en: Too many to summarize
@@ -2534,6 +2877,7 @@ preview.too_many:
   ru: "Слишком много для сводки"
   fr: "Trop d'éléments pour un résumé"
   ko: "너무 많아 요약할 수 없습니다"
+  th: "มีมากเกินกว่าจะสรุปได้"
   hu: Túl sok az összefoglaláshoz
 preview.more_items:
   en: "%{count} more"
@@ -2546,6 +2890,7 @@ preview.more_items:
   ru: "Еще %{count}"
   fr: "%{count} de plus"
   ko: "%{count}개 더 있음"
+  th: "อีก %{count} รายการ"
   hu: még %{count}
 search.index_network_total_one:
   en: "Network: 1 item"
@@ -2558,6 +2903,7 @@ search.index_network_total_one:
   ru: "Сеть: 1 элемент"
   fr: "Réseau : 1 élément"
   ko: "네트워크: 항목 1개"
+  th: "เครือข่าย: 1 รายการ"
   hu: "Hálózat: 1 elem"
 search.index_network_total_other:
   en: "Network: %{count} items"
@@ -2570,6 +2916,7 @@ search.index_network_total_other:
   ru: "Сеть: элементов — %{count}"
   fr: "Réseau : %{count} éléments"
   ko: "네트워크: 항목 %{count}개"
+  th: "เครือข่าย: %{count} รายการ"
   hu: "Hálózat: %{count} elem"
 search.index_network_items_one:
   en: "1 item indexed"
@@ -2582,6 +2929,7 @@ search.index_network_items_one:
   ru: "Проиндексирован 1 элемент"
   fr: "1 élément indexé"
   ko: "항목 1개 인덱싱됨"
+  th: "จัดทำดัชนี 1 รายการแล้ว"
   hu: 1 elem indexelve
 search.index_network_items_other:
   en: "%{count} items indexed"
@@ -2594,6 +2942,7 @@ search.index_network_items_other:
   ru: "Проиндексировано элементов: %{count}"
   fr: "%{count} éléments indexés"
   ko: "항목 %{count}개 인덱싱됨"
+  th: "จัดทำดัชนี %{count} รายการแล้ว"
   hu: "%{count} elem indexelve"
 search.index_network_building:
   en: Indexing…
@@ -2606,6 +2955,7 @@ search.index_network_building:
   ru: "Индексирование…"
   fr: "Indexation…"
   ko: "인덱싱하는 중…"
+  th: "กำลังจัดทำดัชนี…"
   hu: Indexelés…
 search.index_network_offline:
   en: " (%{count} offline, showing the last results)"
@@ -2618,6 +2968,7 @@ search.index_network_offline:
   ru: " (не в сети: %{count}, показаны последние результаты)"
   fr: " (%{count} hors ligne, derniers résultats affichés)"
   ko: " (%{count}개 오프라인, 마지막 결과 표시 중)"
+  th: " (ออฟไลน์ %{count} รายการ แสดงผลล่าสุด)"
   hu: " (%{count} nem elérhető, az utolsó eredmények látszanak)"
 search.index_network_unreachable:
   en: " (offline, showing the last results)"
@@ -2630,6 +2981,7 @@ search.index_network_unreachable:
   ru: " (не в сети, показаны последние результаты)"
   fr: " (hors ligne, derniers résultats affichés)"
   ko: " (오프라인, 마지막 결과 표시 중)"
+  th: " (ออฟไลน์ แสดงผลล่าสุด)"
   hu: " (nem elérhető, az utolsó eredmények látszanak)"
 search.index_waiting:
   en: " · Low on resources, updating later"
@@ -2642,6 +2994,7 @@ search.index_waiting:
   ru: " · Не хватает ресурсов, обновление позже"
   fr: " · Ressources faibles, mise à jour plus tard"
   ko: " · 리소스가 부족하여 나중에 업데이트합니다"
+  th: " · ทรัพยากรเหลือน้อย จะอัปเดตภายหลัง"
   hu: " · Kevés az erőforrás, később frissül"
 search.index_partial:
   en: " · Too many folders to follow them all; the rest updates daily"
@@ -2654,6 +3007,7 @@ search.index_partial:
   ru: " · Слишком много папок, чтобы следить за всеми; остальные обновляются ежедневно"
   fr: " · Trop de dossiers pour tous les suivre ; le reste est mis à jour chaque jour"
   ko: " · 폴더가 너무 많아 모두 추적할 수 없습니다. 나머지는 매일 업데이트됩니다"
+  th: " · มีโฟลเดอร์มากเกินกว่าจะติดตามได้ทั้งหมด ส่วนที่เหลือจะอัปเดตทุกวัน"
   hu: " · Túl sok mappa ahhoz, hogy mindet kövesse; a többi naponta frissül"
 search.index_network_large:
   en: "Very large: consider adding only the folders you use"
@@ -2666,6 +3020,7 @@ search.index_network_large:
   ru: "Очень большое: лучше добавить только используемые папки"
   fr: "Très volumineux : envisagez de n'ajouter que les dossiers que vous utilisez"
   ko: "매우 크므로 사용하는 폴더만 추가하는 것이 좋습니다"
+  th: "ใหญ่มาก: ควรเพิ่มเฉพาะโฟลเดอร์ที่ใช้งาน"
   hu: "Nagyon nagy: érdemes csak a használt mappákat hozzáadni"
 search.index_network_dormant:
   en: last results; updates after you open it
@@ -2678,6 +3033,7 @@ search.index_network_dormant:
   ru: "последние результаты; обновится после открытия"
   fr: "derniers résultats ; mise à jour après son ouverture"
   ko: "마지막 결과입니다. 열면 업데이트됩니다"
+  th: "ผลล่าสุด จะอัปเดตหลังจากที่คุณเปิด"
   hu: utolsó eredmények; a megnyitás után frissül
 search.index_network_waiting:
   en: "Indexed after you open it once"
@@ -2690,6 +3046,7 @@ search.index_network_waiting:
   ru: "Индексируется после первого открытия"
   fr: "Indexé après sa première ouverture"
   ko: "한 번 열면 인덱싱됩니다"
+  th: "จะจัดทำดัชนีหลังจากที่คุณเปิดครั้งแรก"
   hu: Az első megnyitás után lesz indexelve
 props.items_one:
   en: "%{count} item"
@@ -2702,6 +3059,7 @@ props.items_one:
   ru: "%{count} элемент"
   fr: "%{count} élément"
   ko: "항목 %{count}개"
+  th: "%{count} รายการ"
   hu: "%{count} elem"
 props.items_other:
   en: "%{count} items"
@@ -2714,6 +3072,7 @@ props.items_other:
   ru: "Элементов: %{count}"
   fr: "%{count} éléments"
   ko: "항목 %{count}개"
+  th: "%{count} รายการ"
   hu: "%{count} elem"
 props.n_files_one:
   en: "%{count} file"
@@ -2726,6 +3085,7 @@ props.n_files_one:
   ru: "%{count} файл"
   fr: "%{count} fichier"
   ko: "파일 %{count}개"
+  th: "%{count} ไฟล์"
   hu: "%{count} fájl"
 props.n_files_other:
   en: "%{count} files"
@@ -2738,6 +3098,7 @@ props.n_files_other:
   ru: "Файлов: %{count}"
   fr: "%{count} fichiers"
   ko: "파일 %{count}개"
+  th: "%{count} ไฟล์"
   hu: "%{count} fájl"
 props.n_folders_one:
   en: "%{count} folder"
@@ -2750,6 +3111,7 @@ props.n_folders_one:
   ru: "%{count} папка"
   fr: "%{count} dossier"
   ko: "폴더 %{count}개"
+  th: "%{count} โฟลเดอร์"
   hu: "%{count} mappa"
 props.n_folders_other:
   en: "%{count} folders"
@@ -2762,6 +3124,7 @@ props.n_folders_other:
   ru: "Папок: %{count}"
   fr: "%{count} dossiers"
   ko: "폴더 %{count}개"
+  th: "%{count} โฟลเดอร์"
   hu: "%{count} mappa"
 props.contains:
   en: "%{files}, %{folders}"
@@ -2774,6 +3137,7 @@ props.contains:
   ru: "%{files}, %{folders}"
   fr: "%{files}, %{folders}"
   ko: "%{files}, %{folders}"
+  th: "%{files}, %{folders}"
   hu: "%{files}, %{folders}"
 props.contains_label:
   en: Contains
@@ -2786,6 +3150,7 @@ props.contains_label:
   ru: "Содержит"
   fr: "Contient"
   ko: "포함"
+  th: "ประกอบด้วย"
   hu: Tartalmazza
 props.unreadable_one:
   en: "%{count} item could not be read"
@@ -2798,6 +3163,7 @@ props.unreadable_one:
   ru: "Не удалось прочитать %{count} элемент"
   fr: "%{count} élément n'a pas pu être lu"
   ko: "항목 %{count}개를 읽을 수 없습니다"
+  th: "อ่าน %{count} รายการไม่ได้"
   hu: "%{count} elem nem olvasható"
 props.unreadable_other:
   en: "%{count} items could not be read"
@@ -2810,6 +3176,7 @@ props.unreadable_other:
   ru: "Не удалось прочитать элементов: %{count}"
   fr: "%{count} éléments n'ont pas pu être lus"
   ko: "항목 %{count}개를 읽을 수 없습니다"
+  th: "อ่าน %{count} รายการไม่ได้"
   hu: "%{count} elem nem olvasható"
 props.bytes:
   en: "%{size} (%{bytes} bytes)"
@@ -2822,6 +3189,7 @@ props.bytes:
   ru: "%{size} (%{bytes} байт)"
   fr: "%{size} (%{bytes} octets)"
   ko: "%{size} (%{bytes}바이트)"
+  th: "%{size} (%{bytes} ไบต์)"
   hu: "%{size} (%{bytes} bájt)"
 props.bytes_only:
   en: "%{bytes} bytes"
@@ -2834,6 +3202,7 @@ props.bytes_only:
   ru: "%{bytes} байт"
   fr: "%{bytes} octets"
   ko: "%{bytes}바이트"
+  th: "%{bytes} ไบต์"
   hu: "%{bytes} bájt"
 props.at_least:
   en: "%{size}, at least"
@@ -2846,6 +3215,7 @@ props.at_least:
   ru: "%{size}, как минимум"
   fr: "%{size}, au moins"
   ko: "%{size} 이상"
+  th: "อย่างน้อย %{size}"
   hu: "%{size}, legalább"
 props.size_on_disk:
   en: Size on disk
@@ -2858,6 +3228,7 @@ props.size_on_disk:
   ru: "На диске"
   fr: "Taille sur le disque"
   ko: "디스크 할당 크기"
+  th: "ขนาดบนดิสก์"
   hu: Méret a lemezen
 props.accessed:
   en: Date accessed
@@ -2870,6 +3241,7 @@ props.accessed:
   ru: "Дата открытия"
   fr: "Dernier accès"
   ko: "액세스한 날짜"
+  th: "วันที่เข้าถึง"
   hu: Utolsó hozzáférés
 props.calculating:
   en: Calculating…
@@ -2882,6 +3254,7 @@ props.calculating:
   ru: "Вычисление…"
   fr: "Calcul…"
   ko: "계산하는 중…"
+  th: "กำลังคำนวณ…"
   hu: Számítás…
 props.stop:
   en: Stop
@@ -2894,6 +3267,7 @@ props.stop:
   ru: "Остановить"
   fr: "Arrêter"
   ko: "중지"
+  th: "หยุด"
   hu: Leállítás
 props.read_only:
   en: Read-only
@@ -2906,6 +3280,7 @@ props.read_only:
   ru: "Только чтение"
   fr: "Lecture seule"
   ko: "읽기 전용"
+  th: "อ่านอย่างเดียว"
   hu: Írásvédett
 props.hidden:
   en: Hidden
@@ -2918,6 +3293,7 @@ props.hidden:
   ru: "Скрытый"
   fr: "Masqué"
   ko: "숨김"
+  th: "ซ่อน"
   hu: Rejtett
 props.attr_failed:
   en: "Could not change the attribute: %{error}"
@@ -2930,6 +3306,7 @@ props.attr_failed:
   ru: "Не удалось изменить атрибут: %{error}"
   fr: "Impossible de modifier l'attribut : %{error}"
   ko: "특성을 변경할 수 없습니다: %{error}"
+  th: "เปลี่ยนแอตทริบิวต์ไม่สำเร็จ: %{error}"
   hu: "Az attribútum nem módosítható: %{error}"
 props.rename_failed:
   en: "Could not rename: %{error}"
@@ -2942,6 +3319,7 @@ props.rename_failed:
   ru: "Не удалось переименовать: %{error}"
   fr: "Impossible de renommer : %{error}"
   ko: "이름을 바꿀 수 없습니다: %{error}"
+  th: "เปลี่ยนชื่อไม่สำเร็จ: %{error}"
   hu: "Nem nevezhető át: %{error}"
 props.opens_with:
   en: Opens with
@@ -2954,6 +3332,7 @@ props.opens_with:
   ru: "Приложение"
   fr: "S'ouvre avec"
   ko: "연결 프로그램"
+  th: "เปิดด้วย"
   hu: Megnyitás ezzel
 props.no_app:
   en: No program
@@ -2966,6 +3345,7 @@ props.no_app:
   ru: "Нет программы"
   fr: "Aucun programme"
   ko: "프로그램 없음"
+  th: "ไม่มีโปรแกรม"
   hu: Nincs program
 props.change:
   en: Change…
@@ -2978,6 +3358,7 @@ props.change:
   ru: "Изменить…"
   fr: "Modifier…"
   ko: "변경…"
+  th: "เปลี่ยน…"
   hu: Módosítás…
 props.shortcut_target:
   en: Target
@@ -2990,6 +3371,7 @@ props.shortcut_target:
   ru: "Объект"
   fr: "Cible"
   ko: "대상"
+  th: "เป้าหมาย"
   hu: Cél
 props.used:
   en: Used
@@ -3002,6 +3384,7 @@ props.used:
   ru: "Занято"
   fr: "Utilisé"
   ko: "사용 중인 공간"
+  th: "ใช้แล้ว"
   hu: Foglalt
 props.free:
   en: Free
@@ -3014,6 +3397,7 @@ props.free:
   ru: "Свободно"
   fr: "Libre"
   ko: "사용 가능한 공간"
+  th: "ว่าง"
   hu: Szabad
 props.capacity:
   en: Capacity
@@ -3026,6 +3410,7 @@ props.capacity:
   ru: "Емкость"
   fr: "Capacité"
   ko: "용량"
+  th: "ความจุ"
   hu: Kapacitás
 props.file_system:
   en: File system
@@ -3038,6 +3423,7 @@ props.file_system:
   ru: "Файловая система"
   fr: "Système de fichiers"
   ko: "파일 시스템"
+  th: "ระบบไฟล์"
   hu: Fájlrendszer
 props.windows_properties:
   en: Windows properties…
@@ -3050,6 +3436,7 @@ props.windows_properties:
   ru: "Свойства Windows…"
   fr: "Propriétés Windows…"
   ko: "Windows 속성…"
+  th: "คุณสมบัติของ Windows…"
   hu: Windows-tulajdonságok…
 props.used_of:
   en: "%{used} used of %{total}"
@@ -3062,6 +3449,7 @@ props.used_of:
   ru: "Занято %{used} из %{total}"
   fr: "%{used} utilisés sur %{total}"
   ko: "%{total} 중 %{used} 사용"
+  th: "ใช้แล้ว %{used} จากทั้งหมด %{total}"
   hu: "%{used} foglalt ennyiből: %{total}"
 props.taken:
   en: Date taken
@@ -3074,6 +3462,7 @@ props.taken:
   ru: "Дата съемки"
   fr: "Date de prise de vue"
   ko: "촬영한 날짜"
+  th: "วันที่ถ่าย"
   hu: Készítés dátuma
 props.act_open:
   en: Open
@@ -3086,6 +3475,7 @@ props.act_open:
   ru: "Открыть"
   fr: "Ouvrir"
   ko: "열기"
+  th: "เปิด"
   hu: Megnyitás
 props.act_open_with:
   en: Open with…
@@ -3098,6 +3488,7 @@ props.act_open_with:
   ru: "Открыть с помощью…"
   fr: "Ouvrir avec…"
   ko: "연결 프로그램…"
+  th: "เปิดด้วย…"
   hu: Megnyitás ezzel…
 props.act_favorite:
   en: Add to favorites
@@ -3110,6 +3501,7 @@ props.act_favorite:
   ru: "Добавить в избранное"
   fr: "Ajouter aux favoris"
   ko: "즐겨찾기에 추가"
+  th: "เพิ่มในรายการโปรด"
   hu: Hozzáadás a kedvencekhez
 props.act_unfavorite:
   en: Remove from favorites
@@ -3122,6 +3514,7 @@ props.act_unfavorite:
   ru: "Удалить из избранного"
   fr: "Retirer des favoris"
   ko: "즐겨찾기에서 제거"
+  th: "นำออกจากรายการโปรด"
   hu: Eltávolítás a kedvencek közül
 props.act_show:
   en: Show in folder
@@ -3134,6 +3527,7 @@ props.act_show:
   ru: "Показать в папке"
   fr: "Afficher dans le dossier"
   ko: "폴더에서 표시"
+  th: "แสดงในโฟลเดอร์"
   hu: Megjelenítés a mappában
 props.general:
   en: General
@@ -3146,6 +3540,7 @@ props.general:
   ru: "Общие"
   fr: "Général"
   ko: "일반"
+  th: "ทั่วไป"
   hu: Általános
 props.times:
   en: Time
@@ -3158,6 +3553,7 @@ props.times:
   ru: "Время"
   fr: "Dates"
   ko: "날짜 및 시간"
+  th: "เวลา"
   hu: Idő
 props.attributes:
   en: Attributes and security
@@ -3170,6 +3566,7 @@ props.attributes:
   ru: "Атрибуты и безопасность"
   fr: "Attributs et sécurité"
   ko: "특성 및 보안"
+  th: "แอตทริบิวต์และความปลอดภัย"
   hu: Attribútumok és biztonság
 props.apply_inside:
   en: Apply to items inside
@@ -3182,6 +3579,7 @@ props.apply_inside:
   ru: "Применить к элементам внутри"
   fr: "Appliquer aux éléments contenus"
   ko: "내부 항목에도 적용"
+  th: "ใช้กับรายการภายใน"
   hu: Alkalmazás a benne lévő elemekre
 props.downloaded:
   en: Downloaded from the internet
@@ -3194,6 +3592,7 @@ props.downloaded:
   ru: "Скачано из Интернета"
   fr: "Téléchargé depuis Internet"
   ko: "인터넷에서 다운로드한 파일"
+  th: "ดาวน์โหลดจากอินเทอร์เน็ต"
   hu: Letöltve az internetről
 props.unblock:
   en: Unblock
@@ -3206,6 +3605,7 @@ props.unblock:
   ru: "Разблокировать"
   fr: "Débloquer"
   ko: "차단 해제"
+  th: "เลิกบล็อก"
   hu: Tiltás feloldása
 props.hash_calculate:
   en: Calculate
@@ -3218,6 +3618,7 @@ props.hash_calculate:
   ru: "Вычислить"
   fr: "Calculer"
   ko: "계산"
+  th: "คำนวณ"
   hu: Számítás
 props.hash_copy:
   en: Copy
@@ -3230,6 +3631,7 @@ props.hash_copy:
   ru: "Копировать"
   fr: "Copier"
   ko: "복사"
+  th: "คัดลอก"
   hu: Másolás
 props.cancel:
   en: Cancel
@@ -3242,6 +3644,7 @@ props.cancel:
   ru: "Отмена"
   fr: "Annuler"
   ko: "취소"
+  th: "ยกเลิก"
   hu: Mégse
 props.space:
   en: Where the space goes
@@ -3254,6 +3657,7 @@ props.space:
   ru: "Куда уходит место"
   fr: "Où va l'espace"
   ko: "공간 사용 내역"
+  th: "พื้นที่ถูกใช้ไปกับอะไร"
   hu: Hová kerül a hely
 props.cat_code:
   en: Code and build
@@ -3266,6 +3670,7 @@ props.cat_code:
   ru: "Код и сборка"
   fr: "Code et build"
   ko: "코드 및 빌드"
+  th: "โค้ดและการบิลด์"
   hu: Kód és build
 props.cat_video:
   en: Video
@@ -3278,6 +3683,7 @@ props.cat_video:
   ru: "Видео"
   fr: "Vidéo"
   ko: "비디오"
+  th: "วิดีโอ"
   hu: Videó
 props.cat_images:
   en: Images
@@ -3290,6 +3696,7 @@ props.cat_images:
   ru: "Изображения"
   fr: "Images"
   ko: "이미지"
+  th: "รูปภาพ"
   hu: Képek
 props.cat_documents:
   en: Documents
@@ -3302,6 +3709,7 @@ props.cat_documents:
   ru: "Документы"
   fr: "Documents"
   ko: "문서"
+  th: "เอกสาร"
   hu: Dokumentumok
 props.cat_audio:
   en: Audio
@@ -3314,6 +3722,7 @@ props.cat_audio:
   ru: "Аудио"
   fr: "Audio"
   ko: "오디오"
+  th: "เสียง"
   hu: Hang
 props.cat_archives:
   en: Archives
@@ -3326,6 +3735,7 @@ props.cat_archives:
   ru: "Архивы"
   fr: "Archives"
   ko: "압축 파일"
+  th: "ไฟล์บีบอัด"
   hu: Archívumok
 props.cat_other:
   en: Other
@@ -3338,6 +3748,7 @@ props.cat_other:
   ru: "Другое"
   fr: "Autre"
   ko: "기타"
+  th: "อื่น ๆ"
   hu: Egyéb
 props.close:
   en: Close
@@ -3350,6 +3761,7 @@ props.close:
   ru: "Закрыть"
   fr: "Fermer"
   ko: "닫기"
+  th: "ปิด"
   hu: Bezárás
 # ─── Tab dragging
 split.drop_here:
@@ -3363,6 +3775,7 @@ split.drop_here:
   ru: "Отпустите, чтобы открыть «%{name}» рядом"
   fr: "Déposer pour ouvrir « %{name} » côte à côte"
   ko: "놓으면 “%{name}”을(를) 나란히 엽니다"
+  th: "วางเพื่อเปิด “%{name}” เคียงข้างกัน"
   hu: Ejtse ide a(z) „%{name}” egymás melletti megnyitásához
 preview.dimensions:
   en: Dimensions
@@ -3375,6 +3788,7 @@ preview.dimensions:
   ru: "Размеры"
   fr: "Dimensions"
   ko: "크기"
+  th: "ขนาดภาพ"
   hu: Méretek
 preview.duration:
   en: Length
@@ -3387,6 +3801,7 @@ preview.duration:
   ru: "Длительность"
   fr: "Durée"
   ko: "길이"
+  th: "ความยาว"
   hu: Hossz
 preview.bitrate:
   en: Bit rate
@@ -3399,7 +3814,21 @@ preview.bitrate:
   ru: "Скорость потока"
   fr: "Débit"
   ko: "비트 전송률"
+  th: "บิตเรต"
   hu: Bitsebesség
+preview.frame_rate:
+  en: Frame rate
+  zh-TW: 畫面播放速率
+  zh-CN: 帧速率
+  de: Bildrate
+  es: Velocidad de fotogramas
+  pt-BR: Taxa de quadros
+  ja: フレーム率
+  ru: "Частота кадров"
+  fr: "Fréquence d'images"
+  ko: "프레임 속도"
+  th: "อัตราเฟรม"
+  hu: Képkockasebesség
 preview.nothing_selected:
   en: Select an item to preview it
   zh-TW: "選取要預覽的項目"
@@ -3411,6 +3840,7 @@ preview.nothing_selected:
   ru: "Выберите элемент для просмотра"
   fr: "Sélectionnez un élément pour l'afficher en aperçu"
   ko: "항목을 선택하면 미리 볼 수 있습니다"
+  th: "เลือกรายการเพื่อแสดงตัวอย่าง"
   hu: Jelöljön ki egy elemet az előnézethez
 preview.info:
   en: Info
@@ -3423,6 +3853,7 @@ preview.info:
   ru: "Сведения"
   fr: "Infos"
   ko: "정보"
+  th: "ข้อมูล"
   hu: Infó
 preview.hide_info:
   en: Hide details
@@ -3435,6 +3866,7 @@ preview.hide_info:
   ru: "Скрыть сведения"
   fr: "Masquer les détails"
   ko: "세부 정보 숨기기"
+  th: "ซ่อนรายละเอียด"
   hu: Részletek elrejtése
 preview.show_info:
   en: Show details
@@ -3447,6 +3879,7 @@ preview.show_info:
   ru: "Показать сведения"
   fr: "Afficher les détails"
   ko: "세부 정보 표시"
+  th: "แสดงรายละเอียด"
   hu: Részletek megjelenítése
 preview.md_link_tip:
   en: "%{url}\nCtrl+click to open"
@@ -3459,6 +3892,7 @@ preview.md_link_tip:
   ru: "%{url}\nCtrl+щелчок — открыть"
   fr: "%{url}\nCtrl+clic pour ouvrir"
   ko: "%{url}\nCtrl+클릭하여 열기"
+  th: "%{url}\nCtrl+คลิกเพื่อเปิด"
   hu: "%{url}\nMegnyitás: Ctrl+kattintás"
 preview.md_image:
   en: "[image]"
@@ -3471,6 +3905,7 @@ preview.md_image:
   ru: "[изображение]"
   fr: "[image]"
   ko: "[이미지]"
+  th: "[รูปภาพ]"
   hu: "[kép]"
 preview.in_last_column:
   en: Previewed in the last column
@@ -3483,6 +3918,7 @@ preview.in_last_column:
   ru: "Просматривается в последнем столбце"
   fr: "Aperçu dans la dernière colonne"
   ko: "마지막 열에서 미리 보는 중"
+  th: "แสดงตัวอย่างในคอลัมน์สุดท้าย"
   hu: Előnézet az utolsó oszlopban
 preview.cloud:
   en: "Online-only file; it downloads when opened"
@@ -3495,6 +3931,7 @@ preview.cloud:
   ru: "Файл только в сети; скачивается при открытии"
   fr: "Fichier en ligne uniquement ; il est téléchargé à l'ouverture"
   ko: "온라인 전용 파일입니다. 열면 다운로드됩니다"
+  th: "ไฟล์ออนไลน์เท่านั้น จะดาวน์โหลดเมื่อเปิด"
   hu: Csak online fájl; megnyitáskor töltődik le
 # ─── Whole-computer search (search box scope)
 search.index_enable_tip:
@@ -3508,6 +3945,7 @@ search.index_enable_tip:
   ru: "Индексировать имена файлов на локальных дисках"
   fr: "Indexer les noms de fichiers des lecteurs locaux"
   ko: "로컬 드라이브의 파일 이름 인덱싱"
+  th: "จัดทำดัชนีชื่อไฟล์บนไดรฟ์ในเครื่อง"
   hu: Fájlnevek indexelése a helyi meghajtókon
 search.index_building:
   en: Indexing… %{count} found
@@ -3520,6 +3958,7 @@ search.index_building:
   ru: "Индексирование… найдено: %{count}"
   fr: "Indexation… %{count} trouvés"
   ko: "인덱싱하는 중… %{count}개 찾음"
+  th: "กำลังจัดทำดัชนี… พบ %{count} รายการ"
   hu: Indexelés… %{count} találat
 search.index_updating:
   en: "This PC: %{count} items · updating"
@@ -3532,6 +3971,7 @@ search.index_updating:
   ru: "Этот компьютер: элементов — %{count} · обновление"
   fr: "Ce PC : %{count} éléments · mise à jour"
   ko: "내 PC: 항목 %{count}개 · 업데이트하는 중"
+  th: "พีซีเครื่องนี้: %{count} รายการ · กำลังอัปเดต"
   hu: "Ez a gép: %{count} elem · frissül"
 search.index_ready:
   en: "This PC: %{count} items"
@@ -3544,6 +3984,7 @@ search.index_ready:
   ru: "Этот компьютер: элементов — %{count}"
   fr: "Ce PC : %{count} éléments"
   ko: "내 PC: 항목 %{count}개"
+  th: "พีซีเครื่องนี้: %{count} รายการ"
   hu: "Ez a gép: %{count} elem"
 search.syntax:
   en: "ext:pdf  size:>10mb  dm:today"
@@ -3556,6 +3997,7 @@ search.syntax:
   ru: "ext:pdf  size:>10mb  dm:today"
   fr: "ext:pdf  size:>10mb  dm:today"
   ko: "ext:pdf  size:>10mb  dm:today"
+  th: "ext:pdf  size:>10mb  dm:today"
   hu: ext:pdf  size:>10mb  dm:ma
 search.index_rebuild:
   en: "Rebuild the index now"
@@ -3568,6 +4010,7 @@ search.index_rebuild:
   ru: "Перестроить индекс сейчас"
   fr: "Reconstruire l'index maintenant"
   ko: "지금 인덱스 다시 만들기"
+  th: "สร้างดัชนีใหม่ทันที"
   hu: Index újraépítése most
 search.index_rebuild_live:
   en: Rescan now
@@ -3580,6 +4023,7 @@ search.index_rebuild_live:
   ru: "Пересканировать сейчас"
   fr: "Réanalyser maintenant"
   ko: "지금 다시 검색"
+  th: "สแกนใหม่ทันที"
   hu: Újraolvasás most
 search.index_live:
   en: "This PC: %{count} items · live"
@@ -3592,6 +4036,7 @@ search.index_live:
   ru: "Этот компьютер: элементов — %{count} · в реальном времени"
   fr: "Ce PC : %{count} éléments · en direct"
   ko: "내 PC: 항목 %{count}개 · 실시간"
+  th: "พีซีเครื่องนี้: %{count} รายการ · แบบเรียลไทม์"
   hu: "Ez a gép: %{count} elem · élő"
 search.service_install:
   en: "Live updates: install a background service so changes made while Arke is closed are picked up too (needs administrator approval)"
@@ -3604,6 +4049,7 @@ search.service_install:
   ru: "Обновления в реальном времени: установите фоновую службу, чтобы учитывались и изменения, сделанные при закрытом Arke (требуется разрешение администратора)"
   fr: "Mises à jour en direct : installez un service en arrière-plan pour que les modifications faites pendant qu'Arke est fermé soient aussi prises en compte (nécessite l'approbation d'un administrateur)"
   ko: "실시간 업데이트: 백그라운드 서비스를 설치하면 Arke가 닫혀 있는 동안의 변경 사항도 반영됩니다(관리자 승인 필요)"
+  th: "อัปเดตแบบเรียลไทม์: ติดตั้งบริการเบื้องหลังเพื่อให้รับการเปลี่ยนแปลงที่เกิดขึ้นขณะปิด Arke ด้วย (ต้องได้รับอนุมัติจากผู้ดูแลระบบ)"
   hu: "Élő frissítés: telepítsen egy háttérszolgáltatást, hogy az Arke bezárása alatt történt változások is bekerüljenek (rendszergazdai jóváhagyás kell)"
 search.service_live:
   en: "Updating live. Click to remove the background service."
@@ -3616,6 +4062,7 @@ search.service_live:
   ru: "Обновляется в реальном времени. Нажмите, чтобы удалить фоновую службу."
   fr: "Mise à jour en direct. Cliquez pour supprimer le service en arrière-plan."
   ko: "실시간으로 업데이트하는 중입니다. 클릭하면 백그라운드 서비스를 제거합니다."
+  th: "กำลังอัปเดตแบบเรียลไทม์ คลิกเพื่อลบบริการเบื้องหลัง"
   hu: Élő frissítés. Kattintson a háttérszolgáltatás eltávolításához.
 search.service_building:
   en: Building the index; live updates start when it's done. Click to remove the background service.
@@ -3628,6 +4075,7 @@ search.service_building:
   ru: "Построение индекса; обновления в реальном времени начнутся по его завершении. Нажмите, чтобы удалить фоновую службу."
   fr: "Création de l'index ; les mises à jour en direct démarrent à la fin. Cliquez pour supprimer le service en arrière-plan."
   ko: "인덱스를 만드는 중입니다. 완료되면 실시간 업데이트가 시작됩니다. 클릭하면 백그라운드 서비스를 제거합니다."
+  th: "กำลังสร้างดัชนี การอัปเดตแบบเรียลไทม์จะเริ่มเมื่อเสร็จสิ้น คลิกเพื่อลบบริการเบื้องหลัง"
   hu: Az index készül; az élő frissítés a végén indul. Kattintson a háttérszolgáltatás eltávolításához.
 search.service_offline:
   en: "The background service isn't connected; using normal updates for now. Click to remove it."
@@ -3640,6 +4088,7 @@ search.service_offline:
   ru: "Фоновая служба не подключена; пока используется обычное обновление. Нажмите, чтобы удалить ее."
   fr: "Le service en arrière-plan n'est pas connecté ; mises à jour normales pour l'instant. Cliquez pour le supprimer."
   ko: "백그라운드 서비스에 연결되어 있지 않아 지금은 일반 업데이트를 사용합니다. 클릭하면 제거합니다."
+  th: "บริการเบื้องหลังไม่ได้เชื่อมต่อ ตอนนี้ใช้การอัปเดตตามปกติ คลิกเพื่อลบ"
   hu: A háttérszolgáltatás nincs kapcsolódva; egyelőre a szokásos frissítés fut. Kattintson az eltávolításához.
 search.service_busy:
   en: Waiting for administrator approval…
@@ -3652,6 +4101,7 @@ search.service_busy:
   ru: "Ожидание разрешения администратора…"
   fr: "En attente de l'approbation d'un administrateur…"
   ko: "관리자 승인을 기다리는 중…"
+  th: "กำลังรอการอนุมัติจากผู้ดูแลระบบ…"
   hu: Várakozás a rendszergazdai jóváhagyásra…
 info.cached_refreshing:
   en: Showing last contents, refreshing…
@@ -3664,6 +4114,7 @@ info.cached_refreshing:
   ru: "Показано последнее содержимое, идет обновление…"
   fr: "Affichage du dernier contenu, actualisation…"
   ko: "마지막 내용을 표시하는 중, 새로 고치는 중…"
+  th: "แสดงเนื้อหาล่าสุด กำลังรีเฟรช…"
   hu: Az utolsó tartalom látszik, frissítés…
 info.cached_offline:
   en: Showing last contents (server unreachable)
@@ -3676,6 +4127,7 @@ info.cached_offline:
   ru: "Показано последнее содержимое (сервер недоступен)"
   fr: "Affichage du dernier contenu (serveur inaccessible)"
   ko: "마지막 내용을 표시하는 중(서버에 연결할 수 없음)"
+  th: "แสดงเนื้อหาล่าสุด (เชื่อมต่อเซิร์ฟเวอร์ไม่ได้)"
   hu: Az utolsó tartalom látszik (a kiszolgáló nem érhető el)
 compare.sync_tip:
   en: Synchronized browsing
@@ -3688,6 +4140,7 @@ compare.sync_tip:
   ru: "Синхронный просмотр"
   fr: "Navigation synchronisée"
   ko: "동기화된 탐색"
+  th: "การเรียกดูแบบซิงค์"
   hu: Szinkronizált tallózás
 compare.compare_tip:
   en: Compare folders
@@ -3700,6 +4153,7 @@ compare.compare_tip:
   ru: "Сравнить папки"
   fr: "Comparer les dossiers"
   ko: "폴더 비교"
+  th: "เปรียบเทียบโฟลเดอร์"
   hu: Mappák összehasonlítása
 compare.working:
   en: Comparing…
@@ -3712,6 +4166,7 @@ compare.working:
   ru: "Сравнение…"
   fr: "Comparaison…"
   ko: "비교하는 중…"
+  th: "กำลังเปรียบเทียบ…"
   hu: Összehasonlítás…
 compare.same:
   en: Same items
@@ -3724,6 +4179,7 @@ compare.same:
   ru: "Одинаковые элементы"
   fr: "Éléments identiques"
   ko: "동일한 항목"
+  th: "รายการที่เหมือนกัน"
   hu: Azonos elemek
 compare.differ_one:
   en: 1 differs
@@ -3736,6 +4192,7 @@ compare.differ_one:
   ru: "Отличается 1"
   fr: "1 diffère"
   ko: "1개가 다름"
+  th: "ต่างกัน 1 รายการ"
   hu: 1 különbözik
 compare.differ_other:
   en: "%{count} differ"
@@ -3748,6 +4205,7 @@ compare.differ_other:
   ru: "Отличаются: %{count}"
   fr: "%{count} diffèrent"
   ko: "%{count}개가 다름"
+  th: "ต่างกัน %{count} รายการ"
   hu: "%{count} különbözik"
 compare.select:
   en: Select
@@ -3760,6 +4218,7 @@ compare.select:
   ru: "Выделить"
   fr: "Sélectionner"
   ko: "선택"
+  th: "เลือก"
   hu: Kijelölés
 compare.select_tip:
   en: Select the differences in both panes
@@ -3772,6 +4231,7 @@ compare.select_tip:
   ru: "Выделить различия в обеих панелях"
   fr: "Sélectionner les différences dans les deux volets"
   ko: "두 창에서 다른 항목 선택"
+  th: "เลือกรายการที่แตกต่างในทั้งสองบานหน้าต่าง"
   hu: A különbségek kijelölése mindkét panelen
 compare.only_here:
   en: Only here
@@ -3784,6 +4244,7 @@ compare.only_here:
   ru: "Только здесь"
   fr: "Uniquement ici"
   ko: "여기에만 있음"
+  th: "มีเฉพาะที่นี่"
   hu: Csak itt
 compare.newer:
   en: Newer
@@ -3796,6 +4257,7 @@ compare.newer:
   ru: "Новее"
   fr: "Plus récent"
   ko: "더 최신"
+  th: "ใหม่กว่า"
   hu: Újabb
 compare.older:
   en: Older
@@ -3808,6 +4270,7 @@ compare.older:
   ru: "Старее"
   fr: "Plus ancien"
   ko: "더 오래됨"
+  th: "เก่ากว่า"
   hu: Régebbi
 compare.differs:
   en: Differs
@@ -3820,6 +4283,7 @@ compare.differs:
   ru: "Отличается"
   fr: "Différent"
   ko: "다름"
+  th: "แตกต่าง"
   hu: Különbözik
 # ─── PDF preview
 preview.pdf_unreadable:
@@ -3833,6 +4297,7 @@ preview.pdf_unreadable:
   ru: "Этот PDF нельзя просмотреть (возможно, он защищен или поврежден)"
   fr: "Impossible d'afficher l'aperçu de ce PDF (il est peut-être protégé ou endommagé)"
   ko: "이 PDF는 미리 볼 수 없습니다(보호되어 있거나 손상되었을 수 있습니다)"
+  th: "ไม่สามารถแสดงตัวอย่าง PDF นี้ได้ (อาจถูกป้องกันหรือเสียหาย)"
   hu: Ez a PDF nem tekinthető meg (lehet, hogy védett vagy sérült)
 preview.pages:
   en: Pages
@@ -3845,6 +4310,7 @@ preview.pages:
   ru: "Страницы"
   fr: "Pages"
   ko: "페이지"
+  th: "หน้า"
   hu: Oldalak
 preview.gzip_name:
   en: Contains
@@ -3857,6 +4323,7 @@ preview.gzip_name:
   ru: "Содержит"
   fr: "Contient"
   ko: "포함"
+  th: "ประกอบด้วย"
   hu: Tartalmazza
 preview.gzip_size:
   en: Original size
@@ -3869,6 +4336,7 @@ preview.gzip_size:
   ru: "Исходный размер"
   fr: "Taille d'origine"
   ko: "원본 크기"
+  th: "ขนาดเดิม"
   hu: Eredeti méret
 preview.page_of:
   en: "Page %{page} of %{pages}"
@@ -3881,6 +4349,7 @@ preview.page_of:
   ru: "Страница %{page} из %{pages}"
   fr: "Page %{page} sur %{pages}"
   ko: "페이지 %{page}/%{pages}"
+  th: "หน้า %{page} จาก %{pages}"
   hu: "%{page}. oldal / %{pages}"
 preview.prev_page:
   en: Previous page
@@ -3893,6 +4362,7 @@ preview.prev_page:
   ru: "Предыдущая страница"
   fr: "Page précédente"
   ko: "이전 페이지"
+  th: "หน้าก่อนหน้า"
   hu: Előző oldal
 preview.next_page:
   en: Next page
@@ -3905,6 +4375,7 @@ preview.next_page:
   ru: "Следующая страница"
   fr: "Page suivante"
   ko: "다음 페이지"
+  th: "หน้าถัดไป"
   hu: Következő oldal
 # ─── Office preview (.docx, .xlsx, .pptx)
 preview.office_unreadable:
@@ -3918,6 +4389,7 @@ preview.office_unreadable:
   ru: "Этот файл нельзя просмотреть"
   fr: "Impossible d'afficher l'aperçu de ce fichier"
   ko: "이 파일은 미리 볼 수 없습니다"
+  th: "ไม่สามารถแสดงตัวอย่างไฟล์นี้ได้"
   hu: Ez a fájl nem tekinthető meg
 preview.office_protected:
   en: This file is password-protected
@@ -3930,6 +4402,7 @@ preview.office_protected:
   ru: "Этот файл защищен паролем"
   fr: "Ce fichier est protégé par mot de passe"
   ko: "이 파일은 암호로 보호되어 있습니다"
+  th: "ไฟล์นี้มีการป้องกันด้วยรหัสผ่าน"
   hu: Ez a fájl jelszóval védett
 preview.office_too_large:
   en: Too large to preview
@@ -3942,6 +4415,7 @@ preview.office_too_large:
   ru: "Слишком велик для просмотра"
   fr: "Trop volumineux pour l'aperçu"
   ko: "너무 커서 미리 볼 수 없습니다"
+  th: "ใหญ่เกินกว่าจะแสดงตัวอย่าง"
   hu: Túl nagy az előnézethez
 preview.office_truncated:
   en: Preview truncated
@@ -3954,6 +4428,7 @@ preview.office_truncated:
   ru: "Просмотр усечен"
   fr: "Aperçu tronqué"
   ko: "미리 보기가 중간까지만 표시됩니다"
+  th: "แสดงตัวอย่างเพียงบางส่วน"
   hu: Az előnézet csonka
 preview.office_image:
   en: Image
@@ -3966,6 +4441,7 @@ preview.office_image:
   ru: "Изображение"
   fr: "Image"
   ko: "이미지"
+  th: "รูปภาพ"
   hu: Kép
 preview.sheet_partial:
   en: "Showing the first %{rows} rows and %{cols} columns"
@@ -3978,6 +4454,7 @@ preview.sheet_partial:
   ru: "Показаны первые строки (%{rows}) и столбцы (%{cols})"
   fr: "Affichage des %{rows} premières lignes et des %{cols} premières colonnes"
   ko: "처음 %{rows}개 행과 %{cols}개 열을 표시합니다"
+  th: "แสดง %{rows} แถวแรกและ %{cols} คอลัมน์แรก"
   hu: Az első %{rows} sor és %{cols} oszlop látszik
 preview.sheet_more_rows:
   en: "Showing the first %{rows} rows"
@@ -3990,6 +4467,7 @@ preview.sheet_more_rows:
   ru: "Показаны первые строки: %{rows}"
   fr: "Affichage des %{rows} premières lignes"
   ko: "처음 %{rows}개 행을 표시합니다"
+  th: "แสดง %{rows} แถวแรก"
   hu: Az első %{rows} sor látszik
 preview.sheet_more_cols:
   en: "Showing the first %{cols} columns"
@@ -4002,6 +4480,7 @@ preview.sheet_more_cols:
   ru: "Показаны первые столбцы: %{cols}"
   fr: "Affichage des %{cols} premières colonnes"
   ko: "처음 %{cols}개 열을 표시합니다"
+  th: "แสดง %{cols} คอลัมน์แรก"
   hu: Az első %{cols} oszlop látszik
 preview.sheet_empty:
   en: This sheet is empty
@@ -4014,6 +4493,7 @@ preview.sheet_empty:
   ru: "Этот лист пуст"
   fr: "Cette feuille est vide"
   ko: "이 시트는 비어 있습니다"
+  th: "ชีตนี้ว่างเปล่า"
   hu: Ez a munkalap üres
 preview.sheets:
   en: Sheets
@@ -4026,6 +4506,7 @@ preview.sheets:
   ru: "Листы"
   fr: "Feuilles"
   ko: "시트"
+  th: "ชีต"
   hu: Munkalapok
 preview.slides:
   en: Slides
@@ -4038,6 +4519,7 @@ preview.slides:
   ru: "Слайды"
   fr: "Diapositives"
   ko: "슬라이드"
+  th: "สไลด์"
   hu: Diák
 preview.slide_of:
   en: "Slide %{page} of %{pages}"
@@ -4050,6 +4532,7 @@ preview.slide_of:
   ru: "Слайд %{page} из %{pages}"
   fr: "Diapositive %{page} sur %{pages}"
   ko: "슬라이드 %{page}/%{pages}"
+  th: "สไลด์ %{page} จาก %{pages}"
   hu: "%{page}. dia / %{pages}"
 preview.prev_slide:
   en: Previous slide
@@ -4062,6 +4545,7 @@ preview.prev_slide:
   ru: "Предыдущий слайд"
   fr: "Diapositive précédente"
   ko: "이전 슬라이드"
+  th: "สไลด์ก่อนหน้า"
   hu: Előző dia
 preview.next_slide:
   en: Next slide
@@ -4074,6 +4558,7 @@ preview.next_slide:
   ru: "Следующий слайд"
   fr: "Diapositive suivante"
   ko: "다음 슬라이드"
+  th: "สไลด์ถัดไป"
   hu: Következő dia
 preview.slide_n:
   en: "Slide %{n}"
@@ -4086,6 +4571,7 @@ preview.slide_n:
   ru: "Слайд %{n}"
   fr: "Diapositive %{n}"
   ko: "슬라이드 %{n}"
+  th: "สไลด์ %{n}"
   hu: "%{n}. dia"
 preview.slide_no_text:
   en: No text on this slide
@@ -4098,6 +4584,7 @@ preview.slide_no_text:
   ru: "На этом слайде нет текста"
   fr: "Aucun texte sur cette diapositive"
   ko: "이 슬라이드에는 텍스트가 없습니다"
+  th: "สไลด์นี้ไม่มีข้อความ"
   hu: Ezen a dián nincs szöveg
 preview.ql_key_move:
   en: Previous / next
@@ -4110,6 +4597,7 @@ preview.ql_key_move:
   ru: "Предыдущий / следующий"
   fr: "Précédent / suivant"
   ko: "이전 / 다음"
+  th: "ก่อนหน้า / ถัดไป"
   hu: Előző / következő
 preview.ql_key_pages:
   en: Pages
@@ -4122,6 +4610,7 @@ preview.ql_key_pages:
   ru: "Страницы"
   fr: "Pages"
   ko: "페이지"
+  th: "หน้า"
   hu: Oldalak
 preview.ql_key_play:
   en: Play / pause
@@ -4134,6 +4623,7 @@ preview.ql_key_play:
   ru: "Воспроизведение / пауза"
   fr: "Lecture / pause"
   ko: "재생 / 일시 중지"
+  th: "เล่น / หยุดชั่วคราว"
   hu: Lejátszás / szünet
 preview.ql_key_seek:
   en: Back / forward 5 s
@@ -4146,6 +4636,7 @@ preview.ql_key_seek:
   ru: "Назад / вперед на 5 с"
   fr: "Reculer / avancer de 5 s"
   ko: "5초 뒤로 / 앞으로"
+  th: "ย้อนกลับ / ไปข้างหน้า 5 วินาที"
   hu: Vissza / előre 5 mp
 preview.ql_key_fullscreen:
   en: Full screen
@@ -4158,6 +4649,7 @@ preview.ql_key_fullscreen:
   ru: "Во весь экран"
   fr: "Plein écran"
   ko: "전체 화면"
+  th: "เต็มหน้าจอ"
   hu: Teljes képernyő
 preview.video_fullscreen:
   en: Full screen
@@ -4170,6 +4662,7 @@ preview.video_fullscreen:
   ru: "Во весь экран"
   fr: "Plein écran"
   ko: "전체 화면"
+  th: "เต็มหน้าจอ"
   hu: Teljes képernyő
 preview.video_exit_fullscreen:
   en: Exit full screen
@@ -4182,6 +4675,7 @@ preview.video_exit_fullscreen:
   ru: "Выйти из полноэкранного режима"
   fr: "Quitter le plein écran"
   ko: "전체 화면 종료"
+  th: "ออกจากโหมดเต็มหน้าจอ"
   hu: Kilépés a teljes képernyőből
 preview.video_play:
   en: Play
@@ -4194,6 +4688,7 @@ preview.video_play:
   ru: "Воспроизвести"
   fr: "Lire"
   ko: "재생"
+  th: "เล่น"
   hu: Lejátszás
 preview.video_pause:
   en: Pause
@@ -4206,6 +4701,7 @@ preview.video_pause:
   ru: "Пауза"
   fr: "Pause"
   ko: "일시 중지"
+  th: "หยุดชั่วคราว"
   hu: Szünet
 preview.video_mute:
   en: Mute
@@ -4218,6 +4714,7 @@ preview.video_mute:
   ru: "Выключить звук"
   fr: "Muet"
   ko: "음소거"
+  th: "ปิดเสียง"
   hu: Némítás
 preview.video_unmute:
   en: Unmute
@@ -4230,6 +4727,7 @@ preview.video_unmute:
   ru: "Включить звук"
   fr: "Réactiver le son"
   ko: "음소거 해제"
+  th: "เปิดเสียง"
   hu: Némítás feloldása
 preview.video_cant_play:
   en: This video can't be played here.
@@ -4242,6 +4740,7 @@ preview.video_cant_play:
   ru: "Это видео нельзя воспроизвести здесь."
   fr: "Cette vidéo ne peut pas être lue ici."
   ko: "이 동영상은 여기에서 재생할 수 없습니다."
+  th: "ไม่สามารถเล่นวิดีโอนี้ที่นี่ได้"
   hu: Ez a videó itt nem játszható le.
 preview.no_preview:
   en: No preview available
@@ -4254,6 +4753,7 @@ preview.no_preview:
   ru: "Просмотр недоступен"
   fr: "Aucun aperçu disponible"
   ko: "미리 보기를 사용할 수 없습니다"
+  th: "ไม่มีตัวอย่าง"
   hu: Nincs előnézet
 preview.position:
   en: "%{index} of %{total}"
@@ -4266,6 +4766,7 @@ preview.position:
   ru: "%{index} из %{total}"
   fr: "%{index} sur %{total}"
   ko: "%{index}/%{total}"
+  th: "%{index} จาก %{total}"
   hu: "%{index} / %{total}"
 preview.prev_item:
   en: Previous item
@@ -4278,6 +4779,7 @@ preview.prev_item:
   ru: "Предыдущий элемент"
   fr: "Élément précédent"
   ko: "이전 항목"
+  th: "รายการก่อนหน้า"
   hu: Előző elem
 preview.next_item:
   en: Next item
@@ -4290,6 +4792,7 @@ preview.next_item:
   ru: "Следующий элемент"
   fr: "Élément suivant"
   ko: "다음 항목"
+  th: "รายการถัดไป"
   hu: Következő elem
 preview.zoom_fit:
   en: Fit
@@ -4302,6 +4805,7 @@ preview.zoom_fit:
   ru: "По размеру"
   fr: "Ajuster"
   ko: "맞춤"
+  th: "พอดี"
   hu: Illesztés
 preview.zoom_tip:
   en: Switch between fit and actual size (the wheel zooms too)
@@ -4314,6 +4818,7 @@ preview.zoom_tip:
   ru: "Переключение между «по размеру» и реальным размером (колесо мыши тоже масштабирует)"
   fr: "Basculer entre ajusté et taille réelle (la molette zoome aussi)"
   ko: "화면 맞춤과 실제 크기 전환(휠로도 확대/축소할 수 있습니다)"
+  th: "สลับระหว่างพอดีกับขนาดจริง (ล้อเมาส์ก็ซูมได้)"
   hu: Váltás az illesztés és a tényleges méret között (a görgő is nagyít)
 preview.doc_zoom_tip:
   en: Back to 100% (Ctrl+wheel or Ctrl+= and Ctrl+- zoom)
@@ -4326,6 +4831,7 @@ preview.doc_zoom_tip:
   ru: "Вернуться к 100% (Ctrl+колесо или Ctrl+= и Ctrl+- масштабируют)"
   fr: "Retour à 100 % (Ctrl+molette ou Ctrl+= et Ctrl+- pour zoomer)"
   ko: "100%로 되돌리기(Ctrl+휠 또는 Ctrl+=, Ctrl+-로 확대/축소)"
+  th: "กลับไปที่ 100% (Ctrl+ล้อเมาส์ หรือ Ctrl+= และ Ctrl+- เพื่อซูม)"
   hu: Vissza 100%-ra (Ctrl+görgő vagy Ctrl+= és Ctrl+- nagyít)
 preview.pages_n_one:
   en: "1 page"
@@ -4338,6 +4844,7 @@ preview.pages_n_one:
   ru: "1 страница"
   fr: "1 page"
   ko: "1페이지"
+  th: "1 หน้า"
   hu: 1 oldal
 preview.pages_n_other:
   en: "%{count} pages"
@@ -4350,6 +4857,7 @@ preview.pages_n_other:
   ru: "Страниц: %{count}"
   fr: "%{count} pages"
   ko: "%{count}페이지"
+  th: "%{count} หน้า"
   hu: "%{count} oldal"
 preview.slides_n_one:
   en: "1 slide"
@@ -4362,6 +4870,7 @@ preview.slides_n_one:
   ru: "1 слайд"
   fr: "1 diapositive"
   ko: "슬라이드 1개"
+  th: "1 สไลด์"
   hu: 1 dia
 preview.slides_n_other:
   en: "%{count} slides"
@@ -4374,6 +4883,7 @@ preview.slides_n_other:
   ru: "Слайдов: %{count}"
   fr: "%{count} diapositives"
   ko: "슬라이드 %{count}개"
+  th: "%{count} สไลด์"
   hu: "%{count} dia"
 preview.sheets_n_one:
   en: "1 sheet"
@@ -4386,6 +4896,7 @@ preview.sheets_n_one:
   ru: "1 лист"
   fr: "1 feuille"
   ko: "시트 1개"
+  th: "1 ชีต"
   hu: 1 munkalap
 preview.sheets_n_other:
   en: "%{count} sheets"
@@ -4398,6 +4909,7 @@ preview.sheets_n_other:
   ru: "Листов: %{count}"
   fr: "%{count} feuilles"
   ko: "시트 %{count}개"
+  th: "%{count} ชีต"
   hu: "%{count} munkalap"
 tabs.drop_new_window:
   en: Release to open in a new window
@@ -4410,6 +4922,7 @@ tabs.drop_new_window:
   ru: "Отпустите, чтобы открыть в новом окне"
   fr: "Relâcher pour ouvrir dans une nouvelle fenêtre"
   ko: "놓으면 새 창에서 열립니다"
+  th: "ปล่อยเพื่อเปิดในหน้าต่างใหม่"
   hu: Engedje fel az új ablakban való megnyitáshoz
 tabs.drop_into_window:
   en: Release to move to this window
@@ -4422,6 +4935,7 @@ tabs.drop_into_window:
   ru: "Отпустите, чтобы переместить в это окно"
   fr: "Relâcher pour déplacer vers cette fenêtre"
   ko: "놓으면 이 창으로 이동합니다"
+  th: "ปล่อยเพื่อย้ายมายังหน้าต่างนี้"
   hu: Engedje fel az áthelyezéshez ebbe az ablakba
 tabs.all:
   en: All tabs
@@ -4434,4 +4948,5 @@ tabs.all:
   ru: "Все вкладки"
   fr: "Tous les onglets"
   ko: "모든 탭"
+  th: "แท็บทั้งหมด"
   hu: Minden lap

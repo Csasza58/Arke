@@ -275,9 +275,14 @@ fn the_menu_follows_the_order_set_in_settings(cx: &mut TestAppContext) {
 
     right_click(&view, cx, Some(1));
     let labels = menu_labels(&view, cx).unwrap();
+    // A file can be a favorite too (#348), with Open's rows.
     assert_eq!(
         labels[..3],
-        [properties.clone(), open.clone(), "—".to_owned()]
+        [
+            properties.clone(),
+            open.clone(),
+            t!("sidebar.add_favorite").into_owned()
+        ]
     );
     cx.simulate_keystrokes("escape");
 

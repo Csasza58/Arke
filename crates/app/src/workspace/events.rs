@@ -261,7 +261,10 @@ impl Workspace {
             ExplorerEvent::FoldersChanged { dir, gone, new } => {
                 self.tree_names_changed(dir, gone, new, cx);
             }
-            ExplorerEvent::PathsGone(paths) => self.tree_folders_changed(paths, &[], cx),
+            ExplorerEvent::PathsGone(paths) => {
+                self.tree_folders_changed(paths, &[], cx);
+                self.relist_gone_folders(paths, cx);
+            }
             ExplorerEvent::FolderRescanned(dir) => self.tree_folder_rescanned(dir, cx),
             ExplorerEvent::WindowMenu(position) => self.open_window_menu(*position, window, cx),
             ExplorerEvent::LayoutMenu {
@@ -273,6 +276,7 @@ impl Workspace {
             ExplorerEvent::HistoryMenu { back, position } => {
                 self.open_history_menu(source, *back, *position, cx);
             }
+            ExplorerEvent::SideMenu(row) => self.run_sub_menu_row(*row, window, cx),
             ExplorerEvent::ImportSettings(path) => {
                 self.import_settings_from_menu(path.clone(), window, cx);
             }

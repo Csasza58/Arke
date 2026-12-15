@@ -95,11 +95,14 @@ fn every_tab_showing_the_folder_follows(cx: &mut TestAppContext) {
     wait_until(cx, &views[2], "other", loaded(r"C:\other"));
 }
 
-/// A folder that is deleted is not a rename: the tab stays on it, and the refresh that finds it
-/// gone reports it as before. An unrelated rename changes nothing.
+/// A folder that is deleted is not a rename: the tab doesn't follow an unrelated rename, and the
+/// refresh that finds it gone goes up to the nearest folder still there, as any deleted folder
+/// shown does.
 #[gpui::test]
+#[cfg_attr(not(windows), ignore = "written with Windows paths")]
 fn a_deleted_folder_is_not_followed(cx: &mut TestAppContext) {
     let fs = FakeFs::new();
+    fs.insert_dir(r"C:\a", vec![dir("x")]);
     fs.insert_dir(r"C:\a\x", vec![file("f.txt", 1)]);
     let (ws, cx) = setup_workspace(cx, Arc::clone(&fs), r"C:\a\x");
     let view = ws.update(cx, |ws, _| ws.active_view().clone());
@@ -110,8 +113,10 @@ fn a_deleted_folder_is_not_followed(cx: &mut TestAppContext) {
     view.update(cx, |v, cx| {
         v.navigate(PathBuf::from(r"C:\a\x"), NavKind::Refresh, cx);
     });
-    wait_until(cx, &view, "the refresh fails", |v| v.error.is_some());
+    wait_until(cx, &view, "the tab leaves the deleted folder", |v| {
+        v.display_path() != Some(Path::new(r"C:\a\x"))
+    });
     view.update(cx, |v, _| {
-        assert_eq!(v.display_path(), Some(Path::new(r"C:\a\x")));
+        assert_eq!(v.display_path(), Some(Path::new(r"C:\a")));
     });
 }

@@ -561,6 +561,10 @@ fn to_apply(cx: &App) -> Option<PathBuf> {
 /// place so the next start is the new version.
 pub(crate) fn on_quit(cx: &mut App) {
     let host = host(cx);
+    // This fork never installs an update that was downloaded earlier.
+    if !host.can_update() {
+        return;
+    }
     let session_end = match QUIT_REASON.swap(0, Ordering::Relaxed) {
         1 => false,
         0 if host.shutting_down() => true,
@@ -781,14 +785,27 @@ pub(crate) struct RealHost;
 
 impl Host for RealHost {
     fn check(&self, channel: Channel) -> Result<Option<Release>, UpdateError> {
+        if !update::self_update() {
+            return Ok(None);
+        }
         update::check(channel)
     }
 
     fn can_update(&self) -> bool {
-        !build_info::RELEASES_REPO.is_empty() && update::package_manager().is_none()
+        update::self_update()
+            && !build_info::RELEASES_REPO.is_empty()
+            && update::package_manager().is_none()
+    }
+
+    fn has_source(&self) -> bool {
+        update::self_update() && !build_info::RELEASES_REPO.is_empty()
     }
 
     fn download(&self, release: Release, stop: Arc<AtomicBool>, tx: flume::Sender<Report>) {
+        if !update::self_update() {
+            let _ = tx.send(Report::Done(Err(UpdateError::NoSource)));
+            return;
+        }
         crate::explorer::spawn_thread("update-background", move || {
             background_priority();
             if metered() {
@@ -841,6 +858,9 @@ impl Host for RealHost {
     }
 
     fn apply(&self, file: &Path, launch: Launch) -> Result<Applied, UpdateError> {
+        if !update::self_update() {
+            return Err(UpdateError::NoSource);
+        }
         if update::is_setup(file) {
             let checked = update::check_download(file)?;
             let mut setup = std::process::Command::new(file);

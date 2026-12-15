@@ -22,7 +22,7 @@ use std::collections::{HashMap, VecDeque};
 use std::ops::Range;
 use std::rc::Rc;
 
-use arke_core::filetype::{FileKind, kind_for_extension};
+use arke_core::filetype::FileKind;
 use arke_core::format::{format_count, format_size};
 use gpui::{
     App, ClickEvent, Context, FocusHandle, KeyBinding, KeyDownEvent, KeyUpEvent, ScrollStrategy,
@@ -209,19 +209,6 @@ fn details(side: &Side, time: &dyn Fn(std::time::SystemTime) -> String) -> Strin
         Some(modified) => format!("{what}{}{}", t!("ops.separator"), time(modified)),
         None => what,
     }
-}
-
-/// The kind icon for a conflicting item.
-fn kind_of(conflict: &Conflict) -> FileKind {
-    if conflict.incoming.is_dir {
-        return FileKind::Folder;
-    }
-    let ext = conflict
-        .rel
-        .rsplit_once('.')
-        .map_or("", |(_, ext)| ext)
-        .to_lowercase();
-    kind_for_extension(&ext)
 }
 
 fn choice_label(choice: Choice) -> String {
@@ -786,7 +773,11 @@ impl Explorer {
                     .on_click(cx.listener(move |this, _: &ClickEvent, _, cx| {
                         this.conflict_cursor(|_, _| ix, cx);
                     }))
-                    .child(super::kind_icon(kind_of(conflict), theme::icon_lg()))
+                    .child(if conflict.incoming.is_dir {
+                        super::kind_icon(FileKind::Folder, theme::icon_lg())
+                    } else {
+                        super::path_icon(std::path::Path::new(&*conflict.rel), theme::icon_lg())
+                    })
                     .child(
                         div()
                             .flex_1()

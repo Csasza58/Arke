@@ -20,7 +20,9 @@ use super::Workspace;
 use super::sidebar::{Sidebar, SidebarAction, section_menu};
 use crate::a11y::A11yExt as _;
 use crate::assets::Icon;
-use crate::explorer::{DragPreview, DraggedFiles, ShelfDrag, TakesDrops as _, kind_icon};
+use crate::explorer::{
+    DragPreview, DraggedFiles, ShelfDrag, TakesDrops as _, kind_icon, path_icon,
+};
 use crate::settings::SidebarSection;
 use crate::shelf::{ShelfItem, ShelfStore};
 use crate::theme;
@@ -388,7 +390,11 @@ impl Sidebar {
             .cursor_pointer()
             .hover(|s| s.bg(theme::wash()))
             .when(missing, |d| d.opacity(0.5))
-            .child(kind_icon(item_kind(item), theme::icon()))
+            .child(if item.is_dir {
+                kind_icon(FileKind::Folder, theme::icon())
+            } else {
+                path_icon(&item.path, theme::icon())
+            })
             .child(
                 div()
                     .flex_1()

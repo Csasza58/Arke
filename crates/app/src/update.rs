@@ -1,6 +1,9 @@
 //! Auto-update: look on GitHub Releases (`build_info::RELEASES_REPO`) for a newer version, download
 //! the single exe, swap it in and restart.
 //!
+//! This fork's [`self_update`] is off, so the copy never checks, downloads or installs a
+//! release. The official Arke build must not replace it.
+//!
 //! - Channels: stable sees stable only; RC sees RC and stable; nightly sees everything. Versions
 //!   compare by SemVer (`0.2.0-nightly.20261110` < `0.2.0-rc.1` < `0.2.0`).
 //! - Downloads go to `%LOCALAPPDATA%\Arke\updates` and are installed only with a valid signature
@@ -24,6 +27,15 @@ use rust_i18n::t;
 use sha2::{Digest, Sha256};
 
 use crate::build_info::{self, Channel};
+
+/// Whether this copy may update itself. Off in this fork: no check, download or install, even
+/// when Settings asks for it and even when a releases repository is compiled in.
+///
+/// A function, not a const: the real update code stays reachable for the compiler and the tests
+/// that drive a fake host.
+pub(crate) fn self_update() -> bool {
+    false
+}
 
 /// Argument for the new version's launch, followed by the old pid (waits for it to exit before
 /// taking over).
@@ -1164,6 +1176,10 @@ impl UpdateState {
 
 /// Check for updates in the background; results go to [`UpdateState`].
 pub(crate) fn start_check(channel: Channel, cx: &mut App) {
+    // RealHost reports it cannot update in this fork. A test host that can still runs.
+    if !crate::update_quiet::host(cx).can_update() {
+        return;
+    }
     if matches!(
         UpdateState::get(cx),
         UpdateState::Checking | UpdateState::Downloading(..)
@@ -1224,6 +1240,9 @@ pub(crate) fn checked(
 /// Download and swap in the new version in the background; progress and result go to
 /// [`UpdateState`].
 pub(crate) fn start_download(release: Release, cx: &mut App) {
+    if !crate::update_quiet::host(cx).can_update() {
+        return;
+    }
     // Chosen by hand: a background download or its next try stops.
     crate::update_quiet::stop(cx);
     UpdateState::set(
@@ -1536,7 +1555,10 @@ pub(crate) fn auto_check(cx: &mut App) {
         .read(cx)
         .settings
         .clone();
-    if !settings.update_auto || build_info::RELEASES_REPO.is_empty() || package_manager().is_some()
+    if !settings.update_auto
+        || build_info::RELEASES_REPO.is_empty()
+        || !crate::update_quiet::host(cx).can_update()
+        || package_manager().is_some()
     {
         return;
     }

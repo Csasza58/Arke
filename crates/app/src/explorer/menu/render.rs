@@ -85,11 +85,18 @@ fn key_badge(key: char, enabled: bool, command: MenuCommand) -> AnyElement {
 impl Explorer {
     /// While a menu is open, what stays in its own window: its keys and focus, and closing on a
     /// press anywhere in the window. Its levels are drawn in windows of their own
-    /// (`render_menu_popup`), opened from here as levels open.
+    /// (`render_menu_popup`), opened from here as levels open. A submenu of the sidebar's or
+    /// Home's menu is drawn by the window instead (`render_side_menu`).
     pub(in crate::explorer) fn render_context_menu(
         &mut self,
         cx: &mut Context<Self>,
     ) -> Option<AnyElement> {
+        let side = (self.context_menu.open.as_ref()).is_some_and(|menu| menu.side.is_some());
+        (!side).then(|| self.render_menu_keys(cx)).flatten()
+    }
+
+    /// The open menu's element in its window: its keys, focus and rows for a screen reader.
+    pub(super) fn render_menu_keys(&mut self, cx: &mut Context<Self>) -> Option<AnyElement> {
         self.sync_menu_popups(cx);
         let menu = self.context_menu.open.as_ref()?;
         Some(
@@ -198,9 +205,16 @@ impl Explorer {
             Some(parent) => {
                 let key = parent * LEVEL_STRIDE + path[parent];
                 let geometry = Rc::downgrade(&menu.geometry);
+                let row: Rc<dyn Fn() -> Option<gpui::Bounds<Pixels>>> =
+                    match menu.side.as_ref().filter(|_| parent == 0) {
+                        Some(side) => Rc::clone(&side.row),
+                        None => {
+                            Rc::new(move || geometry.upgrade()?.borrow().rows.get(&key).copied())
+                        }
+                    };
                 crate::popup::Anchor::Beside {
                     parent: Rc::downgrade(&menu.popups[parent].state),
-                    row: Rc::new(move || geometry.upgrade()?.borrow().rows.get(&key).copied()),
+                    row,
                     pad: theme::s_4(),
                 }
             }
@@ -958,7 +972,7 @@ fn row_mark(icon: Option<MenuIcon>, glyph: Option<Icon>, checked: bool) -> gpui:
 }
 
 /// Chevron at the right of submenu rows; points left when the submenu opens to the left.
-fn submenu_chevron(left: bool) -> impl IntoElement {
+pub(crate) fn submenu_chevron(left: bool) -> impl IntoElement {
     svg()
         .path(Icon::ChevronRight.path())
         .size(theme::icon())

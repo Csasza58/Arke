@@ -381,10 +381,8 @@ impl Explorer {
             let keys: Vec<Option<MediaKey>> = range
                 .clone()
                 .map(|ix| {
-                    entries
-                        .get(ix)
-                        .and_then(|e| MediaKey::for_entry(&dir, e, false))
-                        .map(|k| k.with_icon_px(icon_px))
+                    let key = MediaKey::for_entry(&dir, entries.get(ix)?, false)?;
+                    Some(key.with_icon_px(icon_px))
                 })
                 .collect();
             self.side_images(&keys, cx)

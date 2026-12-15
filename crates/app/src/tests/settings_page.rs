@@ -59,6 +59,63 @@ fn accent_hex_field_applies_complete_codes(cx: &mut TestAppContext) {
     assert_eq!(input.update(cx, |i, _| i.text().to_string()), "#C2410C");
 }
 
+/// #772: in a narrow window the categories are icons; resting the pointer on them opens their
+/// names over the page, as the collapsed sidebar opens over the content, and moving away closes
+/// them. A pass over them opens nothing, and a wide window has its names in the list.
+#[gpui::test]
+fn the_settings_icons_open_their_names_while_the_pointer_rests(cx: &mut TestAppContext) {
+    use std::time::Duration;
+    let fs = FakeFs::new();
+    fs.insert_dir(r"C:\o", vec![file("a.txt", 1)]);
+    let (ws, cx) = setup_workspace(cx, fs, r"C:\o");
+    let view = ws.update(cx, |ws, _| ws.active_view().clone());
+    wait_until(cx, &view, "load", loaded(r"C:\o"));
+    cx.simulate_resize(gpui::size(gpui::px(900.), gpui::px(700.)));
+    cx.dispatch_action(crate::workspace::OpenSettings);
+    cx.run_until_parked();
+    let none = gpui::Modifiers::none();
+    let nav = cx
+        .debug_bounds("settings-nav")
+        .expect("the categories are drawn");
+    let page = gpui::point(nav.right() + gpui::px(300.), nav.center().y);
+    let open = |cx: &mut VisualTestContext| cx.debug_bounds("settings-nav-flyout").is_some();
+
+    // Passing over them opens nothing.
+    cx.simulate_mouse_move(nav.center(), None, none);
+    cx.executor().advance_clock(Duration::from_millis(100));
+    cx.simulate_mouse_move(page, None, none);
+    cx.executor().advance_clock(Duration::from_millis(500));
+    cx.run_until_parked();
+    assert!(!open(cx), "passed over, not rested");
+
+    // Resting opens the names over the page, wider than the icons, from where they are.
+    cx.simulate_mouse_move(nav.center(), None, none);
+    cx.executor().advance_clock(Duration::from_millis(600));
+    cx.run_until_parked();
+    let flyout = cx
+        .debug_bounds("settings-nav-flyout")
+        .expect("rested: the names open");
+    assert!(flyout.size.width > nav.size.width);
+    assert_eq!(flyout.left(), nav.left());
+
+    // Moving away closes them after a moment.
+    cx.simulate_mouse_move(page, None, none);
+    cx.executor().advance_clock(Duration::from_millis(400));
+    cx.run_until_parked();
+    assert!(!open(cx), "the pointer left");
+
+    // A wide window has the names in the list: nothing opens.
+    cx.simulate_resize(gpui::size(gpui::px(1400.), gpui::px(700.)));
+    cx.run_until_parked();
+    let nav = cx
+        .debug_bounds("settings-nav")
+        .expect("the categories are drawn");
+    cx.simulate_mouse_move(nav.center(), None, none);
+    cx.executor().advance_clock(Duration::from_millis(600));
+    cx.run_until_parked();
+    assert!(!open(cx), "the names are in the list");
+}
+
 /// "Show in folder" of other programs only reaches Arke through the folder handler setting, so its
 /// description says so in every language (#215).
 #[test]
@@ -459,6 +516,43 @@ fn admin_programs_line_offers_a_fix_while_the_setting_is_on(cx: &mut TestAppCont
     let _ = cx.update(|_, cx| set_admin_programs_for_test(missing, cx));
     turn(cx, false);
     assert!(cx.debug_bounds("takeover-admin-fix").is_none(), "off again");
+}
+
+/// Opens Settings › Integration with Windows' direct launch `forced` on or off, and says whether
+/// the taskbar icon note shows with "Open folders in Arke" off, then on.
+fn icon_note_shown(cx: &mut TestAppContext, forced: bool) -> (bool, bool) {
+    use crate::platform::takeover::DirectLaunchForTest;
+    use crate::settings::SettingsStore;
+    let fs = FakeFs::new();
+    fs.insert_dir(r"C:\o", vec![file("a.txt", 1)]);
+    let (_ws, cx) = setup_workspace(cx, fs, r"C:\o");
+    cx.simulate_resize(gpui::size(gpui::px(1200.), gpui::px(1400.)));
+    cx.update(|_, cx| cx.set_global(DirectLaunchForTest(forced)));
+    cx.dispatch_action(crate::workspace::OpenSettings);
+    cx.run_until_parked();
+    settings_category(cx, &t!("settings.page_integration"));
+    cx.run_until_parked();
+    let off = cx.debug_bounds("takeover-icon-note").is_some();
+    cx.update(|_, cx| {
+        SettingsStore::global(cx).update(cx, |s, cx| {
+            s.update(|st| st.open_folders_in_arke = true, cx);
+        });
+    });
+    cx.run_until_parked();
+    (off, cx.debug_bounds("takeover-icon-note").is_some())
+}
+
+/// #1281: where Windows sends the taskbar's File Explorer icon straight to File Explorer, the
+/// setting says so, but only while it is on.
+#[gpui::test]
+fn taskbar_icon_note_shows_only_with_direct_launch(cx: &mut TestAppContext) {
+    assert_eq!(icon_note_shown(cx, true), (false, true));
+}
+
+/// #1281: on a PC without direct launch there is nothing to say.
+#[gpui::test]
+fn taskbar_icon_note_is_absent_without_direct_launch(cx: &mut TestAppContext) {
+    assert_eq!(icon_note_shown(cx, false), (false, false));
 }
 
 /// Settings › About › Show settings file shows the file in Arke, selected, and leaves
