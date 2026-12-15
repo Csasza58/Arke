@@ -121,8 +121,9 @@ fn narrow_preview_pane_shows_every_detail_in_full(cx: &mut TestAppContext) {
     assert!(kind.right() <= name.right() + px(1.), "inside the pane");
 }
 
-/// A short window: the preview gives up height so the name and every detail below it stay inside
-/// the window (they were pushed off its bottom edge).
+/// A short window: the preview gives up height so the name, the description, and the details
+/// block stay inside the window. The description does not shrink, so the detail rows scroll
+/// inside that block instead of pushing it past the bottom edge.
 #[gpui::test]
 fn a_short_window_keeps_the_details_on_screen(cx: &mut TestAppContext) {
     let at = SystemTime::UNIX_EPOCH + Duration::from_secs(1_790_000_000);
@@ -149,24 +150,41 @@ fn a_short_window_keeps_the_details_on_screen(cx: &mut TestAppContext) {
     cx.simulate_keystrokes("down");
     wait_until_app(cx, &view, "previewed", previewed);
     cx.run_until_parked();
+    let pane = bounds(cx, "preview-pane");
+    let desc = bounds(cx, "file-description");
+    let info = bounds(cx, "pane-info-block");
+    let scroll = bounds(cx, "pane-info-scroll");
+    assert!(
+        desc.top() >= pane.top() && desc.bottom() <= info.top() + px(1.),
+        "the description stays above the details: {desc:?} / {info:?}"
+    );
+    assert!(
+        info.bottom() <= height && scroll.bottom() <= height,
+        "the details block ends inside the window: {info:?} scroll {scroll:?}"
+    );
+    let name = bounds(cx, "pane-name");
+    assert!(name.top() >= px(0.) && name.bottom() <= height, "{name:?}");
     let rows = info_rows(cx);
     let last = rows.len() - 1;
     let id: &'static str = Box::leak(format!("pane-info-value-{last}").into_boxed_str());
     let location = bounds(cx, id);
     assert!(
-        location.bottom() <= height,
-        "the last detail ends inside the window: {location:?}"
+        location.top() >= scroll.top(),
+        "the last detail scrolls inside the details block: {location:?} / {scroll:?}"
     );
-    let name = bounds(cx, "pane-name");
-    assert!(name.top() >= px(0.) && name.bottom() <= height, "{name:?}");
 
-    // With room again, the preview takes its full height back.
+    // With room again, the preview takes its full height back and every detail fits.
     cx.simulate_resize(gpui::size(px(1400.), px(1000.)));
     cx.run_until_parked();
     let tall = bounds(cx, "pane-name");
     assert!(
         tall.top() > name.top(),
         "the preview grew: {tall:?} / {name:?}"
+    );
+    let location = bounds(cx, id);
+    assert!(
+        location.bottom() <= px(1000.),
+        "the last detail fits once the window is tall: {location:?}"
     );
 }
 

@@ -1723,6 +1723,7 @@ impl PreviewPane {
     pub(super) fn pane_info_block(&self, preview: &Preview, cx: &mut Context<Self>) -> AnyElement {
         let hidden = crate::prefs::preview_info_hidden();
         div()
+            .debug_selector(|| "pane-info-block".into())
             .flex()
             .flex_col()
             .flex_shrink(1.)
@@ -1740,6 +1741,7 @@ impl PreviewPane {
                         .child(
                             div()
                                 .id("pane-info-scroll")
+                                .debug_selector(|| "pane-info-scroll".into())
                                 .flex_initial()
                                 .min_h_0()
                                 .overflow_y_scroll()
