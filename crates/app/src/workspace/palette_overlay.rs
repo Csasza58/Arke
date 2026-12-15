@@ -48,7 +48,12 @@ impl Workspace {
         };
         SettingsStore::global(cx).update(cx, |store, cx| {
             store.update(
-                |s| crate::commands::remember(&mut s.recent_commands, id),
+                |s| {
+                    // Off in Settings (#977): nothing new is kept.
+                    if s.remember_commands {
+                        crate::commands::remember(&mut s.recent_commands, id);
+                    }
+                },
                 cx,
             );
         });

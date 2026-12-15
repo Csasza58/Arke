@@ -535,8 +535,9 @@ impl Workspace {
         cx.notify();
     }
 
-    /// Takes `path` off the favorites (tiles or list) and offers Undo on a toast for a while.
-    fn remove_favorite(&mut self, path: &Path, cx: &mut Context<Self>) {
+    /// Takes `path` off the favorites (tiles or list) and offers Undo on a toast for a while: a
+    /// drag off the sidebar, or "Remove from favorites" in a menu.
+    pub(in crate::workspace) fn remove_favorite(&mut self, path: &Path, cx: &mut Context<Self>) {
         let places = Arc::clone(&self.active_view().read(cx).places);
         let (slot, name) = {
             let settings = &SettingsStore::global(cx).read(cx).settings;

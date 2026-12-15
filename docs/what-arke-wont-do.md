@@ -27,6 +27,10 @@ won't replace the Open and Save dialogs of other apps: those dialogs run inside 
 has no supported way to swap them for another program. Every tool that does it registers its own DLL
 in place of the system one, and security software treats that as hijacking.
 
+If that ever changes for the dialogs, it will be an option that is off until you turn it on.
+[Where it stands](https://github.com/Koimsurai/Arke/discussions/1288) has the details and what you can
+do today.
+
 ## Running as administrator on its own
 
 Arke doesn't elevate itself: it runs with normal rights, and even when something starts it as

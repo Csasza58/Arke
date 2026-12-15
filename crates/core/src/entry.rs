@@ -291,6 +291,18 @@ impl Entry {
             != 0
     }
 
+    /// This entry as it will be once its cloud content is downloaded: the attributes that say it
+    /// is online-only taken away. For asking what it would show (a thumbnail of what kind) without
+    /// reading it (#1317).
+    #[must_use]
+    pub fn as_downloaded(&self) -> Self {
+        let mut local = self.clone();
+        local.attributes &= !(FILE_ATTRIBUTE_RECALL_ON_DATA_ACCESS
+            | FILE_ATTRIBUTE_RECALL_ON_OPEN
+            | FILE_ATTRIBUTE_OFFLINE);
+        local
+    }
+
     /// Cloud file pinned with "Always keep on this device" (attributes only).
     pub const fn is_cloud_pinned(&self) -> bool {
         self.attributes & FILE_ATTRIBUTE_PINNED != 0

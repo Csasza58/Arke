@@ -126,7 +126,20 @@ fn body(
             .children(repository)
             .into_any_element();
     }
-    let no_source = !source;
+    // No releases repository (this fork): no channel, no automatic-update switch, no check.
+    if !source {
+        return div()
+            .flex()
+            .flex_col()
+            .gap(theme::s_12())
+            .child(status_line(
+                Icon::Info,
+                theme::text_muted(),
+                t!("update.no_source").into_owned(),
+                None,
+            ))
+            .into_any_element();
+    }
     let current = s.update_channel();
     let channel = choice_with(
         "update-channel",
@@ -163,16 +176,6 @@ fn body(
             channel,
         ))
         .child(row(t!("update.auto"), Some(t!("update.auto_desc")), auto));
-    if no_source {
-        return out
-            .child(status_line(
-                Icon::Info,
-                theme::text_muted(),
-                t!("update.no_source").into_owned(),
-                None,
-            ))
-            .into_any_element();
-    }
     let channel = s.update_channel();
     let line = match state.clone() {
         UpdateState::Idle | UpdateState::UpToDate | UpdateState::Failed(_) => {

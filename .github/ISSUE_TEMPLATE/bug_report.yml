@@ -1,23 +1,27 @@
-name: Bug report
-description: Something in Arke doesn't work as it should.
-labels: [bug]
+name: Bug report / 问题回报
+description: Something in Arke doesn't work as it should. / Arke 有地方不正常。
+labels: [bug, triage]
 body:
   - type: markdown
     attributes:
       value: |
-        The quickest way to report a bug is from Arke itself: **Settings › About › Report a problem › Open an issue on GitHub**. It opens this form with your version, system, settings and recent log already filled in, with your account, computer, server and file names taken out. Fill it in yourself if Arke won't start.
+        The quickest way to report a bug is from Arke itself: **Settings › About › Report a problem › Open an issue on GitHub**. It opens this form with your version, system, how Arke is installed, settings, security software, drives and recent log already filled in, with your account, computer, server and file names taken out. Fill it in yourself if Arke won't start.
+        最快的回报方式是在 Arke 里：**设置 › 关于与更新 › 反馈问题 › 在 GitHub 上反馈**，版本、系统、安装方式、设置、安全软件、磁盘和最近的日志会自动填好，账户、电脑、服务器和文件名都会去掉。Arke 打不开时再自己填。
 
-        **One problem per issue.** Unrelated problems go in separate issues, so each one can be fixed and closed on its own.
+        **Already reported?** Give it a 👍 instead of opening a new one; that's how I see how many people it affects. **One problem per issue.**
+        **已经有人回报过？** 请按 👍，不要再开新的，这样我才知道有多少人遇到。**一个 issue 只写一个问题。**
+
+        **Asking for something new?** Use the feature request form. / **想要新功能？** 请用「功能建议」表单。
   - type: textarea
     id: what-happened
     attributes:
-      label: What happened?
+      label: What happened? / 发生了什么？
     validations:
       required: true
   - type: textarea
     id: steps
     attributes:
-      label: Steps to reproduce
+      label: Steps to reproduce / 重现步骤
       placeholder: |
         1. Open a folder with ...
         2. Press ...
@@ -25,19 +29,19 @@ body:
   - type: textarea
     id: expected
     attributes:
-      label: What did you expect?
+      label: What did you expect? / 你预期会怎样？
   - type: input
     id: version
     attributes:
-      label: Arke version
-      description: Shown in Settings › About.
-      placeholder: "0.1.0"
+      label: Arke version / Arke 版本
+      description: Shown in Settings › About. / 在 设置 › 关于与更新 里。
+      placeholder: "0.12.3"
     validations:
       required: true
   - type: dropdown
     id: platform
     attributes:
-      label: Platform
+      label: Platform / 系统
       options:
         - Windows
         - Linux
@@ -47,15 +51,15 @@ body:
   - type: input
     id: windows
     attributes:
-      label: System version
-      description: On Windows, run `winver` to see it. On Linux, the distribution, kernel and desktop.
+      label: System version / 系统版本
+      description: On Windows, run `winver` to see it. On Linux, the distribution, kernel and desktop. / Windows：运行 `winver` 查看。Linux：发行版、内核和桌面。
       placeholder: "Windows 11 24H2 (26100.2033), or Ubuntu 24.04, kernel 6.8, GNOME on Wayland"
     validations:
       required: true
   - type: dropdown
     id: arch
     attributes:
-      label: Build
+      label: Build / 版本类型
       options:
         - x64
         - ARM64
@@ -64,13 +68,15 @@ body:
   - type: textarea
     id: log
     attributes:
-      label: Log
-      description: Filled in when you report from Arke (Settings › About › Report a problem), with names taken out. Otherwise the last lines of `%LOCALAPPDATA%\Arke\arke.log` (Windows) or `~/.local/state/arke/arke.log` (Linux); check them for names you'd rather not share.
+      label: Log / 日志
+      description: Filled in when you report from Arke (Settings › About › Report a problem), with names taken out. Otherwise the last lines of `%LOCALAPPDATA%\Arke\arke.log` (Windows) or `~/.local/state/arke/arke.log` (Linux); check them for names you'd rather not share. / 从 Arke 反馈时会自动填好；否则请贴 `%LOCALAPPDATA%\Arke\arke.log`（Windows）或 `~/.local/state/arke/arke.log`（Linux）的最后几行，贴之前检查有没有不想公开的名称。
       render: text
   - type: checkboxes
     id: searched
     attributes:
-      label: Before you submit
+      label: Before you submit / 提交前
       options:
-        - label: I searched the existing issues and this one isn't there yet.
+        - label: I searched the existing issues and this one isn't there yet. / 我搜索过，还没有人回报过这个问题。
+          required: true
+        - label: This issue has only one problem. I'll open another one for anything else. / 这里只写了一个问题，其他的我会另外开 issue。
           required: true

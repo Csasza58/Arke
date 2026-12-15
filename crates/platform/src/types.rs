@@ -28,6 +28,21 @@ impl WindowRef {
     }
 }
 
+/// What a window's taskbar button shows of the work under way (#895): on Windows, the green bar
+/// under its icon.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum TaskbarProgress {
+    /// Nothing under way: the button is plain.
+    #[default]
+    Off,
+    /// Under way, with no share to show yet.
+    Indeterminate,
+    /// A share of the work is done, in whole percent (0 to 100).
+    Percent(u8),
+    /// Held up until the user answers, at this share.
+    Paused(u8),
+}
+
 /// An error the operating system reported: its code (on Windows, the HRESULT) and its text in
 /// the user's language. Keeps the app's `ShellError` free of any one platform's error type.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -110,6 +125,9 @@ pub struct ItemFailure {
     pub detail: String,
     /// Programs that have it open; looked up after the operation for in-use failures.
     pub holders: Vec<Holder>,
+    /// The system's error code as it was given (a Win32 error, or an HRESULT), when there was
+    /// one: what the operation's log line groups failures by ([`crate::op_summary`]).
+    pub code: Option<u32>,
 }
 
 impl ItemFailure {
@@ -120,7 +138,15 @@ impl ItemFailure {
             reason,
             detail,
             holders: Vec::new(),
+            code: None,
         }
+    }
+
+    /// This failure, with the system's error code (`code`, a Win32 error or an HRESULT) noted.
+    #[must_use]
+    pub fn with_code(mut self, code: u32) -> Self {
+        self.code = Some(code);
+        self
     }
 
     /// From an I/O error (permanent delete).
@@ -132,7 +158,11 @@ impl ItemFailure {
             .rfind(" (os error")
             .map_or(text.as_str(), |at| text[..at].trim_end())
             .to_owned();
-        Self::new(path, arke_core::failure::from_io(error), detail)
+        let failure = Self::new(path, arke_core::failure::from_io(error), detail);
+        match error.raw_os_error() {
+            Some(code) => failure.with_code(code.cast_unsigned()),
+            None => failure,
+        }
     }
 
     /// File name shown in messages (the whole path when it has none, e.g. a drive).
@@ -743,6 +773,83 @@ pub struct OpProgress {
     pub approved: std::sync::atomic::AtomicBool,
     /// Run as administrator: the user said no at the system's permission prompt, so nothing ran.
     pub refused: std::sync::atomic::AtomicBool,
+    /// The work starts over from here (a paste copying what a virtual machine's tools brought
+    /// over, #678): the time it took so far counts for neither the speed nor the time left. Taken
+    /// back by whoever shows the progress.
+    pub restart: std::sync::atomic::AtomicBool,
+    /// Paused from its card: the operation starts no new work until resumed (see [`Pause`]).
+    pub pause: Pause,
+    /// What the operation did, for the one line it leaves in the log when it ends.
+    pub log: crate::op_summary::OpLog,
+    /// When [`Self::request_cancel`] was first called: the log says how long stopping took.
+    cancelled_at: std::sync::OnceLock<std::time::Instant>,
+}
+
+impl OpProgress {
+    /// When the operation was cancelled through [`Self::request_cancel`], if it was.
+    pub fn cancelled_at(&self) -> Option<std::time::Instant> {
+        self.cancelled_at.get().copied()
+    }
+
+    /// Waits here while the operation is paused, until it is resumed or cancelled. Called where
+    /// the operation already looks at `cancel` (before each item, between the chunks of a big
+    /// file), and costs one atomic load when it isn't paused. Background thread.
+    pub fn wait_if_paused(&self) {
+        self.pause.wait(&self.cancel);
+    }
+
+    /// Cancels the operation: it stops before its next item, and a paused one wakes up to stop.
+    pub fn request_cancel(&self) {
+        use std::sync::atomic::Ordering;
+        let _ = self.cancelled_at.set(std::time::Instant::now());
+        self.cancel.store(true, Ordering::Relaxed);
+        self.pause.set(false);
+    }
+}
+
+/// Pause and resume of a running operation (from its card in the operation center or its toast).
+/// The operation's threads wait in [`Self::wait`] where they look at its cancel, so a paused one
+/// starts no new item and, inside a big file, no new chunk; what it has open stays open. No thread
+/// polls: they sleep until [`Self::set`] resumes them or the operation is cancelled
+/// ([`OpProgress::request_cancel`]).
+#[derive(Default)]
+pub struct Pause {
+    /// Paused, read without the lock on every look ([`Self::wait`] while running).
+    fast: std::sync::atomic::AtomicBool,
+    /// Paused, under the lock the waiting threads sleep on.
+    on: parking_lot::Mutex<bool>,
+    resumed: parking_lot::Condvar,
+}
+
+impl Pause {
+    /// Whether the operation is paused.
+    pub fn is_on(&self) -> bool {
+        self.fast.load(std::sync::atomic::Ordering::Acquire)
+    }
+
+    /// Pauses (`true`) or resumes the operation; resuming wakes its waiting threads.
+    pub fn set(&self, paused: bool) {
+        let mut on = self.on.lock();
+        self.fast
+            .store(paused, std::sync::atomic::Ordering::Release);
+        *on = paused;
+        drop(on);
+        if !paused {
+            self.resumed.notify_all();
+        }
+    }
+
+    /// Blocks the calling thread while paused, until resumed or `cancel` is set (a cancel resumes
+    /// it too, see [`OpProgress::request_cancel`]). Returns at once when not paused.
+    pub fn wait(&self, cancel: &std::sync::atomic::AtomicBool) {
+        if !self.is_on() {
+            return;
+        }
+        let mut on = self.on.lock();
+        while *on && !cancel.load(std::sync::atomic::Ordering::Relaxed) {
+            self.resumed.wait(&mut on);
+        }
+    }
 }
 
 /// Parameters for connecting to a share, collected by Arke's dialog.
@@ -837,6 +944,91 @@ pub struct VolumeInfo {
     pub cluster: u64,
 }
 
+/// What a problem report says about the security software (Settings > About > Report a problem).
+/// Read when the report is prepared, never kept.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct SecurityReport {
+    /// The antivirus products the system's security center knows. `None` when it couldn't be
+    /// asked (a server edition has none, or its service is stopped).
+    pub antivirus: Option<Vec<SecurityProduct>>,
+    /// File system filter drivers in the antivirus range, by service name.
+    pub filters: Vec<FilterDriver>,
+}
+
+/// An antivirus product as the system's security center lists it.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct SecurityProduct {
+    /// Its name, as the product registered it.
+    pub name: String,
+    /// Whether it is on.
+    pub state: ProductState,
+}
+
+/// Whether a security product is on, as the system's security center reports it.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ProductState {
+    /// Protecting.
+    On,
+    /// Turned off.
+    Off,
+    /// Paused for a while.
+    Snoozed,
+    /// Its license ran out.
+    Expired,
+    /// A state this version doesn't know.
+    Unknown,
+}
+
+/// A file system filter driver that loads where antivirus filters do.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct FilterDriver {
+    /// Its service name.
+    pub name: String,
+    /// Its service is set not to start.
+    pub disabled: bool,
+}
+
+/// A drive letter, as a problem report describes it.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct DriveReport {
+    /// `C` for `C:`.
+    pub letter: char,
+    /// What kind of drive it is.
+    pub kind: DriveKind,
+    /// "NTFS", "ReFS", "exFAT"...; `None` when it wasn't read (locked, no medium, a network or
+    /// optical drive).
+    pub file_system: Option<String>,
+    /// Volume label; empty when it has none or it wasn't read.
+    pub label: String,
+    /// A Dev Drive (a ReFS volume Windows trusts for development work).
+    pub dev_drive: bool,
+    /// A BitLocker drive that is locked now.
+    pub locked: bool,
+    /// Total and free bytes; `None` when they weren't read.
+    pub space: Option<(u64, u64)>,
+    /// For a network drive, the network provider that connected it ("Microsoft Windows Network").
+    pub provider: Option<String>,
+}
+
+/// The kind of a drive letter.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum DriveKind {
+    /// A disk inside the PC.
+    Fixed,
+    /// A USB stick, a memory card.
+    Removable,
+    /// A mapped network share.
+    Network,
+    /// A disc drive.
+    Optical,
+    /// A mounted virtual hard disk file (VHD, VHDX).
+    VirtualDisk,
+    /// A drive in memory.
+    RamDisk,
+    /// What the system doesn't say.
+    Unknown,
+}
+
 /// An app Windows offers for a file's type under "Open with" (#821), as the menu host reads it
 /// (`windows::open_with::recommended_apps`) and sends it to Arke.
 #[derive(Clone, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
@@ -915,6 +1107,39 @@ pub struct PickRequest {
 mod tests {
     use super::*;
     use std::time::Duration;
+
+    /// A paused operation's thread sleeps where it looks at the pause until it is resumed, and a
+    /// cancel wakes it too; not paused, it goes straight on.
+    #[test]
+    fn a_paused_operation_waits_until_resumed_or_cancelled() {
+        use std::sync::atomic::{AtomicBool, Ordering};
+        let progress = Arc::new(OpProgress::default());
+        progress.wait_if_paused();
+
+        for cancel in [false, true] {
+            progress.pause.set(true);
+            assert!(progress.pause.is_on());
+            let passed = Arc::new(AtomicBool::new(false));
+            let worker = {
+                let (progress, passed) = (Arc::clone(&progress), Arc::clone(&passed));
+                std::thread::spawn(move || {
+                    progress.wait_if_paused();
+                    passed.store(true, Ordering::Relaxed);
+                })
+            };
+            std::thread::sleep(Duration::from_millis(100));
+            assert!(!passed.load(Ordering::Relaxed), "held while paused");
+            if cancel {
+                progress.request_cancel();
+            } else {
+                progress.pause.set(false);
+            }
+            worker.join().unwrap();
+            assert!(passed.load(Ordering::Relaxed));
+            assert!(!progress.pause.is_on(), "running again (or stopping)");
+        }
+        assert!(progress.cancel.load(Ordering::Relaxed));
+    }
 
     fn placed(source: &str, folder: &str, landing: Landing) -> Placed {
         Placed {

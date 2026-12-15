@@ -120,6 +120,8 @@ features = [
     # Which programs hold a file that can't be deleted (Restart Manager)
     "Win32_System_RestartManager",
     "Win32_System_RemoteDesktop",
+    # Problem reports: the antivirus products Windows Security lists (IWSCProductList)
+    "Win32_System_SecurityCenter",
     # Key state flags for the outgoing drag source
     "Win32_System_SystemServices",
     "Win32_System_JobObjects",

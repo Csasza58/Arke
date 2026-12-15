@@ -27,8 +27,37 @@ pub(super) fn open_tab_menu(cx: &mut VisualTestContext, ix: usize) {
     right_click(cx, &format!("tab-{ix}"));
 }
 
-/// The open menu's window, with a screen reader connected to it; `None` when no menu is open.
+/// The window of the open menu, or of the submenu open beside it, with a screen reader connected
+/// to it; `None` when no menu is open.
 fn menu_window(cx: &mut VisualTestContext) -> Option<VisualTestContext> {
+    let (mut submenus, mut menus): (Vec<_>, Vec<_>) = menu_windows(cx)
+        .into_iter()
+        .map(|mut menu| (menu.debug_bounds("sidebar-menu-item-0").is_none(), menu))
+        .partition(|(submenu, _)| *submenu);
+    submenus.pop().or_else(|| menus.pop()).map(|(_, menu)| menu)
+}
+
+/// The menu a submenu may be open beside.
+fn first_level(cx: &mut VisualTestContext) -> Option<VisualTestContext> {
+    menu_windows(cx)
+        .into_iter()
+        .find_map(|mut menu| menu.debug_bounds("sidebar-menu-item-0").map(|_| menu))
+}
+
+/// The labels of the rows of the menu a submenu may be open beside, in order.
+pub(super) fn first_level_labels(cx: &mut VisualTestContext) -> Option<Vec<String>> {
+    let mut menu = first_level(cx)?;
+    let screen = Screen::read(&mut menu);
+    let rows = rows(&screen).into_iter();
+    Some(
+        rows.filter(|n| n.role() == "MenuItem")
+            .map(|n| n.label().to_owned())
+            .collect(),
+    )
+}
+
+/// The windows of the open menu and its submenus.
+fn menu_windows(cx: &mut VisualTestContext) -> Vec<VisualTestContext> {
     // The menu's rows are named while the window it belongs to builds its tree too.
     screen::connect(cx);
     // A menu that closed takes its window with it once that draws again.
@@ -44,12 +73,15 @@ fn menu_window(cx: &mut VisualTestContext) -> Option<VisualTestContext> {
             .map(Into::into)
             .collect()
     });
-    popups.into_iter().find_map(|popup| {
-        let mut menu = VisualTestContext::from_window(popup, &cx.cx);
-        screen::connect(&mut menu);
-        let is_menu = Screen::read(&mut menu).with_role("Menu").next().is_some();
-        is_menu.then_some(menu)
-    })
+    popups
+        .into_iter()
+        .filter_map(|popup| {
+            let mut menu = VisualTestContext::from_window(popup, &cx.cx);
+            screen::connect(&mut menu);
+            let is_menu = Screen::read(&mut menu).with_role("Menu").next().is_some();
+            is_menu.then_some(menu)
+        })
+        .collect()
 }
 
 /// The rows and lines of the menu in `screen`, in order.
@@ -117,6 +149,20 @@ pub(super) fn pick_row(cx: &mut VisualTestContext, ix: usize) {
             .id()
     };
     menu.simulate_a11y_action(id, AccessibleAction::Click);
+    cx.run_until_parked();
+}
+
+/// Moves the pointer over row `ix` of the open menu, not of its submenu (lines not counted), then
+/// lets `wait` pass.
+pub(super) fn hover_row(cx: &mut VisualTestContext, ix: usize, wait: std::time::Duration) {
+    let mut menu = first_level(cx).unwrap_or_else(|| panic!("no menu open to hover row {ix}"));
+    let id: &'static str = format!("sidebar-menu-item-{ix}").leak();
+    let at = menu
+        .debug_bounds(id)
+        .unwrap_or_else(|| panic!("the menu has no row {ix} drawn"))
+        .center();
+    menu.simulate_mouse_move(at, None, Modifiers::none());
+    cx.executor().advance_clock(wait);
     cx.run_until_parked();
 }
 

@@ -790,6 +790,8 @@ const KEYED: &[&str] = &[
     "CheckBox",
     "ComboBox",
     "Link",
+    // A row of the keyboard shortcuts list is a stop of its own (#881).
+    "ListItem",
     "RadioButton",
     "Slider",
     "Switch",
@@ -1766,7 +1768,8 @@ fn the_sort_flyout_works_from_the_keyboard(cx: &mut TestAppContext) {
         "the flyout stays, the focus too"
     );
     cx.simulate_keystrokes("end");
-    assert_eq!(choice(cx).1, t!("settings.descending"), "End: the last");
+    // The grouping column's last row (#995).
+    assert_eq!(choice(cx).1, t!("menu.folders_own_group"), "End: the last");
     cx.simulate_keystrokes("escape");
     assert!(
         !view.update(cx, |v, _| v.sort_options.is_open()),
@@ -1798,8 +1801,8 @@ fn tab_goes_round_the_view_options_flyout(cx: &mut TestAppContext) {
     cx.simulate_keystrokes("escape");
 }
 
-/// The View options flyout from the keyboard: Space opens it on the current layout; Down and
-/// Enter pick Icons; the slider's Right makes the icons bigger; Space flips a switch; Esc goes
+/// The View options flyout from the keyboard: Space opens it on the current layout; Down past List
+/// and Enter pick Icons; the slider's Right makes the icons bigger; Space flips a switch; Esc goes
 /// back to the button. Opened with the mouse, it leaves the focus in the list (#322).
 #[gpui::test]
 fn the_view_options_flyout_works_from_the_keyboard(cx: &mut TestAppContext) {
@@ -1820,6 +1823,16 @@ fn the_view_options_flyout_works_from_the_keyboard(cx: &mut TestAppContext) {
             "True".to_owned()
         ),
         "the focus is on the current layout"
+    );
+    cx.simulate_keystrokes("down");
+    assert_eq!(
+        choice(cx),
+        (
+            "RadioButton".to_owned(),
+            t!("view.list").into_owned(),
+            "False".to_owned()
+        ),
+        "List comes next"
     );
     cx.simulate_keystrokes("down");
     press(cx, "enter");
@@ -1853,9 +1866,16 @@ fn the_view_options_flyout_works_from_the_keyboard(cx: &mut TestAppContext) {
         focused(&tree(cx)),
         ("Switch".to_owned(), t!("settings.group_rows").into_owned())
     );
-    let grouped = settings_now(cx).group_rows;
+    // Grouping is the folder's own (#478): the setting stays the default.
+    let setting = settings_now(cx).group_rows;
+    let grouped = view.update(cx, |v, _| v.group_choice().on);
     press(cx, "space");
-    assert_eq!(settings_now(cx).group_rows, !grouped, "Space flips it");
+    assert_eq!(
+        view.update(cx, |v, _| v.group_choice().on),
+        !grouped,
+        "Space flips it"
+    );
+    assert_eq!(settings_now(cx).group_rows, setting);
     cx.simulate_keystrokes("escape");
     assert!(
         !view.update(cx, |v, _| v.view_options.is_open()),

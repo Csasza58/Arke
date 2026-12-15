@@ -768,6 +768,11 @@ impl Single {
         self.state.as_ref()?.window()
     }
 
+    /// The popup, once open, for a submenu beside one of its rows ([`Anchor::Beside`]).
+    pub fn state(&self) -> Option<Rc<PopupState>> {
+        self.state.clone()
+    }
+
     /// Tests: where the popup's panel was placed on the screen (physical pixels), once placed.
     #[cfg(any(test, feature = "test-support"))]
     pub fn placed(&self) -> Option<ScreenRect> {

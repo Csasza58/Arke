@@ -30,7 +30,7 @@ use super::super::layout;
 use super::super::photos::Laid;
 use super::super::photos::dates::{Period, Timeline, short_month};
 use super::super::{DropPlace, Explorer, Look};
-use super::cells::{copy_flash, kind_icon, name_cell};
+use super::cells::{RenamePlace, copy_flash, entry_icon, name_cell};
 use super::list::{flash_at, sideways_is_not_down};
 use crate::a11y::A11yExt as _;
 use crate::assets::Icon;
@@ -225,6 +225,10 @@ impl Explorer {
             .as_ref()
             .map(|r| (Arc::clone(&r.name), (r.input.clone(), r.problem)));
         let single = self.selection.len() <= 1;
+        let unread = self
+            .current_path()
+            .map(Path::to_path_buf)
+            .is_some_and(|dir| self.network_unread(&dir, cx));
         let now = Instant::now();
         let moves = self.photos.moves.borrow();
         let mut tiles = shown
@@ -241,6 +245,7 @@ impl Explorer {
                     cut: cut.get(k).copied().unwrap_or(false),
                     exact: laid.exact.get(ix).copied().unwrap_or(false),
                     size: (cell.w, cell.h),
+                    unread,
                 };
                 let rename = renaming
                     .as_ref()
@@ -340,7 +345,8 @@ impl Explorer {
             .as_ref()
             .filter(|image| is_picture(image, icon, scale));
         let video = file_kind(entry) == FileKind::Video || maybe_transport_stream(entry);
-        let pictured = picture.is_some() || file_kind(entry) == FileKind::Image;
+        let pictured =
+            picture.is_some() || awaits_picture(file_kind(entry) == FileKind::Image, state.unread);
         let body: AnyElement = match (picture, &image) {
             (Some(picture), _) => tile_picture(Arc::clone(picture), state.size)
                 .debug_selector(move || format!("photo-{ix}-picture"))
@@ -353,7 +359,7 @@ impl Explorer {
                 .into_any_element(),
             (None, Some(image)) => icon_body(img(Arc::clone(image)).size(icon).into_any_element()),
             (None, None) if pictured => div().into_any_element(),
-            (None, None) => icon_body(kind_icon(file_kind(entry), icon)),
+            (None, None) => icon_body(entry_icon(entry, icon)),
         };
         let name = self.shown_name_of(entry);
         // A picture's name shows when hovered (or always while it is renamed); anything else's
@@ -369,7 +375,7 @@ impl Explorer {
                         entry,
                         Some(rename),
                         SharedString::default(),
-                        false,
+                        RenamePlace::Caption,
                         None,
                         theme::s_24(),
                     ))
@@ -669,6 +675,9 @@ struct TileState {
     exact: bool,
     /// The tile's width and height.
     size: (f32, f32),
+    /// The folder is a network location whose pictures are not read (the setting is off): a
+    /// picture shows its type's icon and name, not a blank tile that never fills.
+    unread: bool,
 }
 
 /// `image` over a whole tile of `size`. In pixels, both ways: GPUI gives an image without a width
@@ -711,6 +720,13 @@ fn selection_layer(state: TileState, radius: Pixels, group: &SharedString) -> An
     layer
         .group_hover(group.clone(), |s| s.bg(theme::wash()))
         .into_any_element()
+}
+
+/// Whether a picture's tile is waiting for its thumbnail, so it stays blank (and shows its name
+/// on hover) until then. A picture that is never read (a network location with its thumbnails
+/// off) waits for nothing: its tile shows its type's icon and name, so it doesn't look broken.
+const fn awaits_picture(is_image: bool, unread: bool) -> bool {
+    is_image && !unread
 }
 
 /// Whether `image` is a thumbnail rather than a system icon, which is asked for at the size the
@@ -887,5 +903,20 @@ fn month_cell(
             .text_color(theme::text_disabled())
             .child(name)
             .into_any_element(),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::awaits_picture;
+
+    #[test]
+    fn only_a_picture_that_will_be_read_waits_blank() {
+        assert!(awaits_picture(true, false));
+        // On a network location with thumbnails off, nothing will fill the tile.
+        assert!(!awaits_picture(true, true));
+        // Not a picture: never blank.
+        assert!(!awaits_picture(false, false));
+        assert!(!awaits_picture(false, true));
     }
 }

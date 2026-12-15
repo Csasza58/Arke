@@ -320,6 +320,81 @@ pub fn mapped_drive_label(letter: char) -> Option<String> {
     format_mapped_label(&unc, custom.as_deref())
 }
 
+/// The drive letters connected to the network now, with the network provider each was connected
+/// through ("Microsoft Windows Network"), from the list of connections Windows keeps: no server
+/// is asked. For a problem report (`windows::diagnostics`).
+pub fn drive_providers() -> Vec<(char, String)> {
+    use windows::Win32::Foundation::{HANDLE, NO_ERROR};
+    use windows::Win32::NetworkManagement::WNet::{
+        RESOURCE_CONNECTED, WNET_OPEN_ENUM_USAGE, WNetCloseEnum, WNetEnumResourceW, WNetOpenEnumW,
+    };
+    if !mpr() {
+        return Vec::new();
+    }
+    let mut handle = HANDLE::default();
+    // SAFETY: no starting resource (the connected ones are listed); handle is a valid out pointer.
+    let opened = unsafe {
+        WNetOpenEnumW(
+            RESOURCE_CONNECTED,
+            RESOURCETYPE_DISK,
+            WNET_OPEN_ENUM_USAGE(0),
+            None,
+            &raw mut handle,
+        )
+    };
+    if opened != NO_ERROR {
+        return Vec::new();
+    }
+    let mut out = Vec::new();
+    // 16 KB, as the documentation suggests; u64s keep it aligned for NETRESOURCEW.
+    let mut buf = vec![0u64; 2048];
+    loop {
+        // As many entries as fit.
+        let mut count = u32::MAX;
+        let mut size = u32::try_from(buf.len() * size_of::<u64>()).unwrap_or(u32::MAX);
+        // SAFETY: handle is the enumeration opened above; buf is writable for `size` bytes and
+        // aligned for NETRESOURCEW; both counters are valid pointers.
+        let result = unsafe {
+            WNetEnumResourceW(
+                handle,
+                &raw mut count,
+                buf.as_mut_ptr().cast(),
+                &raw mut size,
+            )
+        };
+        // ERROR_NO_MORE_ITEMS ends the list; any other error ends it too.
+        if result != NO_ERROR {
+            break;
+        }
+        let count = (count as usize).min(buf.len() * size_of::<u64>() / size_of::<NETRESOURCEW>());
+        // SAFETY: on success the buffer starts with `count` NETRESOURCEW entries (bounded by its
+        // size above), whose strings point into the same buffer, unchanged until the next call.
+        let entries =
+            unsafe { std::slice::from_raw_parts(buf.as_ptr().cast::<NETRESOURCEW>(), count) };
+        for entry in entries {
+            if entry.lpLocalName.is_null() || entry.lpProvider.is_null() {
+                continue;
+            }
+            // SAFETY: a non-null NUL-terminated string in the buffer (see above).
+            let local = unsafe { entry.lpLocalName.to_string() }.unwrap_or_default();
+            // SAFETY: as above.
+            let provider = unsafe { entry.lpProvider.to_string() }.unwrap_or_default();
+            if let Some(letter) = local
+                .strip_suffix(':')
+                .filter(|l| l.len() == 1)
+                .and_then(|l| l.chars().next().filter(char::is_ascii_alphabetic))
+                && !provider.is_empty()
+            {
+                out.push((letter.to_ascii_uppercase(), provider));
+            }
+        }
+    }
+    // Ignored: nothing to do if closing the list fails.
+    // SAFETY: closes the enumeration opened above, once.
+    let _ = unsafe { WNetCloseEnum(handle) };
+    out
+}
+
 /// Drive name the user set in File Explorer
 /// (`HKCU\...\Explorer\MountPoints2\##server#share\_LabelFromReg`). Read-only; `None` if unset.
 fn explorer_custom_label(unc: &str) -> Option<String> {

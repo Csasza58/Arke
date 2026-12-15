@@ -5,9 +5,9 @@
 //! there (`Desktop\NameSpace` with `System.IsPinnedToNameSpaceTree`). So:
 //! - a sync root that is a pinned folder, or inside one, is shown through that pinned folder
 //!   (once, under the sync root's own name when they're the same folder);
-//! - a provider that pinned any of its roots has its other roots left out, as in Explorer;
-//! - a provider that pinned nothing keeps all its roots (Explorer would show none, but they're
-//!   still worth a click).
+//! - a root shown through no pinned folder is left out, as in Explorer: a provider's other roots,
+//!   and the roots of one that pinned nothing, as a provider whose "show it in This PC" is turned
+//!   off may leave its sync root behind and only take its pin away (#1238).
 
 use std::path::PathBuf;
 
@@ -31,9 +31,11 @@ pub(crate) struct Pinned {
 
 /// What a sync root is called: its folder's own name (#801), so a folder named `工作專案` synced
 /// by Synology Drive isn't shown as "Synology Drive" and OneDrive's "OneDrive - Contoso" stays.
-/// The provider's display name only stands in for a root with no folder name (a drive root).
+/// The provider's display name stands in for a root whose folder name says nothing: none at all (a
+/// drive root), or one without a letter, like Nutstore's `Nutstore\1` (#1228), which Explorer
+/// shows as "坚果云".
 pub(crate) fn root_label(display_name: &str, folder: String) -> String {
-    if folder.is_empty() {
+    if folder.is_empty() || (!folder.chars().any(char::is_alphabetic) && !display_name.is_empty()) {
         display_name.to_owned()
     } else {
         folder
@@ -51,29 +53,20 @@ pub(crate) fn pick(roots: &[SyncRoot], pinned: &[Pinned]) -> Vec<(String, PathBu
             pinned_keys.iter().position(|p| key_within(&k, p))
         })
         .collect();
-    let pinning: Vec<&str> = roots
-        .iter()
-        .zip(&through)
-        .filter(|(_, t)| t.is_some())
-        .map(|(r, _)| r.provider.as_str())
-        .collect();
     let mut out: Vec<(String, PathBuf)> = Vec::new();
     let mut shown_pins: Vec<usize> = Vec::new();
     for (root, through) in roots.iter().zip(&through) {
-        match *through {
-            Some(pin) if shown_pins.contains(&pin) => {}
-            Some(pin) => {
-                shown_pins.push(pin);
-                let entry = if key(&root.path) == pinned_keys[pin] {
-                    (root.label.clone(), root.path.clone())
-                } else {
-                    (pinned[pin].label.clone(), pinned[pin].path.clone())
-                };
-                out.push(entry);
-            }
-            None if pinning.contains(&root.provider.as_str()) => {}
-            None => out.push((root.label.clone(), root.path.clone())),
+        let Some(pin) = *through else { continue };
+        if shown_pins.contains(&pin) {
+            continue;
         }
+        shown_pins.push(pin);
+        let entry = if key(&root.path) == pinned_keys[pin] {
+            (root.label.clone(), root.path.clone())
+        } else {
+            (pinned[pin].label.clone(), pinned[pin].path.clone())
+        };
+        out.push(entry);
     }
     out
 }
@@ -116,6 +109,22 @@ mod tests {
     }
 
     #[test]
+    fn a_folder_name_without_letters_gives_way_to_the_provider() {
+        assert_eq!(root_label("坚果云", "1".into()), "坚果云");
+        assert_eq!(root_label("坚果云", "12_3".into()), "坚果云");
+        assert_eq!(root_label("", "1".into()), "1");
+        assert_eq!(root_label("坚果云", "Docs 1".into()), "Docs 1");
+        let label = root_label("坚果云", "1".into());
+        let roots = [root(
+            "Nutstore-mirror-root",
+            &label,
+            r"C:\Users\me\Nutstore\1",
+        )];
+        let pinned = [pin("坚果云", r"C:\Users\me\Nutstore\1")];
+        assert_eq!(labels(&pick(&roots, &pinned)), ["坚果云"]);
+    }
+
+    #[test]
     fn a_synced_folder_keeps_its_own_name_when_listed() {
         let label = root_label("Synology Drive", "工作專案".into());
         let roots = [root("SynologyDrive", &label, r"C:\Users\me\工作專案")];
@@ -124,11 +133,12 @@ mod tests {
     }
 
     #[test]
+    #[cfg_attr(not(windows), ignore = "written with Windows paths")]
     fn one_provider_one_root_is_unchanged() {
         let roots = [root("OneDrive", "OneDrive", r"C:\Users\me\OneDrive")];
         let pinned = [pin("OneDrive", r"c:\users\me\onedrive\")];
         assert_eq!(labels(&pick(&roots, &pinned)), ["OneDrive"]);
-        assert_eq!(labels(&pick(&roots, &[])), ["OneDrive"], "nothing pinned");
+        assert!(pick(&roots, &[]).is_empty(), "nothing pinned");
     }
 
     #[test]
@@ -159,15 +169,24 @@ mod tests {
         assert_eq!(picked[0].1, PathBuf::from(r"C:\Users\me\Nutstore"));
     }
 
+    /// #1238: a provider's sync root may stay when "show it in This PC" is off; only its pin goes.
     #[test]
-    fn a_provider_that_pinned_nothing_keeps_its_roots() {
+    fn a_provider_that_pinned_nothing_is_left_out() {
         let roots = [
-            root("Other", "A", r"C:\a"),
-            root("Other", "B", r"C:\b"),
+            root(
+                "SomeProvider",
+                "Cloud",
+                r"C:\Users\me\CloudDrive\1226474438\Cloud",
+            ),
             root("OneDrive", "OneDrive", r"C:\Users\me\OneDrive"),
         ];
         let pinned = [pin("OneDrive", r"C:\Users\me\OneDrive")];
-        assert_eq!(labels(&pick(&roots, &pinned)), ["A", "B", "OneDrive"]);
+        assert_eq!(labels(&pick(&roots, &pinned)), ["OneDrive"]);
+        let shown = [
+            pin("OneDrive", r"C:\Users\me\OneDrive"),
+            pin("Cloud", r"C:\Users\me\CloudDrive\1226474438\Cloud"),
+        ];
+        assert_eq!(labels(&pick(&roots, &shown)), ["Cloud", "OneDrive"]);
     }
 
     #[test]

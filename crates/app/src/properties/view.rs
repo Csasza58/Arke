@@ -1,7 +1,7 @@
 //! Drawing the window: the title bar, the item at the top with its quick actions, the cards
 //! in one or two columns, and the footer.
 
-use arke_core::filetype::{FileKind, file_kind};
+use arke_core::filetype::FileKind;
 use gpui::{
     AnyElement, App, ClickEvent, Context, FocusHandle, Focusable, IntoElement, ObjectFit, Render,
     Window, WindowControlArea, div, img, prelude::*, px, svg,
@@ -17,7 +17,7 @@ use super::{
 use crate::a11y::A11yExt as _;
 use crate::assets::Icon;
 use crate::chrome::ChromeExt as _;
-use crate::explorer::{caption_buttons, kind_icon};
+use crate::explorer::{caption_buttons, entry_icon, kind_icon};
 use crate::theme::{self, UiFont as _};
 
 /// From this width on the cards sit in two columns, below it in one.
@@ -108,7 +108,7 @@ impl Properties {
                 .size(px(56.))
                 .text_color(theme::text_muted())
                 .into_any_element(),
-            (None, Some(row)) => kind_icon(file_kind(&row.entry), px(60.)),
+            (None, Some(row)) => entry_icon(&row.entry, px(60.)),
             (None, None) => kind_icon(
                 if !self.rows().is_empty() && self.rows().iter().all(|r| r.entry.is_dir_like()) {
                     FileKind::Folder

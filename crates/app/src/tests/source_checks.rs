@@ -168,7 +168,7 @@ fn ui_text_comes_from_locales() {
         hardcoded.join("\n")
     );
     let languages: BTreeSet<String> = [
-        "en", "zh-TW", "zh-CN", "ja", "de", "es", "pt-BR", "ru", "fr", "ko", "hu",
+        "en", "zh-TW", "zh-CN", "ja", "de", "es", "pt-BR", "ru", "fr", "ko", "th", "hu",
     ]
     .iter()
     .map(|s| (*s).to_owned())
@@ -326,6 +326,7 @@ const STAYS_LOCAL: &[&str] = &[
     "explorer/op_view.rs undo_button",
     "explorer/op_view.rs redo_button",
     "explorer/op_view.rs pause_button",
+    "explorer/op_view.rs pause_job_button",
     // Names the › for screen readers and hands it to `chevron`, which draws an IconButton.
     "explorer/path_bar.rs chevron_button",
     // A slide of a presentation, not a control.
@@ -343,6 +344,8 @@ const STAYS_LOCAL: &[&str] = &[
     "page_filter.rs scope_chip",
     // A list of failures in a toast, not a card component.
     "explorer/view/toasts.rs failure_list_card",
+    // Lays a toast's buttons out in a row; each is a components Button (`toast_button`).
+    "explorer/view/toasts.rs toast_buttons",
     // The other pane's button carries that pane's accent edge (signal_line and signal_wash)
     // to say which pane it acts on.
     "explorer/view/context_bar.rs peer_button",
@@ -737,6 +740,16 @@ const SHARED_STATE: &[(&str, &str)] = &[
     ),
     ("external.rs NEXT", "id counter for list files; never drawn"),
     (
+        "locked_drives.rs LOCKED",
+        "drawn as the lock on drive icons; every change is followed by cx.notify() \
+         (LockedDrivesChanged, DriveLocked, DriveUnlocked)",
+    ),
+    (
+        "net_space.rs SLOW",
+        "network drives whose free-space read is still running, so it isn't started twice; \
+         never drawn (the spaces reach the sidebar through the pane's events)",
+    ),
+    (
         "layout/marks.rs MARKS",
         "where the layout editor's items were drawn, set only while it is open; a change \
          redraws the window it is open in",
@@ -798,6 +811,10 @@ const SHARED_STATE: &[(&str, &str)] = &[
     (
         "media.rs ASK_WINDOWS",
         "images and PDFs Windows makes the thumbnail of; the failed load that adds one redraws",
+    ),
+    (
+        "media.rs CLOUD_NONE",
+        "online-only files with no cloud thumbnail; the failed load that adds one redraws",
     ),
     (
         "media.rs PER_FILE_ICONS",
@@ -879,6 +896,10 @@ const SHARED_STATE: &[(&str, &str)] = &[
         "start-once guard; never drawn",
     ),
     (
+        "platform/linux/sys.rs HANDLER",
+        "the crash handler, set once at start; never drawn",
+    ),
+    (
         "platform/linux/sys.rs POINTS",
         "the mount table a drag compares volumes by, read again every two seconds; never drawn",
     ),
@@ -903,6 +924,10 @@ const SHARED_STATE: &[(&str, &str)] = &[
         "the taskbar identity, read once",
     ),
     ("platform/windows.rs LAST", "log-once guard; never drawn"),
+    (
+        "platform/windows.rs ROOTS",
+        "OneDrive's sync roots for the thumbnail thread, read again every five minutes; never drawn",
+    ),
     ("platform/windows.rs LOGGED", "log-once guard; never drawn"),
     (
         "platform/windows.rs UNELEVATED",
@@ -1211,6 +1236,11 @@ const SHARED_STATE: &[(&str, &str)] = &[
         "workspace/settings_panel/search.rs REVEAL",
         "set by the Settings page's own handlers, which notify it",
     ),
+    (
+        "workspace/grain.rs TILE_CACHE",
+        "the frame's grain tile for the frame color drawn; the color comes from the theme, which \
+         redraws the window, and the tile is only made again for it",
+    ),
     ("workspace/tabdrag.rs NEXT", "id counter; never drawn"),
     (
         "workspace/tabghost.rs SHOWN",
@@ -1260,6 +1290,15 @@ fn shared_state_is_listed() {
 /// GPUI globals no view follows, each with why: not drawn, or drawn only when the window is
 /// refreshed anyway. Keys are `path Type`.
 const NOT_DRAWN: &[(&str, &str)] = &[
+    (
+        "file_icons.rs Drawn",
+        "type icons already drawn, filled in as a view draws; the same look always gives the \
+         same picture",
+    ),
+    (
+        "quick_access.rs DefaultFolders",
+        "set as the places are read and read by the Favorites heading's menu as it opens",
+    ),
     (
         "finish_first.rs Waiting",
         "a quit waiting for file operations; nothing draws from it",

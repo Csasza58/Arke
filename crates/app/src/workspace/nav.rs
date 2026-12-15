@@ -251,6 +251,9 @@ impl Workspace {
             crate::layout::Item::Forward
         };
         items.extend(super::arrange::nav_rows(item, cx));
+        // And hiding the button (#948), which the layout editor or the group's "Show hidden
+        // items" brings back.
+        items.extend(super::arrange::item_rows(item, &[]));
         if items.is_empty() {
             self.menu = None;
             cx.notify();

@@ -262,7 +262,8 @@ impl ContextMenu {
     }
 
     pub(super) fn sync_pinned(&mut self, pinned: &[String]) {
-        let Some(slot) = self.shell_slot else {
+        // The sidebar's and Home's menus draw their own first level, with no pinned rows.
+        let Some(slot) = self.shell_slot.filter(|_| self.side.is_none()) else {
             return;
         };
         let start = slot - self.pinned_rows;
@@ -284,6 +285,9 @@ impl ContextMenu {
                     remember_pin(key, entry);
                     found.push(entry.clone());
                 } else if !whole_in
+                    // The whole menu came in partly read: a row drawn ahead stays only where it
+                    // may be under a submenu still to fill (#1290).
+                    && (self.shell_session.is_none() || partly_read_may_have(children, key))
                     && let Some(ix) = self.coming.iter().position(|k| k == key)
                     && let Some(row) = coming_row(key, ix)
                 {
@@ -804,7 +808,56 @@ fn without_duplicates(
             _ => true,
         })
         .collect();
-    crate::shell::tidy_separators(kept)
+    crate::shell::tidy_separators(merge_twin_submenus(kept))
+}
+
+/// A submenu's lowercased name and the names of its rows (lines aside), or `None` for any other
+/// entry. No rows means they are not read yet (the extension fills them when it opens).
+fn submenu_signature(entry: &ShellMenuEntry) -> Option<(String, Vec<String>)> {
+    let ShellMenuEntry::Submenu {
+        label, children, ..
+    } = entry
+    else {
+        return None;
+    };
+    let rows = children
+        .iter()
+        .filter_map(|child| match child {
+            ShellMenuEntry::Item { label, .. } | ShellMenuEntry::Submenu { label, .. } => {
+                Some(label.trim().to_lowercase())
+            }
+            ShellMenuEntry::Separator => None,
+        })
+        .collect();
+    Some((label.trim().to_lowercase(), rows))
+}
+
+/// Keeps one of two top-level submenus that have the same name and the same rows: a program that
+/// registers its extension under more than one file class (or both ways) is listed once for each
+/// by Windows' menu (#1284). A submenu not read yet could be either one, so it counts as the same
+/// as one of its name, and the read one is kept. Pins are by name, so they find the one left.
+fn merge_twin_submenus(entries: Vec<ShellMenuEntry>) -> Vec<ShellMenuEntry> {
+    let mut out: Vec<ShellMenuEntry> = Vec::with_capacity(entries.len());
+    for entry in entries {
+        let Some((label, rows)) = submenu_signature(&entry) else {
+            out.push(entry);
+            continue;
+        };
+        let twin = out.iter().position(|kept| {
+            submenu_signature(kept)
+                .is_some_and(|(l, r)| l == label && (r == rows || r.is_empty() || rows.is_empty()))
+        });
+        match twin {
+            None => out.push(entry),
+            Some(at) => {
+                let kept_unread = submenu_signature(&out[at]).is_some_and(|(_, r)| r.is_empty());
+                if kept_unread && !rows.is_empty() {
+                    out[at] = entry;
+                }
+            }
+        }
+    }
+    out
 }
 
 /// Whether a submenu only repeats rows that are beside it, as Bandizip adds its commands both ways
@@ -1314,6 +1367,41 @@ pub(super) fn find_pinned<'a>(entries: &'a [MenuEntry], key: &str) -> Option<&'a
     })
 }
 
+/// Whether the pinned command `key`, not found in `entries`, a menu read only partly, may still be
+/// in it. Where submenus were left to fill (when they open, or still filling when the menu was
+/// read), that is what wasn't read: `key` may be there only under one of them, and isn't if it is
+/// under one read in full or under none (#1290: TortoiseGit's pinned commands stayed in folders
+/// that aren't repositories, since its own submenu is filled only on opening and that made every
+/// missing command "maybe still there"). With no such submenu the menu was cut short elsewhere
+/// (the item limit), so anything may be missing from it (#278).
+pub(super) fn partly_read_may_have(entries: &[MenuEntry], key: &str) -> bool {
+    may_hold(entries, key) || !has_unread(entries)
+}
+
+/// Whether a submenu anywhere in `entries` wasn't read (nothing in it yet).
+fn has_unread(entries: &[MenuEntry]) -> bool {
+    entries.iter().any(|entry| match entry {
+        MenuEntry::Submenu { children, .. } => children.is_empty() || has_unread(children),
+        _ => false,
+    })
+}
+
+/// Whether `key` is under a submenu in `entries` not read yet, at any depth.
+fn may_hold(entries: &[MenuEntry], key: &str) -> bool {
+    entries.iter().any(|entry| match entry {
+        MenuEntry::Submenu {
+            children,
+            pin: Some(pin),
+            ..
+        } => {
+            key.strip_prefix(pin.as_str())
+                .is_some_and(|rest| rest.starts_with(" › "))
+                && (children.is_empty() || may_hold(children, key))
+        }
+        _ => false,
+    })
+}
+
 /// What "More options" leaves out (#702, #735, #731).
 #[cfg(test)]
 mod duplicate_tests {
@@ -1494,6 +1582,37 @@ mod duplicate_tests {
         assert!(labels(&kept).contains(&"Bandizip"));
     }
 
+    /// A program listed twice by Windows' menu, as a submenu with the same name and rows (#1284):
+    /// once is enough. Another program's submenu of that name, with other rows, stays; a submenu
+    /// not read yet gives way to a read one.
+    #[test]
+    fn a_submenu_listed_twice_shows_once() {
+        let rows = |names: &[&str]| {
+            names
+                .iter()
+                .map(|n| shell_item(n, None))
+                .collect::<Vec<_>>()
+        };
+        let menu = vec![
+            shell_submenu("Bandizip", rows(&["Open", "Extract"])),
+            shell_item("Share", None),
+            shell_submenu("bandizip ", rows(&["Open", "Extract"])),
+            shell_submenu("Tools", rows(&["A"])),
+            shell_submenu("Tools", rows(&["B"])),
+        ];
+        let kept = without_duplicates(menu, &[], &[]);
+        assert_eq!(labels(&kept), ["Bandizip", "Share", "Tools", "Tools"]);
+        let menu = vec![
+            shell_submenu("Bandizip", Vec::new()),
+            shell_submenu("Bandizip", rows(&["Open"])),
+            shell_submenu("Zip", Vec::new()),
+            shell_submenu("Zip", Vec::new()),
+        ];
+        let kept = without_duplicates(menu, &[], &[]);
+        assert_eq!(labels(&kept), ["Bandizip", "Zip"]);
+        assert_eq!(submenu_signature(&kept[0]).map(|(_, r)| r.len()), Some(1));
+    }
+
     #[test]
     fn windows_open_with_goes_beside_arkes_submenu() {
         use MenuCommand as C;
@@ -1559,6 +1678,63 @@ mod duplicate_tests {
 
 #[cfg(test)]
 mod submenu_tests {
+    use super::super::MenuEntry;
+
+    fn submenu(label: &str, pin: &str, children: Vec<MenuEntry>) -> MenuEntry {
+        MenuEntry::Submenu {
+            label: label.to_owned().into(),
+            access: None,
+            enabled: true,
+            icon: None,
+            glyph: None,
+            children,
+            shell: true,
+            lazy: None,
+            key: None,
+            pin: Some(pin.to_owned()),
+        }
+    }
+
+    /// #1290: a pinned command missing from a menu read partly may only be under a submenu not
+    /// read yet; at the top, or under a submenu read in full, it isn't there.
+    #[test]
+    fn a_missing_pin_may_only_be_under_a_submenu_still_to_fill() {
+        use super::may_hold;
+        let unread = submenu("TortoiseGit", "TortoiseGit", Vec::new());
+        let read = submenu(
+            "7-Zip",
+            "7-Zip",
+            vec![
+                submenu("CRC", "7-Zip › CRC", Vec::new()),
+                MenuEntry::Separator,
+            ],
+        );
+        let entries = [unread, read];
+        assert!(may_hold(&entries, "TortoiseGit › Git 提交"));
+        assert!(!may_hold(&entries, "Git 同步..."), "at the top");
+        assert!(
+            !may_hold(&entries, "TortoiseGitX › a"),
+            "only a whole label counts"
+        );
+        assert!(
+            may_hold(&entries, "7-Zip › CRC › SHA-256"),
+            "under one still to fill"
+        );
+        assert!(
+            !may_hold(&entries, "7-Zip › Add to archive..."),
+            "under one read in full"
+        );
+        assert!(!may_hold(&[], "anything"));
+        // What callers ask: with nothing left to fill, the menu was cut short elsewhere (the item
+        // limit), so anything may be missing from it (#278).
+        let may_have = super::partly_read_may_have;
+        assert!(!may_have(&entries, "Git 同步..."));
+        assert!(may_have(&entries, "TortoiseGit › Git 提交"));
+        assert!(may_have(&[], "anything"));
+        let full = [submenu("7-Zip", "7-Zip", vec![MenuEntry::Separator])];
+        assert!(may_have(&full, "Git 同步..."));
+    }
+
     #[test]
     fn pin_keys_ignore_quoted_file_names() {
         use super::pin_key;
