@@ -2,6 +2,12 @@
 
 由 `cargo xtask version` 從 `.changeset/` 的檔案產生；英文版是 [CHANGELOG.md](CHANGELOG.md)。
 
+## 0.13.1 (2026-12-15)
+
+### 修正
+
+- 此分支不會檢查或安裝更新，因此官方 Arke 版本無法取代它
+
 ## 0.13.0 (2026-12-14)
 
 ### 重點
