@@ -90,7 +90,7 @@ impl DescriptionEditor {
                 .update(cx, |input, cx| input.set_text(String::new(), cx));
         }
         self.path = Some(path.to_path_buf());
-        self.spawn_load(generation, path.to_path_buf(), cx);
+        Self::spawn_load(generation, path.to_path_buf(), cx);
         cx.notify();
     }
 
@@ -248,7 +248,7 @@ impl DescriptionEditor {
         self.generation
     }
 
-    fn spawn_load(&self, generation: u64, path: PathBuf, cx: &mut Context<PreviewPane>) {
+    fn spawn_load(generation: u64, path: PathBuf, cx: &mut Context<PreviewPane>) {
         let (tx, rx) = flume::bounded(1);
         spawn_thread("description", move || {
             let _ = tx.send(descriptions::get(&path));

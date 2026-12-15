@@ -462,10 +462,8 @@ mod tests {
             )
             .unwrap();
         drop(store);
-        let opened = Store::open(&db);
-        let err = match opened {
-            Err(err) => err,
-            Ok(_) => panic!("a newer schema should be refused"),
+        let Err(err) = Store::open(&db) else {
+            panic!("a newer schema should be refused");
         };
         match err {
             Error::Schema(version) => assert_eq!(version, "99"),
@@ -581,7 +579,7 @@ mod tests {
         std::fs::create_dir(renamed.parent().unwrap()).unwrap();
         std::fs::rename(&small, &renamed).unwrap();
         assert_eq!(fingerprint_file(&renamed, 3).unwrap(), small_fp);
-        std::fs::write(&renamed, b"abd").unwrap();
+        std::fs::write(&renamed, b"ab2").unwrap();
         assert_ne!(fingerprint_file(&renamed, 3).unwrap(), small_fp);
 
         let mut large = vec![7u8; usize::try_from(SAMPLE * 2 + 16).unwrap()];
